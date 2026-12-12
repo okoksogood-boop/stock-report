@@ -1,0 +1,1836 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>網路AI工具比較報表(景淵製作)</title><style>
+* { box-sizing: border-box; }
+body{font-family:'Microsoft JhengHei','PingFang TC',sans-serif;background:#0d0f14;color:#e4e7ec;margin:0;padding:0 0 48px;line-height:1.8;font-size:16px;}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px;}
+.red{color:#ff6b6b;font-weight:bold;} .green{color:#3ddc97;font-weight:bold;} .yellow{color:#ffd666;font-weight:bold;} .blue{color:#6ab8ff;font-weight:bold;}
+h1{color:#fff;font-size:18px;font-weight:700;margin:0;padding:16px 16px;background:#161922;border-bottom:1px solid #262b36;position:sticky;top:0;z-index:6;}
+.subtitle{color:#8a93a3;font-size:12.5px;padding:0 16px 12px;background:#161922;border-bottom:1px solid #262b36;position:sticky;top:52px;z-index:6;}
+.navbar{display:flex;overflow-x:auto;gap:8px;padding:10px 16px;background:#12141c;position:sticky;top:84px;z-index:5;border-bottom:1px solid #262b36;-webkit-overflow-scrolling:touch;}
+.navbar a{flex-shrink:0;font-size:12.5px;color:#aab2c0;background:#1c202b;padding:7px 14px;border-radius:18px;text-decoration:none;white-space:nowrap;border:1px solid #262b36;}
+.navbar a:active{background:#f0d789;color:#1a1408;}
+.searchbar{display:flex;gap:8px;padding:10px 16px;background:#12141c;border-bottom:1px solid #262b36;align-items:center;}
+.searchbar input{flex:1;background:#1c202b;border:1px solid #2a2f3b;border-radius:8px;padding:9px 12px;color:#e4e7ec;font-size:14px;font-family:inherit;outline:none;}
+.searchbar input:focus{border-color:#f0d789;}
+.searchbar button{background:#2a2f3b;border:none;border-radius:8px;color:#c7ccd6;padding:9px 12px;font-size:13px;cursor:pointer;white-space:nowrap;}
+.searchbar button:active{background:#f0d789;color:#1a1408;}
+.toolbar{display:flex;gap:8px;padding:9px 16px;background:#12141c;border-bottom:1px solid #262b36;align-items:center;flex-wrap:wrap;}
+.toolbar button{background:#1c202b;border:1px solid #2a2f3b;border-radius:8px;color:#c7ccd6;padding:6px 12px;font-size:12.5px;cursor:pointer;}
+.toolbar button:active{background:#f0d789;color:#1a1408;}
+.toolbar-sep{width:1px;height:18px;background:#2a2f3b;}
+.toolbar-label{font-size:12px;color:#8a93a3;}
+#searchCount{font-size:12px;color:#8a93a3;white-space:nowrap;min-width:44px;text-align:center;}
+
+.category{margin:28px 0 8px;}
+.cat-header{padding:4px 2px 10px;border-bottom:2px solid #262b36;margin-bottom:14px;}
+.cat-header h2{margin:0 0 6px;font-size:19px;color:#fff;font-weight:700;}
+.cat-intro{margin:0;color:#9aa3b2;font-size:13.5px;line-height:1.7;}
+
+.table-wrap{overflow-x:auto;margin:14px 0 18px;border:1px solid #262b36;border-radius:10px;-webkit-overflow-scrolling:touch;}
+table.cmp-table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px;}
+table.cmp-table th{background:#1c202b;color:#f0d789;text-align:left;padding:10px 12px;font-weight:600;white-space:nowrap;position:sticky;top:0;}
+table.cmp-table td{padding:10px 12px;border-top:1px solid #21252f;vertical-align:top;color:#d5dae2;}
+table.cmp-table tr:nth-child(even) td{background:#12141c;}
+table.cmp-table tr:hover td{background:#1a2230;}
+td.tcol-name{white-space:nowrap;font-weight:600;color:#fff;}
+td.tcol-name a{color:#fff;text-decoration:none;border-bottom:1px dashed #4a5568;}
+td.tcol-name .vendor{display:block;font-weight:400;font-size:11px;color:#6b7480;margin-top:2px;}
+
+.cards{display:flex;flex-direction:column;gap:12px;}
+details{background:#161922;border:1px solid #262b36;border-radius:14px;overflow:hidden;}
+details[open]{border-color:#33394a;}
+summary{padding:15px 18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:'\25be';color:#5f6672;font-size:13px;transition:transform .15s;margin-left:8px;}
+details[open] summary::after{transform:rotate(180deg);}
+.tool-title{font-size:16px;font-weight:700;color:#fff;display:flex;align-items:center;gap:10px;}
+.tag-pill{font-size:11px;font-weight:500;color:#161922;background:#f0d789;padding:3px 9px;border-radius:10px;}
+
+.body{padding:0 18px 18px;}
+.headline{font-size:14.5px;color:#f0d789;background:#1c1a12;border:1px solid #3a331f;border-radius:8px;padding:9px 12px;margin-bottom:10px;}
+.usecase{font-size:13.5px;color:#c7ccd6;background:#12141c;border-radius:8px;padding:9px 12px;margin-bottom:6px;line-height:1.75;}
+.label-inline{color:#8a93a3;font-size:12px;}
+
+.ln{white-space:pre-wrap;word-break:break-word;font-size:14px;padding:3px 0;color:#d5dae2;}
+.ln.top{font-weight:700;font-size:14.5px;margin-top:16px;padding-top:12px;border-top:1px solid #21252f;}
+.ln.sub{margin-left:4px;padding-left:12px;border-left:2px solid #262b36;color:#c7ccd6;font-size:13.5px;padding-top:5px;padding-bottom:5px;}
+
+.footer-note{padding:24px 16px 0;color:#5f6672;font-size:12px;text-align:center;}
+.ln.search-hit{background:rgba(240,215,137,0.22);border-radius:6px;outline:2px solid #f0d789;}
+.ln.search-hit.current{background:rgba(255,107,107,0.28);outline-color:#ff6b6b;}
+
+.ln.top.purple{color:#c9a7ff;}
+.cred{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;margin-left:4px;font-weight:600;}
+.c-off{background:#173b2a;color:#7ee2b0;} .c-3rd{background:#1d2f4a;color:#8cc4ff;} .c-est{background:#3d3214;color:#ffd666;} .c-tbd{background:#3a1f24;color:#ff9a9a;}
+.budget-box{background:#161922;border:1px solid #33394a;border-radius:14px;padding:12px 16px;margin:12px 0;}
+.budget-title{font-weight:700;color:#f0d789;margin-bottom:6px;}
+.picks{display:flex;flex-direction:column;gap:6px;}
+.pick-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.pick-cat{font-size:12px;color:#8a93a3;min-width:120px;}
+.pick{font-size:13px;background:#1c202b;border:1px solid #2a2f3b;border-radius:16px;padding:4px 10px;cursor:pointer;}
+.pick input{vertical-align:middle;}
+</style></head><body>
+<h1>網路AI工具比較報表(景淵製作)</h1>
+<div class='subtitle'>資料查證：2026/12/12（12/11 全部重新查證，12/12 新增 Claude Duet、ChatGPT Dots、Orca，並改版 V2）　｜　報表產生：2026/12/12 11:59　｜　34 款工具・按用途分 11 類　｜　每類先看比較表，再點工具看細節　｜　實際額度與價格請以官方頁面為準</div>
+<div id='staleness-banner' style='padding:10px 16px;font-size:13px;background:#1c1a12;border-bottom:1px solid #3a331f;color:#f0d789;'></div>
+<div class='navbar'>
+<a href='#cat-guide'>🧭 怎麼選</a>
+<a href='#cat-free'>🆓 免費對照</a>
+<a href='#cat-tools'>🆚 比較／計算</a>
+<a href='#cat-agent'>🤖 AI Agent（自主代理）</a>
+<a href='#cat-chat'>💬 全能聊天／搜尋助手</a>
+<a href='#cat-zh'>🌐 中文AI助手</a>
+<a href='#cat-image'>🎨 圖片生成／設計</a>
+<a href='#cat-video'>🎬 影片生成</a>
+<a href='#cat-code'>💻 AI程式開發</a>
+<a href='#cat-audio'>🎵 AI音樂／語音</a>
+<a href='#cat-office'>📊 辦公／簡報</a>
+<a href='#cat-ecosystem'>🌐 多模態生態系</a>
+<a href='#cat-meeting'>📝 會議記錄</a>
+<a href='#cat-language'>🗣️ 語言學習</a>
+<a href='#cat-log'>📜 更新紀錄</a>
+</div>
+<div class='searchbar'>
+<input type='text' id='toolSearchBox' placeholder='輸入工具名稱或關鍵字搜尋，例如 Claude 或 免費額度'>
+<span id='searchCount'></span>
+<button onclick='searchPrev()'>◀</button>
+<button onclick='searchNext()'>▶</button>
+</div>
+<div class='toolbar'>
+<button onclick='toggleAllSections(true)'>全部展開</button>
+<button onclick='toggleAllSections(false)'>全部收起</button>
+<span class='toolbar-sep'></span>
+<span class='toolbar-label'>字體</span>
+<button onclick='changeFontSize(-1)'>A-</button>
+<button onclick='changeFontSize(1)'>A+</button>
+</div>
+<div class='wrap'>
+
+<section class='category' id='cat-guide'>
+  <div class='cat-header'>
+    <h2>🧭 怎麼選：每類我的推薦（不打分數）</h2>
+    <p class='cat-intro'>以下是依 12/11～12/12 查證資料做的主觀推薦，不是評分排名，價格會變動。標「估算」的台幣是用 1 美元 ≈ 33 元（2026/12 初匯率）換算，實際以刷卡帳單為準，海外刷卡另有約 1.5% 手續費。</p>
+  </div>
+  <div class='budget-box'>
+    <div class='budget-title'>💰 每月 NT$690 預算，怎麼花？</div>
+    <div class='ln sub'>▪ 只想要一個萬用 AI：ChatGPT Plus NT$690（官方台幣價，剛好用完）</div>
+    <div class='ln sub'>▪ 主要寫長文、分析，想要會主動提醒的代理：Claude Pro 約 NT$660（估算，含 Claude Duet）</div>
+    <div class='ln sub'>▪ 想省錢又要做圖、做影片：Gemini AI Plus NT$155（官方，含 Nano Banana Pro）＋ 可靈 Kling 約 NT$330（估算）＝ 約 NT$485</div>
+    <div class='ln sub'>▪ 完全不想花錢：ChatGPT 免費版＋Google Flow（Veo）每天 50 點＋Suno 免費版</div>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>類別</th><th>付費首選（理由）</th><th>免費首選</th><th>補充</th></tr></thead>
+<tbody>
+<tr><td>🤖 AI Agent</td><td>Claude Duet：已有 Claude Pro 就不用加錢，12/10 起台灣正式開放，到 2027/1/9 每週多送 US$500 額度</td><td>Manus：每天 300 點自動補、不用綁卡</td><td>想代辦訂位、購物可看 Meta Muse，但要綁卡，帳號被盜傳聞也還沒釐清</td></tr>
+<tr><td>💬 全能聊天／搜尋</td><td>ChatGPT Plus（台灣 NT$690）：一份訂閱就有 GPT-6.2、深度研究、Codex、Dots、做圖，功能最全</td><td>ChatGPT 免費版：文字對話不限次數（Gemini 免費版目前只剩 Flash-Lite 模型）</td><td>常寫長文、分析，或想要主動代理的人，可改選 Claude Pro（約 NT$660，估算）</td></tr>
+<tr><td>🌐 中文AI</td><td>不建議付費：三款都是中國公司，國安局抽測都有資安疑慮</td><td>DeepSeek：完全免費、中文好，但不要輸入個資或公司資料</td><td></td></tr>
+<tr><td>🎨 圖片生成</td><td>Nano Banana Pro（隨 Gemini AI Plus 約 NT$155）：最便宜，Google 帳號就能用</td><td>Google Mixboard：公開 Beta 完全免費（台灣能不能用：不知道）</td><td>要藝術風格可選 Midjourney（US$10 ≈ NT$330，估算）</td></tr>
+<tr><td>🎬 影片生成</td><td>可靈 Kling（US$10 ≈ NT$330，估算）：4.0 版單支最長 30 秒</td><td>Veo 3.1（Google Flow）：每天 50 點，約 5 支 Lite 短片（估算）</td><td></td></tr>
+<tr><td>💻 程式開發</td><td>GitHub Copilot Pro（US$10 ≈ NT$330，估算）：價格最低、支援最多編輯器</td><td>GitHub Copilot 免費版：每月 2,000 次補全＋50 次聊天</td><td>Orca 只適合已經在用 Claude Code 的工程師</td></tr>
+<tr><td>🎵 音樂／語音</td><td>音樂 Suno Pro（US$10）、語音 ElevenLabs Starter（US$6）</td><td>Suno 免費版：每天約 10 首（估算，僅個人使用）</td><td>Suno 2025/11 曾外洩約 5,530 萬帳號資料，有帳號的人建議改密碼</td></tr>
+<tr><td>📊 辦公／簡報</td><td>Gamma Plus（月繳 US$12 ≈ NT$400，估算）：做簡報最快</td><td>Gamma：一次性 400 點，先試做幾份</td><td>Notion AI 要 Business（US$20）才完整，已經在用 Notion 的人再考慮</td></tr>
+<tr><td>📝 會議記錄</td><td>Fathom Premium（US$20）</td><td>Fathom 免費版：錄音轉文字無限次</td><td>錄音前要先徵得與會者同意</td></tr>
+<tr><td>🗣️ 語言學習</td><td>Speakly：先用 7 天試用再決定</td><td>—</td><td>試用要先綁卡，不想續訂記得取消</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class='category' id='cat-free'>
+  <div class='cat-header'>
+    <h2>🆓 免費版對照表</h2>
+    <p class='cat-intro'>「永久免費」是長期能用；「每日／每週點數」會自動補；「一次性」用完就沒了；「試用」到期要付費。幾乎所有免費版都有使用限制，詳細請點工具名稱看卡片。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>類別</th><th>免費版類型</th><th>免費能做什麼／限制</th><th>要綁卡嗎</th></tr></thead>
+<tbody>
+<tr><td><a href='#tool-manus'>Manus</a></td><td>AI Agent（自主代理）</td><td>每日免費點數</td><td>每日300點自動重置,支援1個並行任務</td><td>不用</td></tr>
+<tr><td><a href='#tool-genspark'>Genspark</a></td><td>AI Agent（自主代理）</td><td>終身上限額度（用完不補）</td><td>免費點數改為終身上限(2026/10起),無需信用卡</td><td>不用</td></tr>
+<tr><td><a href='#tool-muse'>Meta Muse</a></td><td>AI Agent（自主代理）</td><td>每週免費額度</td><td>每週約1億token免費(需綁信用卡),12/10起台灣可用</td><td>要綁卡</td></tr>
+<tr><td><a href='#tool-duet'>Claude Duet</a></td><td>AI Agent（自主代理）</td><td>無免費版</td><td>無免費版(含在 Claude Pro 內),12/10 起台灣可用,限時每週送US$500額度</td><td>—</td></tr>
+<tr><td><a href='#tool-dots'>ChatGPT Dots</a></td><td>AI Agent（自主代理）</td><td>無免費版</td><td>無免費版(含在 ChatGPT Plus 內),台灣可用(Plus 分批開放)</td><td>—</td></tr>
+<tr><td><a href='#tool-chatgpt'>ChatGPT</a></td><td>全能聊天／搜尋助手</td><td>永久免費（有限制）</td><td>文字對話不限次數／圖片、Deep Research、Codex 仍有限額</td><td>不用</td></tr>
+<tr><td><a href='#tool-claude'>Claude</a></td><td>全能聊天／搜尋助手</td><td>永久免費（有限制）</td><td>無限期免費／依5小時＋每週額度限用量，無 Claude Code</td><td>不用</td></tr>
+<tr><td><a href='#tool-gemini'>Gemini</a></td><td>全能聊天／搜尋助手</td><td>永久免費（有限制）</td><td>15GB雲端／10/9起免費版只剩Flash-Lite模型</td><td>不用</td></tr>
+<tr><td><a href='#tool-grok'>Grok</a></td><td>全能聊天／搜尋助手</td><td>永久免費（有限制）</td><td>即時搜尋+語音／圖片影片需付費</td><td>不用</td></tr>
+<tr><td><a href='#tool-perplexity'>Perplexity</a></td><td>全能聊天／搜尋助手</td><td>永久免費（有限制）</td><td>基本搜尋不限次數,進階Pro搜尋約3-5次/日</td><td>不用</td></tr>
+<tr><td><a href='#tool-ms_copilot'>Microsoft Copilot</a></td><td>全能聊天／搜尋助手</td><td>永久免費</td><td>免費版功能完整,一般問答/圖片生成皆可用</td><td>不用</td></tr>
+<tr><td><a href='#tool-deepseek'>DeepSeek</a></td><td>中文AI助手</td><td>完全免費</td><td>網頁版/App完全免費,無廣告無內購</td><td>不用</td></tr>
+<tr><td><a href='#tool-doubao'>豆包（Doubao）</a></td><td>中文AI助手</td><td>基礎對話免費</td><td>基礎對話免費,2026年5月起推出付費會員</td><td>不知道</td></tr>
+<tr><td><a href='#tool-kimi'>Kimi</a></td><td>中文AI助手</td><td>基礎對話免費</td><td>基礎對話免費,進階功能加購會員</td><td>不用</td></tr>
+<tr><td><a href='#tool-mixboard'>Google Mixboard</a></td><td>圖片生成／設計</td><td>完全免費（Beta）</td><td>公開Beta,完全免費,已開放全球180+國家/地區</td><td>不用</td></tr>
+<tr><td><a href='#tool-nanobanana'>Nano Banana Pro</a></td><td>圖片生成／設計</td><td>少量試用</td><td>Gemini App內少量試用,10/9起免費限制更緊</td><td>不用</td></tr>
+<tr><td><a href='#tool-lovart'>Lovart</a></td><td>圖片生成／設計</td><td>每日免費點數</td><td>每日30點,無需信用卡</td><td>不用</td></tr>
+<tr><td><a href='#tool-midjourney'>Midjourney</a></td><td>圖片生成／設計</td><td>無免費版</td><td>已無免費試用,需直接訂閱付費方案</td><td>—</td></tr>
+<tr><td><a href='#tool-firefly'>Adobe Firefly</a></td><td>圖片生成／設計</td><td>每月少量點數</td><td>免費帳號提供有限生成點數(約25點/月)</td><td>不用</td></tr>
+<tr><td><a href='#tool-ideogram'>Ideogram</a></td><td>圖片生成／設計</td><td>每週少量點數（圖片公開）</td><td>每週約10點慢速生成,圖片預設公開</td><td>不用</td></tr>
+<tr><td><a href='#tool-veo'>Veo 3.1</a></td><td>影片生成</td><td>每日免費點數</td><td>每日50點免費(約可生成5支Lite短片)+每月10支(Vids)</td><td>不用</td></tr>
+<tr><td><a href='#tool-seedance'>Seedance 2.0</a></td><td>影片生成</td><td>每日免費點數</td><td>Dreamina每日約225點共用點數,約可生成1-2支短片</td><td>不用</td></tr>
+<tr><td><a href='#tool-runway'>Runway</a></td><td>影片生成</td><td>一次性點數（用完不補）</td><td>約125點免費額度(約可生成25秒影片)</td><td>不用</td></tr>
+<tr><td><a href='#tool-kling'>可靈 Kling</a></td><td>影片生成</td><td>每日免費點數</td><td>每日約30-66點免費積分,約可生成1-6支720p短片</td><td>不用</td></tr>
+<tr><td><a href='#tool-cursor'>Grok Build（原 Cursor）</a></td><td>AI程式開發</td><td>有限試用</td><td>有限額度免費試用(依方案調整,常態性變動)</td><td>不用</td></tr>
+<tr><td><a href='#tool-gh_copilot'>GitHub Copilot</a></td><td>AI程式開發</td><td>永久免費（每月額度）</td><td>每月2,000次程式碼補全+50次聊天,永久免費</td><td>不用</td></tr>
+<tr><td><a href='#tool-orca'>Orca</a></td><td>AI程式開發</td><td>App 免費（AI 自付）</td><td>App 本身免費開源(需自備 Claude Code 等訂閱)</td><td>不用</td></tr>
+<tr><td><a href='#tool-suno'>Suno</a></td><td>AI音樂／語音</td><td>每日免費點數（非商用）</td><td>每日50點免費點數,約可生成10首歌(僅個人非商用)</td><td>不用</td></tr>
+<tr><td><a href='#tool-elevenlabs'>ElevenLabs</a></td><td>AI音樂／語音</td><td>每月免費點數（非商用）</td><td>每月約10,000點數(約10分鐘語音),不可商用</td><td>不用</td></tr>
+<tr><td><a href='#tool-notion'>Notion AI</a></td><td>辦公／簡報</td><td>一次性試用</td><td>Free/Plus方案共用20次一次性AI試用額度(非每月重置)</td><td>不用</td></tr>
+<tr><td><a href='#tool-gamma'>Gamma</a></td><td>辦公／簡報</td><td>一次性點數（用完不補）</td><td>一次性400點(不每月補充),支援繁中</td><td>不用</td></tr>
+<tr><td><a href='#tool-minimax'>MiniMax</a></td><td>多模態生態系</td><td>少量試用</td><td>各產品線提供少量試用額度,無統一標準</td><td>不知道</td></tr>
+<tr><td><a href='#tool-fathom'>Fathom</a></td><td>會議記錄</td><td>永久免費（錄音轉文字無限）</td><td>錄製/轉錄無限次數,進階AI摘要每月限5通</td><td>不用</td></tr>
+<tr><td><a href='#tool-speakly'>Speakly</a></td><td>語言學習</td><td>7 天試用（之後受限）</td><td>7天完整試用(需先綁信用卡),之後降為受限免費版</td><td>要綁卡</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class='category' id='cat-tools'>
+  <div class='cat-header'>
+    <h2>🆚 比較 ＆ 🧮 訂閱費用計算器</h2>
+    <p class='cat-intro'>勾選想看的工具：勾 2～4 款會並排比較；計算器會把勾選的工具「最低方案」月費加總（含在其他訂閱裡的算 0，例如 Claude Duet 含在 Claude Pro）。台幣標「估算」者以 1 美元 ≈ 33 元、1 人民幣 ≈ 4.7 元換算。</p>
+  </div>
+  <div class='picks'><div class='pick-group'><div class='pick-cat'>🤖 AI Agent（自主代理）</div><label class='pick'><input type='checkbox' value='manus' onchange='pickChanged()'> Manus</label><label class='pick'><input type='checkbox' value='genspark' onchange='pickChanged()'> Genspark</label><label class='pick'><input type='checkbox' value='muse' onchange='pickChanged()'> Meta Muse</label><label class='pick'><input type='checkbox' value='duet' onchange='pickChanged()'> Claude Duet</label><label class='pick'><input type='checkbox' value='dots' onchange='pickChanged()'> ChatGPT Dots</label></div><div class='pick-group'><div class='pick-cat'>💬 全能聊天／搜尋助手</div><label class='pick'><input type='checkbox' value='chatgpt' onchange='pickChanged()'> ChatGPT</label><label class='pick'><input type='checkbox' value='claude' onchange='pickChanged()'> Claude</label><label class='pick'><input type='checkbox' value='gemini' onchange='pickChanged()'> Gemini</label><label class='pick'><input type='checkbox' value='grok' onchange='pickChanged()'> Grok</label><label class='pick'><input type='checkbox' value='perplexity' onchange='pickChanged()'> Perplexity</label><label class='pick'><input type='checkbox' value='ms_copilot' onchange='pickChanged()'> Microsoft Copilot</label></div><div class='pick-group'><div class='pick-cat'>🌐 中文AI助手</div><label class='pick'><input type='checkbox' value='deepseek' onchange='pickChanged()'> DeepSeek</label><label class='pick'><input type='checkbox' value='doubao' onchange='pickChanged()'> 豆包（Doubao）</label><label class='pick'><input type='checkbox' value='kimi' onchange='pickChanged()'> Kimi</label></div><div class='pick-group'><div class='pick-cat'>🎨 圖片生成／設計</div><label class='pick'><input type='checkbox' value='mixboard' onchange='pickChanged()'> Google Mixboard</label><label class='pick'><input type='checkbox' value='nanobanana' onchange='pickChanged()'> Nano Banana Pro</label><label class='pick'><input type='checkbox' value='lovart' onchange='pickChanged()'> Lovart</label><label class='pick'><input type='checkbox' value='midjourney' onchange='pickChanged()'> Midjourney</label><label class='pick'><input type='checkbox' value='firefly' onchange='pickChanged()'> Adobe Firefly</label><label class='pick'><input type='checkbox' value='ideogram' onchange='pickChanged()'> Ideogram</label></div><div class='pick-group'><div class='pick-cat'>🎬 影片生成</div><label class='pick'><input type='checkbox' value='veo' onchange='pickChanged()'> Veo 3.1</label><label class='pick'><input type='checkbox' value='seedance' onchange='pickChanged()'> Seedance 2.0</label><label class='pick'><input type='checkbox' value='runway' onchange='pickChanged()'> Runway</label><label class='pick'><input type='checkbox' value='kling' onchange='pickChanged()'> 可靈 Kling</label></div><div class='pick-group'><div class='pick-cat'>💻 AI程式開發</div><label class='pick'><input type='checkbox' value='cursor' onchange='pickChanged()'> Grok Build（原 Cursor）</label><label class='pick'><input type='checkbox' value='gh_copilot' onchange='pickChanged()'> GitHub Copilot</label><label class='pick'><input type='checkbox' value='orca' onchange='pickChanged()'> Orca</label></div><div class='pick-group'><div class='pick-cat'>🎵 AI音樂／語音</div><label class='pick'><input type='checkbox' value='suno' onchange='pickChanged()'> Suno</label><label class='pick'><input type='checkbox' value='elevenlabs' onchange='pickChanged()'> ElevenLabs</label></div><div class='pick-group'><div class='pick-cat'>📊 辦公／簡報</div><label class='pick'><input type='checkbox' value='notion' onchange='pickChanged()'> Notion AI</label><label class='pick'><input type='checkbox' value='gamma' onchange='pickChanged()'> Gamma</label></div><div class='pick-group'><div class='pick-cat'>🌐 多模態生態系</div><label class='pick'><input type='checkbox' value='minimax' onchange='pickChanged()'> MiniMax</label></div><div class='pick-group'><div class='pick-cat'>📝 會議記錄</div><label class='pick'><input type='checkbox' value='fathom' onchange='pickChanged()'> Fathom</label></div><div class='pick-group'><div class='pick-cat'>🗣️ 語言學習</div><label class='pick'><input type='checkbox' value='speakly' onchange='pickChanged()'> Speakly</label></div></div>
+  <div class='toolbar' style='background:transparent;border:none;padding:8px 0;'><button onclick='clearPicks()'>全部取消</button><span id='pickCount' class='toolbar-label'></span></div>
+  <div id='calcBox' class='budget-box'></div>
+  <div id='cmpBox' class='table-wrap'></div>
+</section>
+
+<section class='category' id='cat-agent'>
+  <div class='cat-header'>
+    <h2>🤖 AI Agent（自主代理）</h2>
+    <p class='cat-intro'>Manus 與 Genspark 都能自主完成多步驟任務（研究、簡報、程式、影片），差異在 Genspark 額外整合聊天與電話撥打等 80+ 工具、走 All-in-One 路線；Manus 更專注在「單一任務端到端執行」。🆕 Meta Muse 則是給一般人用的「生活代辦」代理：訂位、比價下單、寄信、追退款，還能在 WhatsApp 裡使用，2026/12/10 起台灣也能直接下載使用。🆕 Claude Duet 與 ChatGPT Dots 則是「工作型」常駐代理：會自己定時檢查信箱、行事曆等連結的 App，先傳訊息告訴你哪些事要處理，都不另收費、含在原本的 Claude／ChatGPT 付費方案裡。三款目前在台灣都能用。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>一句話定位</th><th>免費額度精華</th><th>最低付費門檻</th></tr></thead>
+<tbody>
+<tr>
+<td class='tcol-name'><a href='#tool-manus'>Manus</a><span class='vendor'>歸屬未定（Meta 收購遭中國擋下）</span></td>
+<td>會自己動手做完整任務的 AI 代理</td>
+<td>每日300點自動重置,支援1個並行任務</td>
+<td>US$20/月(Standard,4,000點)</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-genspark'>Genspark</a><span class='vendor'>MainFunc</span></td>
+<td>整合 80+ 工具與多模型的 All-in-One 工作站</td>
+<td>免費點數改為終身上限(2026/10起),無需信用卡</td>
+<td>US$24.99/月（Plus）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-muse'>Meta Muse 🆕</a><span class='vendor'>Meta</span></td>
+<td>幫你訂位、比價下單、寄信的個人生活 AI 代理</td>
+<td>每週約1億token免費(需綁信用卡),12/10起台灣可用</td>
+<td>US$20/月（Power）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-duet'>Claude Duet 🆕</a><span class='vendor'>Anthropic</span></td>
+<td>會主動找你的工作代理：盯信箱行事曆、先準備好再請你決定</td>
+<td>無免費版(含在 Claude Pro 內),12/10 起台灣可用,限時每週送US$500額度</td>
+<td>US$20/月（Claude Pro，不另收費）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-dots'>ChatGPT Dots 🆕</a><span class='vendor'>OpenAI</span></td>
+<td>ChatGPT 裡的常駐代理，對話結束後還會繼續做事</td>
+<td>無免費版(含在 ChatGPT Plus 內),台灣可用(Plus 分批開放)</td>
+<td>US$20/月（ChatGPT Plus，不另收費）</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class='cards'>
+  
+<details id='tool-manus'>
+<summary>
+  <span class='tool-title'>Manus<span class='tag-pill'>AI Agent</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 會自己動手做完整任務的 AI 代理</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要把「幫我研究＋做簡報＋寫程式」整串流程一次交辦出去的個人研究者或小型團隊，且能接受點數制、任務失敗需重跑的風險。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$20／月 ≈ NT$660（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費方案每日 300 點自動重置點數（每 24 小時），支援 1 個並行任務、2 個排程任務，可使用 Chat 模式與 Manus 1.6 Lite（Agent 模式）；新用戶另贈一次性 1,000 點新手包。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Standard（Pro）：US$20／月－4,000 點／月。</div>
+<div class='ln sub'>▪ 進階 Pro：US$40／月－8,000 點／月（含 7 天免費試用）。</div>
+<div class='ln sub'>▪ Extended：US$200／月－40,000 點／月。</div>
+<div class='ln sub'>▪ Team：US$20／人／月起（最低 2 席），共享團隊點數池，年繳約省 17%。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 免費方案「可實際完成任務」而非純展示版，每日 300 點足以跑完幾個簡單流程</div>
+<div class='ln sub'>▪ 能自主完成研究、寫程式、資料分析、建立網頁應用等多步驟任務，一次 prompt 交付完整成果</div>
+<div class='ln sub'>▪ 已購買的加購點數只要訂閱持續有效就不會過期清零</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 複雜任務單次可能消耗 500～900 點，免費額度很容易一次就用完</div>
+<div class='ln sub'>▪ 月訂閱內含的月度點數不會結轉到下個月</div>
+<div class='ln sub'>▪ Meta 收購案 2026 年 4 月遭中國監管擋下，2026/9/1 起恢復獨立營運；但 12/11 查證時官網仍寫「已成為 Meta 一部分」，長期歸屬仍有不確定性</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2026/9 研究人員示範用一封藏指令的 email 就能劫持 Manus、碰到使用者連結的帳號，2026/2 也有研究揭露零點擊提示注入漏洞；都已修補，查無實際用戶被盜的報導</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：官方說只用「彙整或去識別化」的資料改善服務〔官方〕</div>
+</div>
+</details>
+
+
+<details id='tool-genspark'>
+<summary>
+  <span class='tool-title'>Genspark<span class='tag-pill'>AI Agent</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 整合 80+ 工具與多模型的 All-in-One 工作站</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>不想在多個 AI 工具間切換、想用單一訂閱涵蓋聊天＋簡報＋影片＋電話撥打的效率導向使用者，尤其適合單人小團隊取代多個工具訂閱。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$24.99／月 ≈ NT$825（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費方案原為每日 100～200 點，2026 年 10 月起改為「終身總量上限」（上限數字官方未公布，不知道），約 1GB 儲存空間，無需信用卡即可體驗大部分工具。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Plus：US$24.99／月（2026/10/5 起；9 月一度標示 US$49.99），含 1TB 儲存空間，每月點數以官網為準。</div>
+<div class='ln sub'>▪ Pro：US$249.99／月（年繳約 US$199.99／月）－125,000 點／月，另含 1TB 儲存空間。</div>
+<div class='ln sub'>▪ Team：2026/10/15 起 US$40／人／月（年繳 US$35），每席每月 10,000 點（原 US$30、12,000 點）。</div>
+<div class='ln sub'>▪ 付費方案的 AI 聊天與圖片生成，目前保證於 2026 年底前為「零點數」無限使用。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 整合 80 種以上工具與多個前沿模型（GPT-5.6、Claude Fable 5、Gemini 等）於單一介面</div>
+<div class='ln sub'>▪ 付費版聊天與圖片生成為零點數無限次使用（至少維持到 2026 年 12 月），日常使用成本可控</div>
+<div class='ln sub'>▪ AI Slides 簡報生成品質獲不少使用者好評，可直接產出可編輯圖表與商用圖片</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 影片生成、長時間通話、複雜 Super Agent 任務仍會快速消耗點數</div>
+<div class='ln sub'>▪ 沒有公開 API，僅提供終端使用者介面，開發者無法直接整合</div>
+<div class='ln sub'>▪ 「零點數聊天／圖片」等優惠僅保證到 2026 年 12 月 31 日，之後政策尚未明朗</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：LayerX 測試 Genspark 瀏覽器只擋下 7% 的已知釣魚網站；2025/12 有研究人員回報分享對話連結的 XSS 漏洞（可盜登入狀態），已修補</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：企業版合約保證不拿資料訓練；個人版是否拿去訓練、能否關閉：不知道〔官方企業版政策〕</div>
+</div>
+</details>
+
+
+<details id='tool-muse'>
+<summary>
+  <span class='tool-title'>Meta Muse 🆕<span class='tag-pill'>AI Agent</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 幫你訂位、比價下單、寄信的個人生活 AI 代理</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>想把網購比價、訂餐廳與機票、追蹤退款、整理信件、填表單這類生活雜事交給 AI 代辦的一般人；已經重度使用 WhatsApp 的人。美國 2026/9/8 推出，之後陸續開放英國、歐盟，2026/12/10 正式開放台灣（免 VPN，iOS、Android、網頁、Mac 都能用），首波合作夥伴有 momo、PChome、蝦皮、91APP、長榮航空、Agoda、KKday、Klook 等（12/12 查證）。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$20／月 ≈ NT$660（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：12/10 起台灣可直接用，不用 VPN（台灣網頁 Power 約 NT$530，iPhone 約 NT$650）</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方（台幣價：第三方）</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/12；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費方案每週約 1 億 Muse token（祖克柏公布的數字；Meta 表示多數人用免費版就夠），額度用完要等每週重置或升級；註冊時須綁信用卡並確認年滿 18 歲（免費版不扣款）。可用 iOS、Android、muse.ai 網頁與 WhatsApp，背後模型為 Muse Spark 1.3。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Power：US$20／月－每週 5 億 Muse token，每天可讓 Muse 代打 10 通電話。</div>
+<div class='ln sub'>▪ Maximum：US$100／月－每週 30 億 Muse token，每天可代打 20 通電話。</div>
+<div class='ln sub'>▪ 各方案功能相同，差別只在用量；台灣網頁訂閱 Power 約 NT$530、Maximum 約 NT$2,700，iPhone App 內訂閱較貴（約 NT$650／NT$3,300），以 App 內顯示價格為準。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 在 Meta 雲端的專屬虛擬電腦裡操作瀏覽器，App 關掉也會繼續做事，做完再回來回報</div>
+<div class='ln sub'>▪ 寄信、付款等重要動作前一定先問你；Meta 表示對話與虛擬電腦裡的資料不會拿去投放廣告</div>
+<div class='ln sub'>▪ App 與 WhatsApp 是同一個代理、共用記憶，英國上線時已串接 15 家以上零售與服務業者</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 台灣首波以文字交辦為主：還不能在 Muse 裡直接付款（要自己結帳），即時語音分批開放；對話與 @muse.ai 信件預設可能被拿去改進 Meta AI，可在「設定 → 資料控制」關閉</div>
+<div class='ln sub'>▪ 要綁信用卡、授權連結信箱與購物帳號，交出的個人資料與權限比一般聊天 AI 多</div>
+<div class='ln sub'>▪ 上線前內部測試曾出現任務中途斷線等可靠度問題；Amazon 已封鎖 Muse 存取其購物服務</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：台灣 12/10 上線後，Threads 有網友說註冊後帳號被盜、無法登入（網友說法，未證實；新聞指出尚無法確認跟 Muse 有關）；2026/9 Mac 版漏洞（需電腦先中毒）與 11 月「一個惡意網頁就能讀私人對話」漏洞都已修補，查無實際利用</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：預設會拿你的對話訓練 Meta 的 AI，可在「設定 → 資料控制 → Help improve our AI models」關閉，關閉後連過去的對話也不再使用〔官方〕</div>
+</div>
+</details>
+
+<details id='tool-duet'>
+<summary>
+  <span class='tool-title'>Claude Duet 🆕<span class='tag-pill'>AI Agent</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 會主動找你的工作代理：盯信箱行事曆、先準備好再請你決定</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>事情多到追不完的上班族與小老闆：每天早上收到重點簡報、讓它追發票與合約、整理待回信件、準備簡報或報表草稿。一般 Claude 是你問它才回答，Duet 會自己先傳訊息給你。2026/10/21 推出研究預覽版，2026/12/10 結束預覽、取消候補名單，正式開放台灣在內 153 個國家地區（以付款帳單國家認定；香港、中國大陸、英國、瑞士與歐洲經濟區尚不支援）；台灣 App Store 12/9 上架（12/12 查證）。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：不另收費（含在 Claude Pro）　<span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 台灣：12/10 起台灣可直接用（依付款帳單國家認定），不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/12；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>沒有免費版，Claude Free 帳號不能用；含在 Claude Pro／Max／Ultra／Team 訂閱裡、不另收費。⏰限時優惠：2026/12/10～2027/1/9 下午 3:59（台灣時間），付費帳號每週自動多送 US$500 的 Duet 專用額度（不用申請、每週重置不累積，部分帳號每 24 小時上限 US$75；不含 Cowork、從 Duet 開的 Claude Code 與快速模式）。有獨立的 iOS、Android、Mac App，Windows 用 claude.ai 網頁版。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ 用 Claude Pro：US$20／月（年繳約 US$17／月）就能用，不必買 Max。</div>
+<div class='ln sub'>▪ Max US$100／月、Ultra US$200／月：用量較多，還可把 Duet 換成更強的 Claude Fable 5.2 模型（會更快用完額度）。</div>
+<div class='ln sub'>▪ 用量跟一般 Claude 共用；正式版起晨報、定時檢查等背景工作只扣「每週」額度、不扣「每 5 小時」額度，且優先用上面的 US$500 推廣額度。</div>
+<div class='ln sub'>▪ Team：2026/12/17 起支援地區的組織自動開啟（管理者可提早開或關閉）；Enterprise 需向業務申請私人測試。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ App 關掉、手機電腦關機也會繼續做事，做完或需要你決定時才通知你</div>
+<div class='ln sub'>▪ 跟一般 Claude 共用記憶、技能與連接器，能接 Gmail、Slack、Google 行事曆、Shopify 等上萬個 App；預設 Opus 5.5 模型</div>
+<div class='ln sub'>▪ 寄出、付款、簽署、刪除前一定先問你；看不到你的密碼，並拒絕股票交易與轉帳</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 代為下單付款（Link／Shop Pay）只限美國帳號，台灣不能用；也不能打電話、傳簡訊</div>
+<div class='ln sub'>▪ 每週 US$500 推廣額度 2027/1/9 結束，之後只剩原方案用量；定時檢查有間隔，緊急事情可能晚點才看到</div>
+<div class='ln sub'>▪ 背景檢查會吃掉訂閱用量，常用 Claude 的人可能更快碰到上限</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無「用 Duet 後帳號被盜」的報導；Duet 本身看不到密碼與登入憑證，寄信、付款前會先問你。流傳的 Claude 帳號被盜是 2026/8 電腦中竊密程式、登入狀態被偷的事件（見 Claude 卡片）</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：跟 Claude 個人版同一個「拿對話訓練模型」開關：可自己選擇開或關，開啟時資料最多保存 5 年〔官方〕</div>
+</div>
+</details>
+
+<details id='tool-dots'>
+<summary>
+  <span class='tool-title'>ChatGPT Dots 🆕<span class='tag-pill'>AI Agent</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 ChatGPT 裡的常駐代理，對話結束後還會繼續做事</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>已經在付 ChatGPT Plus／Pro 的人：交代一個目標（追降價、追退款、找符合預算的房子、每天整理工作進度），它會在對話之間持續推進，完成後回報。2026/9/29 OpenAI 開發者大會推出，12/2 起擴大到 Plus 全球支援地區（含歐洲），台灣也包含在內，但 Plus 是分批開放，可能要等一陣子才看得到（12/12 查證）。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：不另收費（含在 ChatGPT Plus）　<span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 台灣：台灣可用（Plus 分批開放，可能還看不到），不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/12；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>沒有免費版，ChatGPT Free 帳號不能用。Plus 訂閱就含第 1 個 dot、不另收費，須年滿 18 歲；客服無法提前幫你開通。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Plus：US$20／月（台灣 NT$690／月）－含 1 個 dot；每日工作量目前「暫時調高」，官方說之後可能調降，用完就只能聊天、不能開新任務，等重置。</div>
+<div class='ln sub'>▪ Pro：US$100 起／月－用量更高；部分美國、加拿大、墨西哥 Pro 用戶可試用「傳簡訊給 dot」。</div>
+<div class='ln sub'>▪ Business／Enterprise：每席含 1 個個人 dot；Enterprise 2027/1/14 起開始另外計費。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 每個 dot 有自己的雲端電腦與瀏覽器，可連 Slack、個人信箱等 App，對話停了它還在做</div>
+<div class='ln sub'>▪ 直接整合在 ChatGPT App 裡（新版手機 App 底部有專屬分頁可看進度），不用另外裝 App</div>
+<div class='ln sub'>▪ 已有 ChatGPT Plus 的人不用多花錢；ChatGPT 免費版與 Go 方案不能用</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ Plus 的每日工作量上限沒公布具體數字，且可能調降</div>
+<div class='ln sub'>▪ dot 不能主動打電話、不能有自己的 email 地址，也不支援手機瀏覽器網頁版</div>
+<div class='ln sub'>▪ 操作你的電腦是選用功能（預設關閉）；開放權限越多，風險越大，宜先限縮可用的 App</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無帳號被盜或成功入侵的報導；12/10 ChatGPT 故障時曾跳出「沒有權限存取這段對話」、Dots 載入失敗，是系統故障不是盜帳號。研究人員提醒 Dots 讀到的信件、Slack 訊息可能夾帶惡意指令</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：跟 ChatGPT 同一個設定：預設會拿去訓練，可在「設定 → 資料控制」關閉〔第三方整理〕</div>
+</div>
+</details>
+
+  </div>
+</section>
+
+
+<section class='category' id='cat-chat'>
+  <div class='cat-header'>
+    <h2>💬 全能聊天／搜尋助手</h2>
+    <p class='cat-intro'>六款都能聊天、寫作、查資料，差異主要在「額度大方程度」與「生態系綁定」。ChatGPT 免費版對話量最鬆；Gemini 綁 Google 辦公生態系最深；Claude 程式碼與長文本品質最穩；Grok 靠即時 X 資訊差異化；Perplexity 專注「有來源可查證」的搜尋；Microsoft Copilot 則綁 Windows/Office 生態最深。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>一句話定位</th><th>免費額度精華</th><th>最低付費門檻</th></tr></thead>
+<tbody>
+<tr>
+<td class='tcol-name'><a href='#tool-chatgpt'>ChatGPT</a><span class='vendor'>OpenAI</span></td>
+<td>生態最完整、上手門檻最低的國民 AI</td>
+<td>文字對話不限次數／圖片、Deep Research、Codex 仍有限額</td>
+<td>約US$8／月（Go）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-claude'>Claude</a><span class='vendor'>Anthropic</span></td>
+<td>寫作與程式碼品質最穩定的全能助手</td>
+<td>無限期免費／依5小時＋每週額度限用量，無 Claude Code</td>
+<td>US$20／月（Pro）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-gemini'>Gemini</a><span class='vendor'>Google</span></td>
+<td>與 Google 辦公生態系整合最深的 AI</td>
+<td>15GB雲端／10/9起免費版只剩Flash-Lite模型</td>
+<td>約NT$155／月（AI Plus）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-grok'>Grok</a><span class='vendor'>xAI</span></td>
+<td>唯一即時整合 X 平台輿情的 AI</td>
+<td>即時搜尋+語音／圖片影片需付費</td>
+<td>US$8／月起（The X Subscription）／US$30（SuperGrok）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-perplexity'>Perplexity</a><span class='vendor'>Perplexity AI</span></td>
+<td>會附來源引用的AI搜尋引擎</td>
+<td>基本搜尋不限次數,進階Pro搜尋約3-5次/日</td>
+<td>US$20／月（Pro）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-ms_copilot'>Microsoft Copilot</a><span class='vendor'>Microsoft</span></td>
+<td>深度整合 Windows／Office 的辦公室 AI</td>
+<td>免費版功能完整,一般問答/圖片生成皆可用</td>
+<td>約US$19.99／月（Microsoft 365 Premium）</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class='cards'>
+  
+<details id='tool-chatgpt'>
+<summary>
+  <span class='tool-title'>ChatGPT<span class='tag-pill'>全能聊天</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 生態最完整、上手門檻最低的國民 AI</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>日常查資料、寫作、翻譯的一般使用者；想要語音對話、圖片生成、程式與研究工具一次到位、不想切換多個工具的人。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 NT$270／月（官方台幣價）　<span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，有官方台幣價：Go NT$270、Plus NT$690／月〔官方〕</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>Free 方案 $0：2026 年 8 月起日常文字對話「不限次數」（仍有防濫用機制），預設模型 2026/10/8 起升級為 GPT-6 Luna；圖片生成（約每日 2～3 張）、檔案上傳、Deep Research、Codex、ChatGPT Work（免費版仍用 GPT-5.6 Terra）等工具仍各自有限額。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Go：約 US$8／月（台灣 NT$270／月）－在免費版基礎上提升訊息、圖片、檔案、語音、記憶額度。</div>
+<div class='ln sub'>▪ Plus：US$20／月（台灣 NT$690／月）－解鎖 GPT-6.2 Sol 與 GPT-6.2 Astra（2026/11/17 上線）進階推理、Deep Research、Codex、ChatGPT Work，額度大幅提升。</div>
+<div class='ln sub'>▪ Pro：US$100／US$200／US$500 月（三種用量等級，功能相同）－GPT-6 Pro（Astra）專業推理、更高額度。（原訂 10/30 起把 US$200 方案用量從 Plus 的 20 倍下修為 10 倍，但 OpenAI 於 2026/10/29 取消下修，並把 Pro 100／200／500 與 Business Premium 的 Work／Codex 用量全部加倍，價格不變；Plus 用量不變，以官網為準）</div>
+<div class='ln sub'>▪ Business（Team）：Standard 席位約 US$25／人／月（月繳）或 US$20（年繳），最低 2 席；Premium 席位 US$125（年繳 US$100）含 GPT-6 Astra。</div>
+<div class='ln sub'>▪ 🆕 2026/12 起 Plus／Pro／Business 的進階模型對話與 Codex 改共用同一個 token 用量額度（一般 Instant 對話不扣），官方沒有公布額度大小，可在「設定 → 用量」查看剩餘量（12/11 查證）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 免費版日常對話已「不限次數」，輕度使用者幾乎不用付費</div>
+<div class='ln sub'>▪ 生態系完整：語音、圖片、Canvas、Work、Codex 一應俱全（Sora 影片已於 2026 年停止服務）</div>
+<div class='ln sub'>▪ Deep Research 可自動跨數百網頁查證，適合長篇研究報告</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 圖片生成、Deep Research、Codex、Work 在免費版仍有明確限額</div>
+<div class='ln sub'>▪ 方案階層多達 6 級（Free/Go/Plus/Pro/Business/Enterprise），第一次選容易選錯</div>
+<div class='ln sub'>▪ Pro 的 US$100／200／500 三檔功能相同，只差用量，容易多花冤枉錢</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2026/9 與 11 月 Check Point 先後揭露可偷對話或 Gmail 資料的漏洞，OpenAI 已修補；帳號被盜多半是自己電腦中竊密程式或密碼外洩，建議開兩步驟驗證或通行金鑰</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：免費與付費個人版預設都會拿對話訓練模型，可在「設定 → 資料控制 → 為所有人改善模型」關閉；也可用「暫時對話」〔第三方整理〕</div>
+</div>
+</details>
+
+
+<details id='tool-claude'>
+<summary>
+  <span class='tool-title'>Claude<span class='tag-pill'>全能聊天</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 寫作與程式碼品質最穩定的全能助手</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要長文件分析、程式開發（尤其搭配 Claude Code）、重視「答案正確性」勝過速度的專業工作者與開發者。不打算寫程式的一般使用者，免費版其實就很夠用。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$20／月 ≈ NT$660（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>Free 方案 $0：一般文字聊天、網頁搜尋、記憶、檔案建立、程式執行、連接器與 Skills；用量依「每5小時＋每週」雙層額度管理（官方不公布明確訊息數），無 Claude Code，也不能用 2026/9/22 推出的新旗艦 Opus 5.5（僅付費方案）；免費版預設模型為 Sonnet 5.5，舊的 Sonnet 4.6 已於 2026/12/8 從選單移除。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Pro：US$20／月（年繳約 US$17／月，約 NT$648／月）－約為免費版 5 倍額度，含 Opus 5.5（2026/9/22 推出的新旗艦，付費方案預設模型）、Claude Code、Cowork、Claude Design、無限 Projects、Research。</div>
+<div class='ln sub'>▪ Max：US$100／月（只有月繳）－每 5 小時與每週都是 Pro 的 5 倍用量；另含每月 US$100 API 點數（12/11 查證補充）。</div>
+<div class='ln sub'>▪ Ultra（原 Max 20x，2026/10/30 改名，價格不變）：US$200／月（只有月繳）－每週約 Pro 的 10 倍用量，通過驗證的帳號沒有 5 小時上限；另含每月 US$200 API 點數（11/27 查證補充）。</div>
+<div class='ln sub'>▪ Fable 模型（Fable 5.2／5.1／5）：免費版不能用；Pro 與 Team 標準席位要另外用「用量點數」付費；Max、Ultra、Team 進階席位含在方案內（每週額度最多一半可用在 Fable）。</div>
+<div class='ln sub'>▪ Team：標準席位 US$20～25／人／月（年繳／月繳）；進階席位 US$100～125／人／月（用量為標準席位 5 倍），所有席位都含 Claude Code，最低 2 席。</div>
+<div class='ln sub'>▪ Enterprise：客製化報價（SSO/SAML、資料落地、合規認證）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 長文本理解與複雜推理能力強，寫作、程式碼品質穩定，較少「一本正經胡說八道」</div>
+<div class='ln sub'>▪ Claude Code 走訂閱制，重度 coding 也不會被 token 帳單嚇到</div>
+<div class='ln sub'>▪ 免費版功能已相當完整（記憶、Skills、程式執行都在內）</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 免費版沒有 Claude Code，重度開發者必須升級才能用</div>
+<div class='ln sub'>▪ 官方只公布「倍數」而非確切訊息數，很難精算自己夠不夠用</div>
+<div class='ln sub'>▪ App 聊天與 Claude Code 共用同一額度池，白天聊太多會壓縮晚上寫程式的額度</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2026/8 有用戶電腦中了竊密程式，Claude 登入狀態被偷、額度被盜用；Anthropic 強制登出、移除綁定的卡並退款，並表示不是 Claude 本身的漏洞（已知案例之一是下載盜版遊戲）</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：個人版（Free／Pro／Max）要自己選擇是否讓對話拿去訓練，可隨時在隱私設定關閉；開啟時資料最多保存 5 年，已刪除的對話不會被拿去訓練〔官方〕</div>
+</div>
+</details>
+
+
+<details id='tool-gemini'>
+<summary>
+  <span class='tool-title'>Gemini<span class='tag-pill'>全能聊天</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 與 Google 辦公生態系整合最深的 AI</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>已重度使用 Gmail／Docs／雲端硬碟的上班族、需要處理超長 PDF（1M tokens）的研究或法務工作者、想順便解決輕量生圖需求的人。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 NT$155／月（官方台幣價）　<span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，有官方台幣價〔官方〕</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方（台幣）</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>Free 方案 $0：15GB Google 雲端儲存，支援一般問答、寫作、翻譯、摘要、輕量檔案分析；2026/10/9 起免費版只能用 Flash-Lite（3.5 Flash-Lite）模型，不能再用 Flash／Pro；Nano Banana Pro 只能少量試用，並有「5 小時＋每週」運算上限（每日確切圖片張數官方未公布，不知道）。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Google AI Plus：約 NT$155／月（US$4.99，2026年6月8日從US$7.99調降）－更高日用額度、400GB雲端儲存（2026/10/9 起 AI Plus 不再提供 Gemini 3.1 Pro；2026/11/13 起 AI Plus 在 Gemini App 與 Google 搜尋 AI 模式都不能再手動選 Pro 模型，要用 Pro 需升級 AI Pro），不含Workspace深度整合。</div>
+<div class='ln sub'>▪ Google AI Pro：NT$650／月（US$19.99）－Context Window 達 1M tokens、5TB 雲端儲存、Workspace（Gmail/Docs）整合、圖片生成約 100 張／日。</div>
+<div class='ln sub'>▪ Google AI Ultra：US$99.99／月(5倍Pro用量)或US$199.99／月(20倍用量)－2026年5月Google I/O後從單一US$249.99拆分成兩檔，Deep Think模式、20TB雲端儲存、Gemini 4 Argon 公開後優先開放、圖片生成約1,000張／日。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 免費版仍可日常問答，但 10/9 起模型降為 Flash-Lite，品質不如付費版</div>
+<div class='ln sub'>▪ 四級方案可依需求漸進升級，價格帶完整不跳空；10 月起每個模型都可選低／中／高「思考強度」</div>
+<div class='ln sub'>▪ 與 Gmail、Docs、雲端硬碟深度整合，辦公族群幾乎無痛上手</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 家庭共享方案的生圖／音樂點數是全家共用，一人用完全家當天都不能生成</div>
+<div class='ln sub'>▪ 「Workspace 整合」等關鍵功能只在特定方案才有，訂閱前要仔細比對</div>
+<div class='ln sub'>▪ Ultra 對個人用戶而言價格仍偏高（NT$6,500／月）</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2026/1 研究人員示範用藏指令的 Google 行事曆邀請騙 Gemini 洩漏會議資料，2025 年也有 3 個可外洩記憶與位置的漏洞，Google 都已修補；查無大規模帳號被盜</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：個人帳號預設會拿去改善模型，部分對話可能有人工審閱（最多保存 3 年）；關閉「保留活動記錄」可停止，但仍會保存 72 小時〔第三方整理〕</div>
+</div>
+</details>
+
+
+<details id='tool-grok'>
+<summary>
+  <span class='tool-title'>Grok<span class='tag-pill'>全能聊天</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 唯一即時整合 X 平台輿情的 AI</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要追蹤科技新聞、社群輿情、加密貨幣即時動態的人，以及 X 平台重度用戶；不使用 X 的人幾乎感受不到它的差異化優勢。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$8／月 ≈ NT$264（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>Free 方案 $0：即時網路與 X 平台搜尋、Voice Mode，文字對話約每2小時10次(較輕量的Grok 4 Mini模型)；圖片/影片生成已於2026年3月19日起完全移除免費額度，需升級付費方案才能使用。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ 🆕 The X Subscription（2026/10/12 推出，整合 Grok、Grok Bot、Cursor、X Premium）：Plus US$8／月（年繳 US$80）、Premium US$30／月（年繳 US$300，含 Grok Bot）、Super US$100／月、Ultra US$200／月；付費方案共用同一個 Grok 用量池（Grok App、X 上的 Grok、Cursor 共用）。原 SuperGrok、X Premium 舊方案可以繼續用，改訂新方案是自願的。</div>
+<div class='ln sub'>▪ SuperGrok Lite（原 US$10／月）：2026/10 查證時 xAI 官方方案頁已不再列出，是否仍可新訂閱不知道。</div>
+<div class='ln sub'>▪ SuperGrok：US$30／月－解鎖最新 Grok 4.7 模型、Expert模式、Grok Imagine圖片／影片生成、優先運算資源。</div>
+<div class='ln sub'>▪ SuperGrok Plus：US$100／月－更高用量、支援1080p影片生成、多代理推論、優先存取。</div>
+<div class='ln sub'>▪ SuperGrok Heavy（原 US$300／月）：2026/10 查證時官方方案頁也已不再列出，目前公開方案為 Free／SuperGrok／SuperGrok Plus／Enterprise；另 X Premium（US$8）／Premium+（US$40）也含 Grok 使用權。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 即時整合 X 平台討論與網路搜尋，追蹤科技新聞／輿情有獨家優勢</div>
+<div class='ln sub'>▪ DeepSearch 會清楚呈現推理與搜尋邏輯，過程透明可檢驗</div>
+<div class='ln sub'>▪ 免費版可先體驗基本聊天與搜尋功能，不用馬上付費</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 免費版已完全沒有圖片/影片生成額度，想生圖至少要升級 US$30 的 SuperGrok</div>
+<div class='ln sub'>▪ 進階方案（SuperGrok Plus）細節需登入帳號才顯示，Lite／Heavy 已從官方頁面消失</div>
+<div class='ln sub'>▪ 核心賣點（即時 X 資訊）對不使用 X 平台的人吸引力有限</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2025/8 約 37 萬則用「分享」按鈕產生的 Grok 對話被 Google 等搜尋引擎收錄、任何人都搜得到；分享前要確認內容不含個資</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：預設會拿去訓練，可在 Grok「設定 → 資料控制」關閉；X 貼文是否拿去訓練是另一個開關〔第三方整理〕</div>
+</div>
+</details>
+
+
+<details id='tool-perplexity'>
+<summary>
+  <span class='tool-title'>Perplexity<span class='tag-pill'>全能聊天/搜尋</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 會附來源引用的AI搜尋引擎</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要「有來源可查證」答案的研究者、學生、記者、分析師；已經有 ChatGPT/Claude 的人可以把 Perplexity 當作「事實查核」用的第二支 AI。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$20／月 ≈ NT$660（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>Free 方案 $0：基本搜尋無次數上限，可即時檢索網路並附編號引用來源；進階「Pro 搜尋」（多步驟深度研究）每日限約 3～5 次。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Pro：US$20／月（年繳 US$200，約合 US$17／月）－Pro 搜尋不限次數，可自由切換 GPT-4、Claude 等頂尖模型。</div>
+<div class='ln sub'>▪ Max：US$200／月（年繳 US$2,000）－最高階方案，含更高階模型與更大量使用額度。</div>
+<div class='ln sub'>▪ Education Pro：US$10／月（需 SheerID 學生／教職員驗證）－享 Pro 版功能半價優惠。</div>
+<div class='ln sub'>▪ 企業版：Enterprise Pro US$40／席／月、Enterprise Max US$325／席／月，含團隊協作空間與使用者權限管理。</div>
+<div class='ln sub'>▪ 2026/11 定價頁改用「Computer 點數」表示額外用量，Max 新訂閱贈點由 US$450 降為 US$350；方案月費不變（12/11 查證）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 每個答案都附來源連結，即時性與可查證性是同類工具中最強的</div>
+<div class='ln sub'>▪ 免費版基本搜尋不限次數，一般查資料需求不太需要升級</div>
+<div class='ln sub'>▪ Pro 版可自由切換多家頂尖模型，不用另外訂閱其他 AI</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 本質是「搜尋＋整合」工具，深度推理或創意寫作能力不如 Claude、ChatGPT</div>
+<div class='ln sub'>▪ 免費版每日 Pro 搜尋僅 3～5 次，重度研究需求很快會撞到上限</div>
+<div class='ln sub'>▪ 繁體中文在地（台灣）議題的資訊整合品質仍有進步空間</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：Comet AI 瀏覽器多次被研究人員找到漏洞（網頁藏指令可接管帳號、2026/3 行事曆邀請可讀本機檔案），已陸續修補，但修補曾被繞過；LayerX 測試 Comet 擋釣魚網站的比例很低</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：預設會拿去訓練，可在設定關閉，另有無痕模式〔第三方整理〕</div>
+</div>
+</details>
+
+
+<details id='tool-ms_copilot'>
+<summary>
+  <span class='tool-title'>Microsoft Copilot<span class='tag-pill'>全能聊天</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 深度整合 Windows／Office 的辦公室 AI</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>已經在用 Windows、Edge、Word/Excel/PowerPoint 的上班族；想要 AI 直接嵌入日常辦公軟體、不用切換視窗的人。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$19.99／月 ≈ NT$660（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>Microsoft Copilot（免費）：可在 copilot.microsoft.com、App 或 Edge 瀏覽器內使用，支援一般問答、圖片生成（Designer）、網頁瀏覽輔助，無需訂閱 Microsoft 365。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Microsoft 365 Premium：約US$19.99／月－原本獨立的「Copilot Pro」(US$20/月)已於2025年10月1日起停止販售新戶,功能整合進此方案,含Word/Excel/PowerPoint/Outlook內建Copilot、優先模型存取、最多6TB雲端儲存;既有Copilot Pro訂閱已於2026年8月1日結束；年繳 US$199.99，另有 Personal US$9.99／Family US$12.99 方案。</div>
+<div class='ln sub'>▪ Microsoft 365 Copilot（企業版）：每人每月 US$30－完整整合 Teams、SharePoint 等企業 M365 環境，含資料保護與權限控管。</div>
+<div class='ln sub'>▪ 🆕 Microsoft 365 Pro：US$99.99／月（2026/9 推出，只能月繳，最多 6 人、5TB 雲端）－AI 用量比 Premium 更高，其他功能幾乎相同。</div>
+<div class='ln sub'>▪ 🆕 2026/12/1 起美國、加拿大的 Premium／Pro 用戶，Copilot Cowork 等代理功能改為「每週用量上限」，一般 Copilot 使用不受影響（台灣是否實施不知道）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 內建即時網路搜尋，免費版就能查到最新資訊，不像部分 AI 免費版有知識截止日限制</div>
+<div class='ln sub'>▪ 深度整合 Windows、Edge、Office 生態系，不用切換視窗就能用 AI 處理文件</div>
+<div class='ln sub'>▪ 對多數個人用戶來說，免費版的日常問答、資料查詢、寫作輔助已經很夠用</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 要在 Word/Excel/PowerPoint 裡完整使用 AI，需訂閱 Microsoft 365 Premium（約 US$19.99／月）；舊的 Copilot Pro 已停售、既有訂閱已於 2026/8/1 結束</div>
+<div class='ln sub'>▪ 企業版每人每月 US$30，對中小企業是不小的負擔</div>
+<div class='ln sub'>▪ 整體創意生成與複雜推理能力，官方評測仍略遜於 Claude、ChatGPT 等專門聊天工具</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2026 年 Varonis 接連揭露「點一個連結就外洩資料」的漏洞（1 月 Reprompt、8 月個人版 CVE-2026-24301、企業版 SearchLeak），微軟都已修補，表示未發現遭實際利用</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：2026/8/18 起的新版 Copilot App 表示不拿對話訓練基礎模型（沒有開關）；舊版 App 可在「隱私 → 對話活動訓練」關閉〔第三方整理〕</div>
+</div>
+</details>
+
+  </div>
+</section>
+
+
+<section class='category' id='cat-zh'>
+  <div class='cat-header'>
+    <h2>🌐 中文AI助手</h2>
+    <p class='cat-intro'>中國陣營三強打法不同：DeepSeek 走技術開源、豆包靠免費流量、Kimi 專攻長文件與 Agent，都主打比國際大廠更低的價格。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>一句話定位</th><th>免費額度精華</th><th>最低付費門檻</th></tr></thead>
+<tbody>
+<tr>
+<td class='tcol-name'><a href='#tool-deepseek'>DeepSeek</a><span class='vendor'>深度求索（杭州）</span></td>
+<td>永久免費開源、程式與數學能力突出的中文 AI</td>
+<td>網頁版/App完全免費,無廣告無內購</td>
+<td>無消費版訂閱,API走用量計費</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-doubao'>豆包（Doubao）</a><span class='vendor'>字節跳動</span></td>
+<td>字節跳動旗下、多模態能力最完整的中文 AI 助手</td>
+<td>基礎對話免費,2026年5月起推出付費會員</td>
+<td>約人民幣68元/月（標準版）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-kimi'>Kimi</a><span class='vendor'>月之暗面（Moonshot AI）</span></td>
+<td>主打超長上下文與中文長文件處理的 AI</td>
+<td>基礎對話免費,進階功能加購會員</td>
+<td>國際版US$19/月起</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class='cards'>
+  
+<details id='tool-deepseek'>
+<summary>
+  <span class='tool-title'>DeepSeek<span class='tag-pill'>中文AI助手</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 永久免費開源、程式與數學能力突出的中文 AI</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要低成本、大量呼叫 API 的開發者；預算敏感、想要免費好用中文 AI 的一般使用者；重視「開源」與自行部署彈性的技術團隊。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：沒有個人訂閱方案（無消費版訂閱,API走用量計費）　<span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，但國安局建議避免下載、公務機關禁用</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>官方明確聲明網頁端與正版 App 完全免費、無廣告、無內購，聯網搜索、深度思考、長上下文等功能皆免費開放。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln'>沒有個人訂閱方案；僅開放 API 依 token 用量計費，目前主力 V4.1 Flash（2026/9/10 推出）輸入 US$0.30、輸出 US$1.20／百萬 token，V4 Pro 輸入 US$1.32、輸出 US$3.96，離峰時段再打 5 折，仍是同類中文模型中最低價之一，適合大量、低成本的程式化調用。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 網頁版與 App 完全免費，沒有任何內購或會員限制</div>
+<div class='ln sub'>▪ 採永久開源策略，技術社群活躍，中小型專案可直接部署使用</div>
+<div class='ln sub'>▪ API 價格是中文 AI 陣營中最低廉的選項之一，適合大量批次任務</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 消費端體驗（介面、生態整合）不如 ChatGPT、Claude 等國際大廠完整</div>
+<div class='ln sub'>▪ 複雜推理與多模態（圖片／影片）能力相對開發較晚，不是全能型工具</div>
+<div class='ln sub'>▪ 沒有付費升級選項，若需要更高穩定性或 SLA 保證需另外規劃</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：國安局 2025/11 抽測發現 DeepSeek 在 15 項資安指標中違規 8 項（蒐集位置、截圖、設備參數等），台灣公務機關已全面禁用；2025 年曾有資料庫外露、上百萬筆紀錄被看到；資料存在中國伺服器</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：預設會拿去訓練；政策寫有退出權利但可能依居住地而定，有報導指設定裡有「為所有人改善模型」可關閉；資料存在中國伺服器〔第三方整理，說法不一〕</div>
+</div>
+</details>
+
+
+<details id='tool-doubao'>
+<summary>
+  <span class='tool-title'>豆包（Doubao）<span class='tag-pill'>中文AI助手</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 字節跳動旗下、多模態能力最完整的中文 AI 助手</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>已經在用抖音生態、需要影片生成（1080P）與多模態創作的一般大眾用戶；想要「免費、順手、口語化」中文 AI 日常助手的人。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低約人民幣 68 元／月 ≈ NT$320（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣能否註冊、要不要中國手機號：不知道；國安局抽測有資安疑慮</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-3rd'>第三方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>基礎文字對話、聯網搜尋等日常功能維持免費，截至 2026 年月活躍用戶已破 1.5 億，是中國市場滲透率最高的 AI 助手之一。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln'>2026/6/24 正式推出「豆包專業版」：標準套餐連續包月人民幣 68 元（包年 688 元）、加強套餐 200 元（包年 2,048 元，額度為標準 4 倍）、高級套餐 500 元（包年 5,088 元，額度為標準 10 倍），基礎功能仍免費。（12/11 再查：未發現新變動）</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 多模態能力完整，影片生成（1080P）、3D 生成與抖音生態整合是強項</div>
+<div class='ln sub'>▪ 免費策略跑了半年多，日活躍用戶破億，產品成熟度與穩定性高</div>
+<div class='ln sub'>▪ 口語化、貼近一般大眾使用習慣，上手門檻低</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 複雜推理能力相對 DeepSeek、Kimi 等專攻技術路線的對手較弱</div>
+<div class='ln sub'>▪ 2026/6/24 才正式推出付費專業版，方案還很新</div>
+<div class='ln sub'>▪ 主要服務中國大陸用戶與生態，國際化程度不如 ChatGPT、Gemini</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：國安局 2025/11 抽測發現豆包在 15 項資安指標中違規 10 項（要求位置、蒐集截圖、強迫同意隱私條款等），台灣公務機關禁用中國廠牌 AI；資料受中國法律管轄</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：有沒有「不拿去訓練」的開關：不知道；國安局抽測發現有強迫同意隱私條款等問題〔官方抽測〕</div>
+</div>
+</details>
+
+
+<details id='tool-kimi'>
+<summary>
+  <span class='tool-title'>Kimi<span class='tag-pill'>中文AI助手</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 主打超長上下文與中文長文件處理的 AI</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要處理長篇 PDF、會議紀錄、研究報告的知識工作者；需要中文 Agent 自動化任務（K3 系列）的技術使用者。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$19／月 ≈ NT$627（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：國際版 kimi.com 台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>網頁版與 App 日常對話免費使用，基礎長文本問答與整理功能不收費。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln'>國際版會員 2026/9 起改名 Plus US$19／Pro US$39／Max US$99／Ultra US$199（月繳；年繳 Plus 約 US$15／月），舊方案（Andante／Moderato／Allegretto／Allegro）既有訂戶可續用；中國版改為 Go ¥49／Plus ¥99／Pro ¥199／Max ¥699／Ultra ¥1,399（月繳，年繳約 8 折，12/11 查證）。最新 K3.1 Pro（1M 上下文）API：輸入 US$2、輸出 US$10／百萬 token（K3 原為 US$3／US$15）；會員費和 API 費分開計算。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 長上下文處理能力是中文 AI 陣營中的強項，適合丟整份 PDF、逐字稿進去做摘要</div>
+<div class='ln sub'>▪ K3 系列鎖定 Agent 自動化任務，技術路線清晰</div>
+<div class='ln sub'>▪ 基礎功能免費，日常長文件整理需求不太需要花錢</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 2026 年市占率（月活躍用戶）相較豆包、DeepSeek 呈下滑趨勢，生態較小</div>
+<div class='ln sub'>▪ 會員定價從 US$19 到 US$199 區間跨度大，方案選擇需要仔細比較</div>
+<div class='ln sub'>▪ 英文與國際化場景的能力不是主打強項</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：Anthropic 2026/9 報告指 Moonshot 曾把部分 Kimi 使用者的請求偷偷轉給 Claude 回答、並保存對話拿去訓練；隱私權政策表示對話與上傳內容可能用於訓練模型，不建議輸入個資或公司機密</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：隱私權政策表示對話與上傳內容可能拿去訓練；能否關閉：不知道〔第三方整理〕</div>
+</div>
+</details>
+
+  </div>
+</section>
+
+
+<section class='category' id='cat-image'>
+  <div class='cat-header'>
+    <h2>🎨 圖片生成／設計</h2>
+    <p class='cat-intro'>Mixboard 目前完全免費但屬實驗性質；Nano Banana Pro 隨 Gemini 訂閱附贈、適合資訊圖表；Lovart 走「一次生成整套品牌視覺」的設計代理路線；Midjourney 畫面美感公認最強但沒有免費版；Adobe Firefly 版權最乾淨、與 Creative Cloud 整合最深；Ideogram 專改圖片內文字渲染。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>一句話定位</th><th>免費額度精華</th><th>最低付費門檻</th></tr></thead>
+<tbody>
+<tr>
+<td class='tcol-name'><a href='#tool-mixboard'>Google Mixboard</a><span class='vendor'>Google Labs</span></td>
+<td>目前完全免費的靈感拼貼畫布</td>
+<td>公開Beta,完全免費,已開放全球180+國家/地區</td>
+<td>尚未推出付費方案</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-nanobanana'>Nano Banana Pro</a><span class='vendor'>Google（Gemini）</span></td>
+<td>會思考、能生成資訊圖表的圖片模型</td>
+<td>Gemini App內少量試用,10/9起免費限制更緊</td>
+<td>隨Gemini AI Plus起(約NT$155/月)</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-lovart'>Lovart</a><span class='vendor'>Liblib</span></td>
+<td>一次 prompt 產出整套品牌視覺的設計代理</td>
+<td>每日30點,無需信用卡</td>
+<td>US$19/月起（Starter）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-midjourney'>Midjourney</a><span class='vendor'>Midjourney Inc.</span></td>
+<td>畫面美感公認最強的 AI 繪圖工具</td>
+<td>已無免費試用,需直接訂閱付費方案</td>
+<td>US$10／月（Basic）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-firefly'>Adobe Firefly</a><span class='vendor'>Adobe</span></td>
+<td>版權最乾淨、與 Creative Cloud 整合最深的 AI 創作平台</td>
+<td>免費帳號提供有限生成點數(約25點/月)</td>
+<td>US$9.99/月（Standard）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-ideogram'>Ideogram</a><span class='vendor'>Ideogram（Toronto）</span></td>
+<td>圖片內文字渲染最準確的 AI 繪圖工具</td>
+<td>每週約10點慢速生成,圖片預設公開</td>
+<td>US$20/月（Plus；Basic 已取消）</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class='cards'>
+  
+<details id='tool-mixboard'>
+<summary>
+  <span class='tool-title'>Google Mixboard<span class='tag-pill'>圖片生成</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 目前完全免費的靈感拼貼畫布</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>發想階段需要快速視覺化想法、對客戶提案前做概念驗證，但不追求最終商用成品的人；正式素材仍建議交給設計師精修。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：沒有個人訂閱方案（尚未推出付費方案）　<span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 台灣：官方稱開放全球 180+ 國家；台灣是否在名單內：不知道</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>公開 Beta 測試階段，目前完全免費使用，已從美國限定擴展到全球超過 180 個國家／地區（含台灣）。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln'>尚未公布付費方案；官方僅表示這是 Google Labs 實驗性產品，未來定價策略尚未確定。（12/11 再查：仍查不到官方定價資訊）</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 目前完全免費，沒有點數或次數限制</div>
+<div class='ln sub'>▪ 基於 Nano Banana 模型架構，「混搭」（Mix）式操作比傳統打字下 prompt 更直覺</div>
+<div class='ln sub'>▪ 擅長鎖定核心元素、僅更換背景或風格，適合系列產品圖／電商素材</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 仍屬實驗性 Beta 產品，功能與可用性可能隨時調整或下線</div>
+<div class='ln sub'>▪ 官方建議當作發想／概念驗證工具，正式產出仍需設計師精修</div>
+<div class='ln sub'>▪ 未來可能轉為付費模式，需持續關注 Google 官方公告</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無公開的重大資安事件（不代表沒有風險）（使用 Google 帳號登入，安全性跟著 Google 帳號走）</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：用 Google 帳號，依 Google 隱私權政策；是否另有不訓練的開關：不知道</div>
+</div>
+</details>
+
+
+<details id='tool-nanobanana'>
+<summary>
+  <span class='tool-title'>Nano Banana Pro<span class='tag-pill'>圖片生成</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 會思考、能生成資訊圖表的圖片模型</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要把資料、天氣、賽事等即時資訊轉成圖表或圖解的行銷／簡報工作者，以及對圖片浮水印合規（客戶會問「這圖怎麼生成的」）有要求的商業用途。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：不另收費（含在 Gemini AI Plus）　<span class='cred c-off'>官方（台幣）</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用（在 Gemini App 裡）</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方（台幣）</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費帳號可在 Gemini App「Thinking」模式試用 Nano Banana Pro，額度用完自動降級為一般版 Nano Banana（2026/10/9 調整後免費版每日確切張數官方未公布，不知道；解析度上限 1K）。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ 隨Google AI Plus(約NT$155／月,2026年6月已從US$7.99降至US$4.99)：圖片生成額度提升至約50張／日。</div>
+<div class='ln sub'>▪ 隨Google AI Pro(NT$650／月)：額度約100張／日，並開放4K輸出。</div>
+<div class='ln sub'>▪ 隨Google AI Ultra(US$99.99或US$199.99／月,2026年5月已從單一US$249.99拆分兩檔)：額度約1,000張／日。</div>
+<div class='ln sub'>▪ （Nano Banana Pro 用量與 Gemini 訂閱方案共用同一額度池，沒有獨立訂閱費用。）</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 具備推理（Thinking）能力，能生成有內容的資訊圖表、圖解，不只是美圖</div>
+<div class='ln sub'>▪ 可連結 Google 搜尋知識庫，快速把天氣、賽事等即時資訊視覺化</div>
+<div class='ln sub'>▪ 內建 SynthID 浮水印＋C2PA 內容憑證，商業／出版合規性佳</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 免費額度用完會自動降級為畫質較弱的一般版 Nano Banana</div>
+<div class='ln sub'>▪ 繁體中文圖片內文字的渲染穩定度仍待加強</div>
+<div class='ln sub'>▪ 生成速度比同系列 Flash 版（Nano Banana 2）慢，不適合大量迭代</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無帳號被盜報導；但已被大量拿來偽造收據、證件與退款對話，App Store 也出現冒名的假 App，請只用 Gemini 官方 App；Google 圖片有 SynthID 隱形浮水印可查驗</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：跟 Gemini 同一個「保留活動記錄」設定〔第三方整理〕</div>
+</div>
+</details>
+
+
+<details id='tool-lovart'>
+<summary>
+  <span class='tool-title'>Lovart<span class='tag-pill'>圖片生成</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 一次 prompt 產出整套品牌視覺的設計代理</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>沒有設計師的新創／行銷團隊需要一次生成海報＋品牌識別＋社群圖，願意為「省下請設計師的時間」付費的人。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$19／月 ≈ NT$627（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費方案提供每日／每月設計點數，無需信用卡即可測試核心生成功能。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Starter US$19（2,000 點）／Basic US$32（3,500 點）／Pro US$90（11,000 點，年繳首期促銷約 US$39／月）。</div>
+<div class='ln sub'>▪ Ultimate：US$199／月（27,000 點，年繳首期促銷約 US$99／月）；Team 需洽官方報價。</div>
+<div class='ln sub'>▪ 12/11 再查：價格未見變動；2026/10/19 推出 Lovart 2.0（Arti 設計助理）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 一次 prompt 可產出完整成品（海報系列、品牌識別套件、分鏡腳本），不只是單張圖片</div>
+<div class='ln sub'>▪ 整合 15 種以上圖片／影片生成模型（含 Wan 2.6、Seedance 2.0），自動選最適合的模型</div>
+<div class='ln sub'>▪ 支援批次生成，最多可一次產出 40 張圖片，適合系列素材</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 完整定價表未完全公開於官網文字內容，需登入結帳頁才看得到即時價格</div>
+<div class='ln sub'>▪ 高品質影片或大量品牌資產生成時，點數消耗速度快</div>
+<div class='ln sub'>▪ 免費版僅適合小規模測試，正式商業專案幾乎必須升級付費</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無公開的重大資安事件（不代表沒有風險）</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：是否拿作品訓練、能否關閉：不知道</div>
+</div>
+</details>
+
+
+<details id='tool-midjourney'>
+<summary>
+  <span class='tool-title'>Midjourney<span class='tag-pill'>圖片生成</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 畫面美感公認最強的 AI 繪圖工具</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>追求藝術風格與畫面美感的插畫師、封面設計師、視覺創作者；能接受用 Discord 或網頁操作、且願意直接付費（無免費版）的專業用戶。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$10／月 ≈ NT$330（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>目前已完全取消免費試用（原註冊贈送 25 張生成額度已取消），必須直接訂閱付費方案才能使用。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Basic：US$10／月－快速生圖模式 3.3 小時（約 200 次生成）。</div>
+<div class='ln sub'>▪ Standard：US$30／月－快速生圖模式 15 小時，並含無限量 Relax（較慢）生成模式。</div>
+<div class='ln sub'>▪ Pro：US$60／月－快速生圖模式 30 小時，並開放隱身模式（生成內容不公開）。</div>
+<div class='ln sub'>▪ Mega：US$120／月－快速生圖模式 60 小時。年繳方案平均可再省約 2 成。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 在 Artificial Analysis 圖片競技場盲測長期排名第一，畫面美感公認業界標竿；目前預設模型為 V8.2（2026/7/24 起）</div>
+<div class='ln sub'>▪ 風格強烈多樣，插畫、寫實、概念設計都有很成熟的呈現</div>
+<div class='ln sub'>▪ 訂閱付費即可商用，版權歸屬清楚</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 完全沒有免費版，連測試都要先付至少 US$10</div>
+<div class='ln sub'>▪ 需綁定 Discord 操作（或較新的網頁版），新手需要時間熟悉指令與參數</div>
+<div class='ln sub'>▪ 沒有公開 API，只能透過 Discord 或官方網頁應用生成</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無公開的重大資安事件（不代表沒有風險）</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：作品預設公開在官網；隱身模式（不公開）只有 Pro 以上方案才有；是否承諾不拿作品訓練：不清楚〔第三方整理〕</div>
+</div>
+</details>
+
+
+<details id='tool-firefly'>
+<summary>
+  <span class='tool-title'>Adobe Firefly<span class='tag-pill'>圖片生成</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 版權最乾淨、與 Creative Cloud 整合最深的 AI 創作平台</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>已經在用 Photoshop/Illustrator 的設計師、需要商用版權保障（企業侵權賠償）的品牌與行銷團隊。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$9.99／月 ≈ NT$330（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費帳號可獲得有限量的生成點數（約每月 25 點），部分進階功能（如無限畫布、影片生成）受限，足夠日常小量測試。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Standard：US$9.99／月－每月 2,000 點，解鎖商用授權。</div>
+<div class='ln sub'>▪ Pro：US$19.99／月（2026/4 從 US$29.99 調降）－每月 4,000 點，支援更高性能模型調用（如 Veo 3.1 4K 生成）、更大量點數。</div>
+<div class='ln sub'>▪ Pro Plus US$49.99（10,000 點）／Premium US$199.99（50,000 點）：2026 年新增，提供更大量影片／音訊生成點數。</div>
+<div class='ln sub'>▪ 限時優惠（Firefly Pro／Pro Plus，2026/11/10～12/6）已結束，目前恢復原價（12/11 查證）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 僅使用 Adobe Stock 與已授權／公有領域素材訓練，並提供企業版權侵權賠償保障，合規性業界最高</div>
+<div class='ln sub'>▪ 與 Photoshop、Illustrator 深度整合，「生成式向量圖」（Generative Vector）是獨家能力</div>
+<div class='ln sub'>▪ 整合多家外部模型（Nano Banana 2、Veo 3.1 等），一個平台可切換多種生成引擎</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 獨立圖片美感不算業界頂尖，不如 Midjourney 搶眼</div>
+<div class='ln sub'>▪ 點數消耗依模型、解析度、功能而異，不易一眼看出實際額度換算多少張圖</div>
+<div class='ln sub'>▪ 高階影片／音訊功能需要跳到較貴的 Pro Plus 或 Premium 方案才能用</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：Firefly 本身查無事件；但 2026/4 有駭客聲稱從 Adobe 外包客服商偷走 1,300 萬筆客服工單，Adobe 未公開證實，收到提到客服單號的可疑信要小心</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：Adobe 表示不用客戶內容訓練 Firefly；帳號裡另有「內容分析」開關可關閉〔第三方整理〕</div>
+</div>
+</details>
+
+
+<details id='tool-ideogram'>
+<summary>
+  <span class='tool-title'>Ideogram<span class='tag-pill'>圖片生成</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 圖片內文字渲染最準確的 AI 繪圖工具</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要在圖片裡放正確文字的設計師（海報、Logo、社群圖卡）；中小企業行銷需要大量文字精準的行銷素材。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$20／月 ≈ NT$660（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費方案每週約 10 點慢速生成額度（約可生成 10～40 張圖，依模型而定），所有生成圖片預設為公開、不可轉私人。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Basic（原 US$8／月）：2026/11 查證官網方案頁已不再列出，確認不再提供。</div>
+<div class='ln sub'>▪ Plus：US$20／月（年繳約 US$15／月）－2,400 點／月（2026/10 由 1,000 點提高），含無限慢速生成與私人生成。</div>
+<div class='ln sub'>▪ Pro：US$60／月（年繳約 US$42／月）－7,500 點／月，支援批次生成與更高解析度輸出。</div>
+<div class='ln sub'>▪ Team：US$30／人／月（年繳約 US$20／人／月），每人 3,600 點；目前旗艦模型為 Ideogram 4.6（2026/11 推出，可輸出 2K／4K）。</div>
+<div class='ln sub'>▪ 點數加購包：US$4 可購買 150～250 點，加購點數可跨月結轉。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 在圖片內嵌入正確、清晰文字的能力公認業界最強，海報／Logo 設計師評價高</div>
+<div class='ln sub'>▪ 免費版即含完整功能（風格、Remix、角色參考等），只是額度與公開性受限</div>
+<div class='ln sub'>▪ 入門 Plus 方案 US$20／月含 2,400 點（2026/10 提高），點數比以前多</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 免費版生成的圖片一律公開、只能下載 JPG，無法用於正式商業案件</div>
+<div class='ln sub'>▪ 訂閱內含的「優先點數」每月到期不結轉，加購點數才會累積</div>
+<div class='ln sub'>▪ 整體藝術風格辨識度不如 Midjourney，更偏向「工具型」而非「風格型」</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無公開的重大資安事件（不代表沒有風險）</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：免費版圖片預設公開；付費方案的資料保護依方案而定〔第三方整理〕</div>
+</div>
+</details>
+
+  </div>
+</section>
+
+
+<section class='category' id='cat-video'>
+  <div class='cat-header'>
+    <h2>🎬 影片生成</h2>
+    <p class='cat-intro'>Veo 3.1 免費額度最大方；Seedance 2.0（Dreamina 已上架新版 2.5）跑分最強但需第三方平台；Runway 功能最完整（影片後製）；可靈 Kling 中文最友善、性價比最高。（OpenAI Sora 的 App 已於 2026/4/26 關閉、API 於 2026/9/24 停止，已移出本清單）</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>一句話定位</th><th>免費額度精華</th><th>最低付費門檻</th></tr></thead>
+<tbody>
+<tr>
+<td class='tcol-name'><a href='#tool-veo'>Veo 3.1</a><span class='vendor'>Google DeepMind</span></td>
+<td>免費額度最大方的官方影片工具</td>
+<td>每日50點免費(約可生成5支Lite短片)+每月10支(Vids)</td>
+<td>無獨立訂閱,隨Gemini方案附贈</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-seedance'>Seedance 2.0</a><span class='vendor'>ByteDance</span></td>
+<td>跑分最強的多模態導演級影片模型</td>
+<td>Dreamina每日約225點共用點數,約可生成1-2支短片</td>
+<td>約US$5起(Dreamina,依批量計)</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-runway'>Runway</a><span class='vendor'>Runway AI</span></td>
+<td>功能最完整的 AI 影片編輯與生成平台</td>
+<td>約125點免費額度(約可生成25秒影片)</td>
+<td>US$12~15/月（Standard）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-kling'>可靈 Kling</a><span class='vendor'>快手（Kuaishou）</span></td>
+<td>性價比最高、中文最友善的 AI 影片生成工具</td>
+<td>每日約30-66點免費積分,約可生成1-6支720p短片</td>
+<td>約人民幣46~58元/月或US$10/月（海外版）</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class='cards'>
+  
+<details id='tool-veo'>
+<summary>
+  <span class='tool-title'>Veo 3.1<span class='tag-pill'>影片生成</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 免費額度最大方的官方影片工具</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>想免費試跑 AI 短影音、拍社群直式影片（Shorts/Reels）的一般創作者；不需要 API 串接的人幾乎不用花錢。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：不另收費（含在 Gemini 方案）　<span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用（Google Flow、Google Vids）</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>所有 Google 帳號（18 歲以上）都有 Google Flow 每日 50 點免費額度、Google Vids 每月 10 支免費短片，均無需信用卡。2026/12/5 起 Flow 只剩 Veo 3.1 Lite 與 Omni Flash 1.2 兩種影片模型（Veo 3.1 Fast／Quality 已退役），50 點約可生成 5 支 8 秒 720p 的 Veo 3.1 Lite 短片；免費用戶在尖峰時段（約台灣晚上 10 點到凌晨 1 點）可能暫停生成影片（12/11 查證）。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ 隨 Google AI Plus／Pro／Ultra 訂閱每月加贈 Flow 點數（英國價參考：Plus 200、Pro 1,000、Ultra 5x 10,000、Ultra 20x 25,000 點；換算：Veo 3.1 Lite 每支約 10 點（Ultra 5 點）、Omni Flash 1.2 每秒 1～3 點；12/5 起額外 AI 點數只有 Pro／Ultra 能加購）。</div>
+<div class='ln sub'>▪ 開發者 API（無免費額度）：Lite 720p 約 US$0.05／秒起、Fast 約 US$0.10／秒、4K Standard 含音訊約 US$0.60／秒（8 秒片約 US$4.80）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 消費端免費額度大方（每日 50 點，約可生成 5 支 Lite 短片），不訂閱就能長期使用</div>
+<div class='ln sub'>▪ 深度整合 Gemini 語言能力，完美支援繁體中文指令與專業鏡頭語言術語</div>
+<div class='ln sub'>▪ 原生支援 4K 升頻與直式構圖，對社群短影音友善</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 開發者 API 完全沒有免費額度，需直接付費</div>
+<div class='ln sub'>▪ Flow 點數與 API 計費是兩套獨立系統，彼此不互通</div>
+<div class='ln sub'>▪ 免費額度每日重置、不可累積到隔天</div>
+<div class='ln sub'>▪ Veo Extend（延長影片）已於 2026/11/5 退役，延長影片現在需要 Google AI Plus 以上方案</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無公開的重大資安事件（不代表沒有風險）（使用 Google 帳號）；Veo 做的逼真假影片已被拿去散播不實訊息，看到網路影片要多查證</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：用 Google 帳號，依 Google 隱私權政策；Flow 是否另有不訓練的開關：不知道</div>
+</div>
+</details>
+
+
+<details id='tool-seedance'>
+<summary>
+  <span class='tool-title'>Seedance 2.0<span class='tag-pill'>影片生成</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 跑分最強的多模態導演級影片模型</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要精準控制運鏡、多角色一致性的專業影片創作者；願意透過即夢／Dreamina 等第三方平台，並能接受點數制計費的人。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$5／月 ≈ NT$165（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：國際版 Dreamina 台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-3rd'>第三方</span>　免費額度 <span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>透過 Dreamina（即夢國際版）免費帳號，每日約 225 點共用點數（圖片／影片／編輯共用同一點數池），約可生成 1～2 支短片；純圖片生成目前完全免費。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Dreamina 已上架新版 Seedance 2.5：2026/9/23～10/9 促銷期 Basic 月繳首月 1 折（美國 US$1.50），720p 約 US$0.035／秒；促銷結束後的價格依地區而定（確切金額不知道）。</div>
+<div class='ln sub'>▪ Dreamina 月繳／年繳進階方案：最低約 US$0.055／秒（年繳），為目前市面比較中最低價之一。</div>
+<div class='ln sub'>▪ 以 10 秒 720p Pro 影片估算：約需 1,880 點，依批量與方案不同，約 US$1.91～4.60／支。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 支援多模態參考輸入（最多 9 張圖片＋3 段影片＋3 段音訊），可精準控制構圖與角色</div>
+<div class='ln sub'>▪ 具備自動分鏡與運鏡能力，生成內容鏡頭語言接近電影級</div>
+<div class='ln sub'>▪ 在 Artificial Analysis 文生影片（含音訊）與圖生影片競技場均排名第一</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 完整功能官方僅透過即夢（需陸版帳號）或 Dreamina、CapCut、Freepik 等第三方平台使用，沒有獨立官方訂閱頁</div>
+<div class='ln sub'>▪ 點數消耗高，重度使用者實際成本可能超過同級訂閱制影片工具</div>
+<div class='ln sub'>▪ 上線後曾引發訓練資料版權爭議，好萊塢片商已提出質疑</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2026/2 Seedance 2.0 被發現只上傳照片就能自動配出本人聲音，字節跳動緊急停用該功能；字節跳動旗下產品資料可能受中國法律管轄，避免上傳他人或敏感照片</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：字節跳動旗下，是否拿作品訓練、能否關閉：不知道</div>
+</div>
+</details>
+
+
+<details id='tool-runway'>
+<summary>
+  <span class='tool-title'>Runway<span class='tag-pill'>影片生成</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 功能最完整的 AI 影片編輯與生成平台</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要影片轉影片、運動筆刷、綠幕移除等專業後製功能的影片創作者／團隊；好萊塢等級特效工作室也在用的專業選擇。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$15／月 ≈ NT$495（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費方案提供約 125 點生成額度（約可生成 25 秒影片），可用來測試文生影片、圖生影片等核心功能。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Standard：約 US$12～15／月－除 Runway 自家模型外，同時每月 625 點，可用自家 Gen-4.5，也可調用 Veo 3.1、Kling 3.0 Pro、Seedance 2.0、FLUX.2 等第三方模型，等於「一份訂閱看多家片庫」。</div>
+<div class='ln sub'>▪ Pro：US$28（年繳）～35／月（2,250 點）；Max：US$76（年繳）～95／月（9,500 點，取代已退役的 Unlimited；舊 Unlimited 用戶 2026/12/1 起分批轉到 Max，Max 不含 Explore 模式）；Enterprise 另議。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 除生成外，還有影片轉影片（風格轉換）、運動筆刷、綠幕移除、影片延伸等專業後製工具，功能完整度同類最高</div>
+<div class='ln sub'>▪ 訂閱可同時使用自家模型與 Veo 3.1、Kling 3.0 等第三方模型，彈性大</div>
+<div class='ln sub'>▪ 已被多部好萊塢電影特效團隊採用，專業可信度高</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 免費額度僅約 25 秒影片，測試空間有限</div>
+<div class='ln sub'>▪ 功能選單多、專業術語較多，新手上手曲線比單純的文字轉影片工具陡</div>
+<div class='ln sub'>▪ 多模型調用雖有彈性，但費用與點數換算需要花時間搞懂</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無公開的重大資安事件（不代表沒有風險）</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：依方案與合約而定，個人版細節：不知道〔第三方整理〕</div>
+</div>
+</details>
+
+
+
+
+
+<details id='tool-kling'>
+<summary>
+  <span class='tool-title'>可靈 Kling<span class='tag-pill'>影片生成</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 性價比最高、中文最友善的 AI 影片生成工具</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>預算有限、需要中文 prompt 效果好的兩岸創作者；日常社群短影音、電商產品影片等高頻次、低預算需求。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$10／月 ≈ NT$330（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：海外版台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-3rd'>第三方</span>　免費額度 <span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費版每天提供約 30～66 點積分（24 小時刷新、不累計），約可生成 1～6 支 720p 短片，但需排隊等待（5～30 分鐘）且有 Kling 浮水印。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ 初級版：約人民幣 46～58 元／月－660 點，約可生成數十支影片。</div>
+<div class='ln sub'>▪ 黃金版：約人民幣 186～234 元／月－3,000 點，約可生成 150 個 720p 影片，圖片 3.0 模型全年免費。</div>
+<div class='ln sub'>▪ 鉑金版／至尊版：人民幣 466 元至 1,149 元／月－更高點數與 4K 畫質、數字人 2.0 等進階功能。</div>
+<div class='ln sub'>▪ 海外版（Kling）：Standard US$10（660 點）／Pro US$37（3,000 點）／Premier US$92（8,000 點）／Ultra US$180（26,000 點），年繳約省 34%，支援台灣信用卡付款。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 中文語義理解與人物動作自然度表現突出，對中文使用者 prompt 效果最好；最新模型 Kling 4.0（2026/10/15 全面上線，單支最長 30 秒、可用 10 張關鍵影格控制）</div>
+<div class='ln sub'>▪ 價格是同類國際影片工具的約三分之一，性價比公認最高</div>
+<div class='ln sub'>▪ 免費額度充足，一般測試與輕度使用完全不用付費</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 免費版生成內容帶有 Kling 浮水印，且解析度上限僅 720p</div>
+<div class='ln sub'>▪ 尖峰時段排隊時間長（5～30 分鐘），付費用戶才有優先排隊權</div>
+<div class='ln sub'>▪ 主要面向中文／亞洲市場，國際化與英文介面完整度不如 Runway</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：Kling 本身查無帳號被盜；但 2025 年起有大量冒名 Kling 的 Facebook 廣告與假網站，下載「生成結果」其實是木馬與竊密程式，請只從官方網站或 App 商店使用</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：一般服務條款允許拿內容訓練，可撤回授權〔第三方整理〕</div>
+</div>
+</details>
+
+  </div>
+</section>
+
+
+<section class='category' id='cat-code'>
+  <div class='cat-header'>
+    <h2>💻 AI程式開發</h2>
+    <p class='cat-intro'>Cursor（2026/11/30 改名 Grok Build）走獨立 IDE、Agent 自動化能力最強路線；GitHub Copilot 靠 IDE 覆蓋範圍最廣、價格最親民取勝；🆕 Orca 本身不是 AI，而是免費的「代理總控台」，把你已訂閱的 Claude Code、Codex、Grok 等多個寫程式代理放在同一個 App 裡同時跑、互相分工。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>一句話定位</th><th>免費額度精華</th><th>最低付費門檻</th></tr></thead>
+<tbody>
+<tr>
+<td class='tcol-name'><a href='#tool-cursor'>Grok Build（原 Cursor）</a><span class='vendor'>SpaceX（原 Anysphere）</span></td>
+<td>AI 原生的程式編輯器，Agent 自動化能力最強</td>
+<td>有限額度免費試用(依方案調整,常態性變動)</td>
+<td>US$8/月（Plus,僅Grok模型）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-gh_copilot'>GitHub Copilot</a><span class='vendor'>GitHub（Microsoft）</span></td>
+<td>IDE 相容性最廣、CP 值最高的程式碼助手</td>
+<td>每月2,000次程式碼補全+50次聊天,永久免費</td>
+<td>US$10/月（Pro）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-orca'>Orca 🆕</a><span class='vendor'>Stably AI</span></td>
+<td>同時指揮多個寫程式 AI 代理的免費總控台</td>
+<td>App 本身免費開源(需自備 Claude Code 等訂閱)</td>
+<td>免費（AI 額度用你自己的訂閱）</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class='cards'>
+  
+<details id='tool-cursor'>
+<summary>
+  <span class='tool-title'>Grok Build（原 Cursor）<span class='tag-pill'>AI程式開發</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 AI 原生的程式編輯器，Agent 自動化能力最強</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要多檔案自動重構、大規模程式碼變更的資深工程師；願意為「複雜任務自動執行」付費的專業開發團隊。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$8／月 ≈ NT$264（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-tbd'>待確認</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>提供免費層級可試用基本 AI 補全與有限的 Agent 請求額度，實際額度會隨官方調整，並非固定數字。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln'>2026/10/12 起方案大改版（Cursor 2026/8 被 SpaceX 收購，新訂閱改經由 The X Subscription 購買，與 Grok、X Premium 同一份帳單；舊 Hobby／Pro／Pro+／Ultra／舊 Teams 方案停止新購，舊用戶可續用）：</div>
+<div class='ln sub'>▪ Plus：US$8／月－只能用 Grok 模型，不含雲端 Agent、Bugbot、自備 API 金鑰。</div>
+<div class='ln sub'>▪ Premium：US$30／月－4 倍 Plus 用量，含雲端 Agent、Bugbot，取代 Pro 成為主力入門付費方案。</div>
+<div class='ln sub'>▪ Super：US$100／月（15 倍 Plus 用量、尖峰優先）；Ultra：US$200／月（50 倍、最早用到新模型）。</div>
+<div class='ln sub'>▪ Claude／GPT／Gemini 改為依 API 牌價另外儲值計費；用量改每週重置。原 Pro（US$20）與 Pro+ 停止新申請，舊 Pro 用戶暫時維持原價；學生方案現況不知道。</div>
+<div class='ln sub'>▪ 🆕 2026/11/30 Cursor 正式改名 Grok Build（桌面 App 重寫，官方稱快 3～10 倍）；12/7 起在 Slack／GitHub 要改標 @Build。</div>
+<div class='ln sub'>▪ OpenAI 模型：GPT-5.6 系列 12/1 從價目表移除，12/7 起 GPT-6／GPT-6.2 Astra 又列回、依 API 牌價計費（12/11 查證）；Anthropic、Google 模型照常可用。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ Composer 2 + Background Agents 的多步驟自動化能力，是市面上最強的 Agent 組合之一</div>
+<div class='ln sub'>▪ 支援多家前沿模型（Claude、GPT、Gemini）自由切換，不綁定單一供應商</div>
+<div class='ln sub'>▪ 獨立 IDE 設計，深度整合 AI 於整個開發流程，不只是外掛</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 想用 Claude／GPT 等前沿模型要 Premium（US$30）以上再另外儲值，費用比 GitHub Copilot 高</div>
+<div class='ln sub'>▪ 2026/10/12 改版後前沿模型改按 API 牌價另計，頻繁呼叫的重度用戶實際花費可能超出預期</div>
+<div class='ln sub'>▪ 獨立 IDE 介面僅英文，沒有正式中文化版本（不影響 AI 理解中文輸入）</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2026 年接連被揭露多個高風險漏洞（如 CVE-2026-50548／50549、CVE-2026-26268），惡意程式碼庫或網頁可藉提示注入在電腦上執行程式，都已在新版修補，務必保持最新版</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：原 Cursor 有「隱私模式」（開啟後不保存程式碼）；改名 Grok Build 後是否不變：不知道</div>
+</div>
+</details>
+
+
+<details id='tool-gh_copilot'>
+<summary>
+  <span class='tool-title'>GitHub Copilot<span class='tag-pill'>AI程式開發</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 IDE 相容性最廣、CP 值最高的程式碼助手</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>已經深度使用 GitHub 工作流的團隊；預算有限但需要穩定 AI 補全的個人開發者、學生；需要多種 IDE（VS Code／JetBrains／Xcode）支援的工程師。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$10／月 ≈ NT$330（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費方案每月提供 2,000 次程式碼補全建議與 50 次聊天請求，對輕量使用者已相當夠用，且為永久免費（非試用期）。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln'>Pro：US$10／月－補全與聊天請求不限次數，並可使用 GitHub Issues→PR 自動化（Coding Agent）。2026 年 6 月起全面轉為 AI Credits 用量計費模式，頻繁呼叫前沿模型可能超出額度。Pro 每月含 US$15 AI Credits（不含 Opus 模型）；Pro+ US$39／月（US$70 Credits、全部模型）；2026/6 新增 Max US$100／月（US$200 Credits、優先存取）。新用戶申請已於 2026/6/17 起陸續重新開放。付費方案用 Copilot Fusion（自動挑選並組合模型）到 2026/12/31 前模型費打 7 折（12/11 查證）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 支援 40+ 種 IDE，是唯一同時覆蓋 VS Code、JetBrains、Xcode 的 AI 助理</div>
+<div class='ln sub'>▪ 免費方案「永久免費」且額度對多數輕度用戶已足夠，不是短期試用</div>
+<div class='ln sub'>▪ US$10／月的 Pro 方案是同價位中功能最完整的選擇，CP 值高</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 在複雜多檔案 Agent 任務的能力上，官方評測略遜於 Cursor</div>
+<div class='ln sub'>▪ 2026/4～6 月曾暫停新用戶申請 58 天，方案與計費政策變動頻繁</div>
+<div class='ln sub'>▪ 2026 年 6 月改用 AI Credits 計費後，重度使用前沿模型的費用可能難以預估</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2025 年 CamoLeak 漏洞（CVSS 9.6）可透過 PR 裡隱藏的指令，偷走私人程式碼庫的金鑰與原始碼，GitHub 已修補</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：2026/4/24 起 Free／Pro／Pro+ 預設拿互動資料訓練，可在 GitHub「設定 → Copilot → Privacy」關閉；Business／Enterprise 不受影響〔官方〕</div>
+</div>
+</details>
+
+<details id='tool-orca'>
+<summary>
+  <span class='tool-title'>Orca 🆕<span class='tag-pill'>AI程式開發</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 同時指揮多個寫程式 AI 代理的免費總控台</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>已經在用 Claude Code、Codex 等指令列代理、想同時開好幾個代理分工的工程師；想讓 Bot 從 Slack、GitHub、Linear 接工作，或設定每晚自動跑的維護任務。需要懂 git、終端機等寫程式基礎，不會寫程式的人不適合（12/12 查證）。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：不另收費（App 免費，AI 額度用你自己的訂閱）　<span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用（Windows／Mac／Linux）</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/12；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>Orca 是 MIT 授權的免費開源 App（Windows、Mac、Linux 都有，另有 iOS／Android 手機 App 可接收通知、回覆代理），由 Y Combinator 投資的舊金山新創 Stably AI 開發，GitHub 約 12 萬顆星。App 本身不收費，但裡面跑的 AI 用的是你自己的 Claude Code、Codex、Grok 等訂閱或 API 額度。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ App：免費。</div>
+<div class='ln sub'>▪ AI 費用：沿用你已訂閱的方案（例如 Claude Pro US$20／月起），可存多個 Claude、Codex 帳號切換，App 內顯示用量與上限。</div>
+<div class='ln sub'>▪ 選用的雲端虛擬機、Bot 轉送服務會另外計費，官網未公布價格（不知道）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 支援 40 種以上代理（Claude Code、Codex、Grok、Cursor、GitHub Copilot、OpenCode、Pi 等），能讓一個「協調代理」把大任務拆給多個工作代理，各自在獨立的工作區做事</div>
+<div class='ln sub'>▪ 同一段對話可用聊天介面或終端機看，內建編輯器、瀏覽器、差異比對；可接 SSH 遠端主機、本機電腦操作，代理需要你時手機會通知</div>
+<div class='ln sub'>▪ 跑在你自己的電腦上，能碰到本機檔案與內網，這是 Muse、Duet、Dots 這類雲端代理做不到的</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 同時跑 3～4 個 Claude Code 或 Codex，訂閱用量會快 3～4 倍用完</div>
+<div class='ln sub'>▪ 介面與設定都以工程師為對象（git worktree、指令列），學習門檻高；網路上「一小時做完三天工作」等心得屬個人經驗，未經獨立測試</div>
+<div class='ln sub'>▪ 官方頁面有寫 SSH 遠端與本機電腦操作，但沒寫 RDP、VNC 或 LINE 整合（網路文章提到的這些可能是使用者自行串接，不知道）</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無 Orca 本身被駭或帳號被盜的報導；但它能在你電腦上直接執行指令、讀寫所有檔案，同類寫程式工具（如 Cursor）今年就多次被揭露「惡意網頁或程式碼藏指令即可在電腦上執行程式」的漏洞，全自動無人看管時風險更高，建議只開必要權限並保持最新版</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：裝在自己電腦上，資料不經 Orca 伺服器轉送；對話資料政策依你接的 Claude Code／Codex 等〔第三方整理〕</div>
+</div>
+</details>
+
+  </div>
+</section>
+
+
+<section class='category' id='cat-audio'>
+  <div class='cat-header'>
+    <h2>🎵 AI音樂／語音</h2>
+    <p class='cat-intro'>Suno 專攻「完整歌曲」，ElevenLabs 專攻「逼真語音與配音」，兩者互補而非直接競爭。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>一句話定位</th><th>免費額度精華</th><th>最低付費門檻</th></tr></thead>
+<tbody>
+<tr>
+<td class='tcol-name'><a href='#tool-suno'>Suno</a><span class='vendor'>Suno Inc.</span></td>
+<td>文字生成完整歌曲的音樂創作工具</td>
+<td>每日50點免費點數,約可生成10首歌(僅個人非商用)</td>
+<td>US$10/月（Pro）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-elevenlabs'>ElevenLabs</a><span class='vendor'>ElevenLabs</span></td>
+<td>業界公認最自然的 AI 語音生成與克隆工具</td>
+<td>每月約10,000點數(約10分鐘語音),不可商用</td>
+<td>US$6/月（Starter）</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class='cards'>
+  
+<details id='tool-suno'>
+<summary>
+  <span class='tool-title'>Suno<span class='tag-pill'>AI音樂/語音</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 文字生成完整歌曲的音樂創作工具</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>不懂樂理但想快速做出完整歌曲（含歌詞、旋律、人聲）的內容創作者；需要幫影片配上原創主題曲的 YouTuber。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$10／月 ≈ NT$330（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費帳號每天有 50 點數，每次生成消耗 10 點，等於一天最多可免費生成 10 首完整歌曲（v4.5 模型），但下載的音樂僅限個人非商業用途。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Pro：US$10／月（年繳約 US$8／月）－2,500 點／月，取得商業使用授權，可上傳 YouTube 營利或用於廣告。</div>
+<div class='ln sub'>▪ Premier：US$30／月（年繳約 US$24／月）－10,000 點／月，並開放 Suno Studio 進階編輯工具。</div>
+<div class='ln sub'>▪ 🆕 Platinum：US$120／月（年繳約 US$100／月，2026/11/17 推出）－唯一含影片點數的方案（每月 20,000 Visual 點），可用新功能 Visuals 把歌曲做成最長 15 秒、對嘴的短片；另含每月 15,000 歌曲點數、120 首可商用下載。</div>
+<div class='ln sub'>▪ 下載上限（2026/9/3 起）：免費版不能下載、Pro 每月 20 首、Premier 每月 60 首（限制的是下載，不是生成）。</div>
+<div class='ln sub'>▪ 黑色星期五優惠（2026/11/24～12/1）已結束，目前恢復原價（12/11 查證）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 不需要任何樂理知識，一句話就能生成有歌詞、旋律、人聲的完整歌曲</div>
+<div class='ln sub'>▪ 免費版每天 50 點、可生成約 10 首歌，測試與個人娛樂用途完全不用付費</div>
+<div class='ln sub'>▪ 在 ELO 音質評分中長期是同類工具（Suno v5）的品質標竿，人聲細節表現突出</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 免費版下載的歌曲只能個人非商業使用，想上傳 YouTube 營利就必須升級 Pro</div>
+<div class='ln sub'>▪ 說唱（Rap）、口白等特定曲風的人聲表現仍偏合成感</div>
+<div class='ln sub'>▪ 與環球、索尼等唱片公司的版權訴訟尚未完全落幕，長期版權風險需留意</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2025/11 遭駭、2026/7 才曝光：約 5,530 萬個帳號的姓名、地址、電話、購買紀錄與部分卡號外洩（不含完整卡號）；有 Suno 帳號的人建議改密碼、留意詐騙信</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：官方揭露會用使用者內容訓練模型；未查到關閉方式〔官方〕</div>
+</div>
+</details>
+
+
+<details id='tool-elevenlabs'>
+<summary>
+  <span class='tool-title'>ElevenLabs<span class='tag-pill'>AI音樂/語音</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 業界公認最自然的 AI 語音生成與克隆工具</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要高品質配音、Podcast 旁白、多國語言影片翻譯配音的內容創作者；需要語音複刻（Voice Cloning）建立品牌專屬聲音的企業。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$6／月 ≈ NT$198（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費方案每月約 10,000 點數（約可生成 10 分鐘語音），可使用標準語音庫，但不含語音複刻功能，且生成內容不可用於商業用途。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Starter：US$6／月（首月常有 US$1 優惠）－30,000 點數（約 30 分鐘），解鎖即時語音複刻與商業授權。</div>
+<div class='ln sub'>▪ Creator：US$22／月－121,000 點數（約 120 分鐘），開放專業級語音複刻與 192kbps 高音質。</div>
+<div class='ln sub'>▪ Pro：US$99／月－600,000 點數（約 600 分鐘），適合企業級大量配音需求。</div>
+<div class='ln sub'>▪ Scale／Business：US$299～990／月－更大量點數與多席位協作，企業與代理商適用。</div>
+<div class='ln sub'>▪ 目前主力模型為 Eleven v4；付費方案未用完點數可保留最多 2 個月；Starter 首月 US$1 優惠到 2026/12/15（12/11 查證）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 語音自然度公認業界最強，side-by-side 比較幾乎每次都勝出</div>
+<div class='ln sub'>▪ 支援即時與專業級語音複刻（Voice Cloning），可打造品牌專屬聲音</div>
+<div class='ln sub'>▪ 商業授權條款清楚透明，訓練資料已取得授權，版權爭議風險低</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 免費版不可商用，且很多評測反映免費額度測試沒幾次就用完</div>
+<div class='ln sub'>▪ 計費單位是「點數（約等於字元數）」而非直覺的分鐘數，換算方式需要花時間理解</div>
+<div class='ln sub'>▪ 對話式 AI（Conversational AI）採取獨立按分鐘計費，容易跟主要訂閱方案的點數搞混</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無帳號被盜報導；但消費者報告評估其聲音複製只要勾選同意、防冒用不足，聲音複製已被用於假綁架、假冒親友詐騙，接到「熟人聲音」要錢的電話要再三確認</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：一般個人服務允許拿去訓練，可選擇退出；企業版另有規範〔第三方整理〕</div>
+</div>
+</details>
+
+  </div>
+</section>
+
+
+<section class='category' id='cat-office'>
+  <div class='cat-header'>
+    <h2>📊 辦公／簡報</h2>
+    <p class='cat-intro'>Notion AI 把 AI 嵌入你已經在用的筆記／知識庫；Gamma 專注把一句話變成一份設計好的簡報／文件，兩者定位不同。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>一句話定位</th><th>免費額度精華</th><th>最低付費門檻</th></tr></thead>
+<tbody>
+<tr>
+<td class='tcol-name'><a href='#tool-notion'>Notion AI</a><span class='vendor'>Notion Labs</span></td>
+<td>深度嵌入筆記與知識庫工作流的 AI 同事</td>
+<td>Free/Plus方案共用20次一次性AI試用額度(非每月重置)</td>
+<td>US$20/人/月（Business,含完整AI功能）</td>
+</tr><tr>
+<td class='tcol-name'><a href='#tool-gamma'>Gamma</a><span class='vendor'>Gamma Tech</span></td>
+<td>一句話生成簡報、文件、網頁的 AI 設計工具</td>
+<td>一次性400點(不每月補充),支援繁中</td>
+<td>US$9/月起（Plus）</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class='cards'>
+  
+<details id='tool-notion'>
+<summary>
+  <span class='tool-title'>Notion AI<span class='tag-pill'>辦公/簡報</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 深度嵌入筆記與知識庫工作流的 AI 同事</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>已經把文件、專案、會議記錄集中在 Notion 管理的團隊；需要 AI 直接讀取 Slack、Google Drive、GitHub 等跨平台資料回答問題的知識工作者。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$20／月 ≈ NT$660（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費版（Free）與進階版（Plus）僅提供每個工作區一次性 20 次 AI 回覆試用額度，並非每月重置，用完需升級才能持續使用完整 AI 功能。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Business：US$20／人／月（年繳；月繳 US$24）－完整開放 Notion AI 功能，含會議記錄（2026/12 改名 Notion Notetaker）、跨平台搜尋（Slack/Google Drive/GitHub/Jira）。</div>
+<div class='ln sub'>▪ Notion 點數（僅 Business／Enterprise 可買）：2026/11/29 起 Custom Agents 不再單獨按 US$10／1,000 點計價，改先用每人內含點數，不夠再扣工作區加購的點數；12/1 起會議記錄也扣 Standard 點數，約每小時 10 點（12/11 查證）。</div>
+<div class='ln sub'>▪ 2026/11/2 起 Business／Enterprise 每人每月內含 1,500 Standard 點＋500 Select 點（每月重置、不累積），用完才扣工作區另外購買的 Notion 點數。</div>
+<div class='ln sub'>▪ Enterprise：客製化報價，含 Custom Agents 與 24/7 自動化模式。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 能直接串接讀取 Slack、Google Drive、GitHub 等外部平台資料，回答時會附原始來源連結</div>
+<div class='ln sub'>▪ 2026 年推出 Custom Agents，可針對客服回報、文件審核等情境建立專屬自動化流程</div>
+<div class='ln sub'>▪ 已經用 Notion 當主要知識庫的團隊，AI 功能完全嵌入既有工作流，不用切換工具</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 免費版的 20 次 AI 額度是「一次性」而非每月重置，用完就得付費，新手很容易誤解</div>
+<div class='ln sub'>▪ 完整 AI 功能綁在 US$20／人／月的 Business 方案，對只想試用 AI 的人門檻偏高</div>
+<div class='ln sub'>▪ 若只是要日常聊天寫作，不少用戶認為疊加 Notion AI 費用不如直接用 ChatGPT 或 Claude</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2025/9 Notion 3.0 推出 AI 代理後，研究人員示範用藏白字指令的 PDF 就能騙代理外洩資料；Notion 已加強偵測，並改成開啟可疑連結前需使用者同意</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：預設不拿客戶資料訓練，合約也禁止 AI 供應商拿去訓練〔官方〕</div>
+</div>
+</details>
+
+
+<details id='tool-gamma'>
+<summary>
+  <span class='tool-title'>Gamma<span class='tag-pill'>辦公/簡報</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 一句話生成簡報、文件、網頁的 AI 設計工具</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要快速產出簡報但不想自己排版的行銷／業務人員；想把簡報、文件、社群貼文用同一個工具搞定的個人創作者或小團隊。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$12／月 ≈ NT$396（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，支援繁中，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費方案提供基礎生成點數可製作簡報、文件、網頁，介面完整支援繁體中文，適合輕度、偶爾使用的需求。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Plus US$9（1,000 點）／Pro US$18（4,000 點）／Ultra US$90（20,000 點），皆為每席每月（Plus、Pro 為年繳價，月繳 Plus US$12、Pro US$25）；Ultra，可存取最先進的文字／圖片／影片模型，支援最多 100 個自訂網域。</div>
+<div class='ln sub'>▪ 年繳可省最高約 28%；未使用點數可結轉至下月，最多累積到當月額度 2 倍。</div>
+<div class='ln sub'>▪ 免費賺點數：推薦好友或邀請隊友加入工作區，雙方各得 200 點。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 把「設計」這件事交給 AI 負責，使用者只要專注內容，不用自己排版調色</div>
+<div class='ln sub'>▪ 同一工具可產出簡報、文件、網頁、社群貼文多種格式，不用切換軟體</div>
+<div class='ln sub'>▪ 2026 年推出 Gamma Imagine，可在平台內直接生成品牌 Logo、資訊圖表等視覺素材</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 免費方案點數有限，經常製作簡報的使用者很快就需要升級付費</div>
+<div class='ln sub'>▪ 自動排版雖然快，但客製化與精細調整的自由度不如 PowerPoint 等傳統工具</div>
+<div class='ln sub'>▪ 點數消耗依模型與功能而異，不容易一眼看出「一份簡報大概要花多少點數」</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無帳號被盜報導；但 Gamma 做的簡報頁已多次被駭客拿來當釣魚跳板，引導到假的微軟登入頁，收到 gamma.app 連結要你「登入看文件」要特別小心</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：是否拿內容訓練、能否關閉：不知道</div>
+</div>
+</details>
+
+  </div>
+</section>
+
+
+<section class='category' id='cat-ecosystem'>
+  <div class='cat-header'>
+    <h2>🌐 多模態生態系</h2>
+    <p class='cat-intro'>MiniMax 是唯一橫跨文字、音樂、影片、語音、程式碼的一站式平台，用一組 Token Plan 點數打通所有產品線，適合技術背景、願意自行試算用量成本的使用者。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>一句話定位</th><th>免費額度精華</th><th>最低付費門檻</th></tr></thead>
+<tbody>
+<tr>
+<td class='tcol-name'><a href='#tool-minimax'>MiniMax</a><span class='vendor'>稀宇科技（上海）</span></td>
+<td>一組訂閱打通文字／音樂／影片／語音的中國 AI 生態系</td>
+<td>各產品線提供少量試用額度,無統一標準</td>
+<td>US$22/月起(M Plan Go)</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class='cards'>
+  
+<details id='tool-minimax'>
+<summary>
+  <span class='tool-title'>MiniMax<span class='tag-pill'>多模態生態系</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 一組訂閱打通文字／音樂／影片／語音的中國 AI 生態系</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>需要同時用到多種生成能力（寫程式＋配樂＋短片＋語音）、願意自行試算用量成本以省錢的技術型使用者；不想比較多個工具定價的人可能會覺得入口太分散。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$22／月 ≈ NT$726（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：國際版台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-tbd'>待確認</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>MiniMax Agent App 標示為「免費＋App 內購買」；旗下各產品線（M3 語言模型、Hailuo 影片、Music、Speech）多提供新用戶少量免費試用額度，但沒有統一、公開的免費用量標準。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Token Plan 預付點數包：Starter US$5／5,000 點、Growth US$25／25,000 點、High Volume US$100／100,000 點（點數效期 1 年）。</div>
+<div class='ln sub'>▪ MiniMax Music：約 US$0.15／首（最長 5 分鐘曲目），歌詞生成另計 US$0.01／首。</div>
+<div class='ln sub'>▪ API：輸入 token 低至 US$0.30／百萬（未達 512K 上下文），適合大量程式化調用。</div>
+<div class='ln sub'>▪ Token Plan 月訂閱 2026/8/26 漲價 10%：Plus US$22、Max US$55、Ultra US$132；影片模型 2026/7 起由 MiniMax-H3 取代 Hailuo、改按秒計費；Music API 2026/8/26 起停止新用戶申請。</div>
+<div class='ln sub'>▪ M Plan 已取代 Token Plan（Token Plan 不再開放新購）：Go US$22／Explore US$55（含 H3 影片）／Build US$132，2026/12/7 新增 Scale US$200（年繳約 83 折）；新旗艦模型 M4 於 2026/12/3 推出，M Plan 用戶不另收費（12/11 查證）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 一組 Token Plan 訂閱可跨 CLI、API、Agent、音樂、影片、語音共用點數</div>
+<div class='ln sub'>▪ M3 語言模型上下文長度可達 1M tokens，適合長文件分析</div>
+<div class='ln sub'>▪ Agent 桌面版支援多智能體並行協作，可處理單一 Agent 難以獨力完成的長流程任務</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 產品線眾多（Chat／Code／Hub／Hailuo／Token Plan 等入口分散），初次使用容易搞不清楚差異</div>
+<div class='ln sub'>▪ 官方建議正式量產環境改用「用量計費」而非訂閱制，成本需自行試算</div>
+<div class='ln sub'>▪ 訂閱包含的月度額度用不完不會結轉到下個月</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：2026/11 資安公司 Dragos 測試發現，送到 MiniMax 的提示詞裡的網址（包括標記「不保存資料」的）幾天後會被存取；MiniMax 說是內部安全系統掃描，不建議輸入機密或私人連結</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：是否拿去訓練、能否關閉：不知道；另見上方 Dragos 測試事件</div>
+</div>
+</details>
+
+  </div>
+</section>
+
+
+<section class='category' id='cat-meeting'>
+  <div class='cat-header'>
+    <h2>📝 會議記錄</h2>
+    <p class='cat-intro'>Fathom 幾乎是目前同類工具中免費版最大方的選擇，錄製與轉錄無限制，只有「進階 AI 摘要」每月 5 通的限制值得留意。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>一句話定位</th><th>免費額度精華</th><th>最低付費門檻</th></tr></thead>
+<tbody>
+<tr>
+<td class='tcol-name'><a href='#tool-fathom'>Fathom</a><span class='vendor'>Fathom AI</span></td>
+<td>免費版最佳的 AI 會議記錄工具</td>
+<td>錄製/轉錄無限次數,進階AI摘要每月限5通</td>
+<td>US$16~20/月(Premium)</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class='cards'>
+  
+<details id='tool-fathom'>
+<summary>
+  <span class='tool-title'>Fathom<span class='tag-pill'>會議記錄</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 免費版最佳的 AI 會議記錄工具</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>業務、客服、顧問等每天開很多視訊會議、需要事後快速回顧重點的人；每月開會不到 5 次重要會議的輕度用戶，免費版就很夠用。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$20／月 ≈ NT$660（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用，不用 VPN</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>免費版可「無限次數、無時長上限」錄製與轉錄會議逐字稿，但進階 AI 摘要每月僅限前 5 通電話，超過後僅提供基礎時間軸範本摘要。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ Premium：US$20／月（年繳 US$16）－解鎖無限進階 AI 摘要、自訂摘要範本、CRM 自動同步（HubSpot／Salesforce）。</div>
+<div class='ln sub'>▪ Team Edition US$19（年繳 US$15，最低 2 席）／Business US$34（年繳 US$25）：另加共享資料夾、團隊分析、優先客服支援。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 免費版「錄製與轉錄無限次數、無時長上限」在同類工具中相當罕見</div>
+<div class='ln sub'>▪ AI 摘要多在會議結束後 30 秒內產生，速度快</div>
+<div class='ln sub'>▪ 逐字稿直接連結影片時間戳記，一鍵跳轉到任何一句話的當下畫面</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 免費版進階 AI 摘要每月僅 5 通，超過後只剩陽春時間軸摘要</div>
+<div class='ln sub'>▪ 以「看得見的機器人」身分加入會議，部分與會者會不自在（2026年8月起有Beta免機器人模式）</div>
+<div class='ln sub'>▪ 主要針對排定好的線上視訊會議設計，不支援電話或現場實體錄音</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無資料外洩報導；但免費版預設把去識別化的會議資料拿去訓練模型（可在設定關閉），2026/9 已被 Superhuman（原 Grammarly）收購；錄音前應先取得與會者同意</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：免費版預設用去識別化的會議資料訓練模型，可在設定關閉〔第三方整理〕</div>
+</div>
+</details>
+
+  </div>
+</section>
+
+
+<section class='category' id='cat-language'>
+  <div class='cat-header'>
+    <h2>🗣️ 語言學習</h2>
+    <p class='cat-intro'>Speakly 走「高頻單字優先」的效率學習路線，適合短期衝刺基礎溝通能力，但沒有真正永久免費版。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>工具</th><th>一句話定位</th><th>免費額度精華</th><th>最低付費門檻</th></tr></thead>
+<tbody>
+<tr>
+<td class='tcol-name'><a href='#tool-speakly'>Speakly</a><span class='vendor'>Speakly OÜ</span></td>
+<td>用單字使用頻率排序學習優先度的語言 App</td>
+<td>7天完整試用(需先綁信用卡),之後降為受限免費版</td>
+<td>US$9.99起/月</td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class='cards'>
+  
+<details id='tool-speakly'>
+<summary>
+  <span class='tool-title'>Speakly<span class='tag-pill'>語言學習</span></span>
+</summary>
+<div class='body'>
+  <div class='headline'>💡 用單字使用頻率排序學習優先度的語言 App</div>
+  <div class='usecase'><span class='label-inline'>適合誰／使用情境　</span>想快速掌握一門新語言基本溝通能力（尤其愛沙尼亞語、芬蘭語等冷門語言選項）的旅行者或短期學習需求者；追求長期系統化課程的人可能覺得練習略單調。</div>
+  <div class='ln top purple'>💱 價格與台灣使用</div>
+  <div class='ln sub'>▪ 價格：最低 US$9.99／月 ≈ NT$330（估算）　<span class='cred c-est'>估算</span></div>
+<div class='ln sub'>▪ 台灣：台灣可直接用（App 價格依地區不同）</div>
+<div class='ln sub'>▪ 資料可信度：價格 <span class='cred c-off'>官方</span>　免費額度 <span class='cred c-off'>官方</span></div>
+<div class='ln sub'>▪ 🗓 最後查證：價格與功能 2026/12/11；資安與資料政策 2026/12/12</div>
+  <div class='ln top blue'>🆓 免費額度</div>
+  <div class='ln'>提供 7 天完整功能免費試用（須先綁定付款方式），試用期滿後自動降級為功能受限的免費版，僅能有限度使用詞彙練習。</div>
+  <div class='ln top yellow'>💳 付費方案</div>
+  <div class='ln sub'>▪ 月訂閱：US$9.99 起／月（1 個月或 3 個月方案僅能學習 1 種語言）。</div>
+<div class='ln sub'>▪ 6 個月／12 個月訂閱：可解鎖平台上所有語言。</div>
+<div class='ln sub'>▪ 12/11 再查：查不到新資料；另見 2026/7 資料歐元報價 Premium €14.99／月或 €99／年（各地區價格不同，以 App 內為準）。</div>
+<div class='ln sub'>▪ App 內限定終身方案：US$89.99（一次性付費，僅在 App 內購買）。</div>
+  <div class='ln top green'>✅ 優點</div>
+  <div class='ln sub'>▪ 以「使用頻率」為核心，優先教目標語言中最常用的 4,000 個單字，學習效率導向明確</div>
+<div class='ln sub'>▪ 結合拼字、口說、聽力、文法多重練習，並用間隔重複複習機制鞏固記憶</div>
+<div class='ln sub'>▪ 支援愛沙尼亞語、芬蘭語等市面較少見的語言選項</div>
+  <div class='ln top red'>⚠️ 缺點／限制</div>
+  <div class='ln sub'>▪ 沒有真正「永久免費」版本，只有限時試用，定價機制常被使用者認為不夠直覺</div>
+<div class='ln sub'>▪ 部分進階文法課程僅開放給月費或終身訂閱用戶</div>
+<div class='ln sub'>▪ 練習模式對已有一定程度的進階學習者而言可能略顯重複單調</div>
+<div class='ln sub'>▪ 🔒 已確認事件（12/12 查證）：查無公開的重大資安事件（不代表沒有風險）</div>
+<div class='ln sub'>▪ 🗂 資料政策（對話會不會拿去訓練 AI）：是否拿學習紀錄訓練：不知道</div>
+</div>
+</details>
+
+  </div>
+</section>
+
+
+<section class='category' id='cat-log'>
+  <div class='cat-header'>
+    <h2>📜 更新紀錄</h2>
+    <p class='cat-intro'>每次更新報表都會記在這裡；各工具自己的最後查證日期寫在卡片的「💱 價格與台灣使用」裡。</p>
+  </div>
+  <div class='table-wrap'>
+<table class='cmp-table'>
+<thead><tr><th>日期</th><th>變更內容</th></tr></thead>
+<tbody>
+<tr><td style='white-space:nowrap'>2026/12/12</td><td>報表 V2：每款加「💱 價格與台灣使用」（美元原價＋約合台幣、台灣能不能用、資料可信度、最後查證日期）；新增 🧭每類推薦、🆓免費版對照、🆚比較與🧮計算器、📜更新紀錄；資安拆成「已確認事件」與「🗂 資料政策」</td></tr>
+<tr><td style='white-space:nowrap'>2026/12/12</td><td>新增 Orca（AI程式開發）；每款加 🔒 資安提醒；AI Agent 類移到最前面</td></tr>
+<tr><td style='white-space:nowrap'>2026/12/12</td><td>新增 Claude Duet、ChatGPT Dots；修正 Meta Muse 台灣已開放（12/10）</td></tr>
+<tr><td style='white-space:nowrap'>2026/12/11</td><td>全部 30 款重新查證，新增 Meta Muse；Cursor 改名 Grok Build、Veo 模型退役、Kling 4.0、Ideogram 4.6 等</td></tr>
+<tr><td style='white-space:nowrap'>2026/11/27</td><td>部分工具重新查證</td></tr>
+<tr><td style='white-space:nowrap'>2026/11/11</td><td>部分工具重新查證</td></tr>
+<tr><td style='white-space:nowrap'>2026/10/15</td><td>首次查證</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div class='footer-note'>報表由 PowerShell 工具自動產生／景淵製作　｜　密碼保護版本　｜　資料需人工定期更新以確保時效性</div>
+</div>
+
+<script>
+// 內容查證日期過期提醒:這份報表的內容(免費額度/付費方案/優缺點)是Claude人工查證整理的靜態快照,
+// 不是即時抓取的資料(AI工具的方案資訊沒有結構化API可供程式直接查詢),所以需要定期主動請Claude重新
+// 查證更新;這裡用JavaScript在開啟頁面當下計算「距離上次查證過了幾天」,不需要每次重新產生報表
+(function checkContentStaleness() {
+    const verifiedDate = new Date('2026-12-12');
+    const today = new Date();
+    const daysSince = Math.max(0, Math.floor((today - verifiedDate) / (1000 * 60 * 60 * 24)));
+    const banner = document.getElementById('staleness-banner');
+    if (!banner) return;
+    if (daysSince > 30) {
+        banner.innerHTML = '⚠️此內容已經 ' + daysSince + ' 天沒有查證更新,AI工具的免費額度/價格變動很快,建議請Claude重新查證彙整最新資訊(目標:每月查證一次)';
+    } else {
+        banner.innerHTML = '距離上次查證:' + daysSince + ' 天(2026/12/11 全部 31 款重新查證,12/12 再新增 Claude Duet、ChatGPT Dots、Orca 共 34 款;目標每月查證一次,超過30天會在此顯示提醒。12/12 報表 V2:新增🧭每類推薦、🆓免費版對照、🆚比較與🧮計算器、📜更新紀錄;每款加💱價格與台灣使用(美元＋約合台幣、資料可信度、最後查證日)與🗂資料政策。12/12 每款工具的⚠️缺點都加上🔒資安提醒(查帳號被盜、漏洞、資料外洩)。12/12 新增:🆕Orca(免費開源的多代理總控台,放在 AI程式開發 類)、🆕Claude Duet(Anthropic 主動型工作代理,12/10 正式版開放台灣,Pro 以上不另收費)、🆕ChatGPT Dots(OpenAI 常駐代理,12/2 起台灣 Plus 也能用);Meta Muse 12/10 起台灣免 VPN 可用。12/11 重點變動:🆕新增 Meta Muse 個人 AI 代理、ChatGPT 推出 GPT-6.2 Astra／Sol 且 12 月起 Plus/Pro 進階對話與 Codex 共用額度、Claude 預設 Sonnet 5.5 且 Max 另含 API 點數、Microsoft 新增 365 Pro(US$99.99)與每週 AI 用量上限、Cursor 改名 Grok Build、Veo 3.1 Fast/Quality 於 12/5 退役(免費 50 點改約 5 支 Lite 短片)、Kling 4.0 上線(單支 30 秒)、Ideogram 4.6、Kimi 中國版價格、MiniMax M Plan 價格確認並新增 Scale、Notion Custom Agents 計價改變;Suno、Adobe Firefly 限時優惠已結束;豆包、Lovart、Google Mixboard、Speakly、Fathom、Genspark 查無新變動)';
+    }
+})();
+
+let searchHits = [];
+let searchIdx = -1;
+
+function toggleAllSections(open) {
+    document.querySelectorAll('details').forEach(function(el) { el.open = open; });
+}
+
+const FONT_STEP = 1.5;
+const FONT_MIN = 12;
+const FONT_MAX = 24;
+function applyFontSize(px) {
+    document.body.style.fontSize = px + 'px';
+    try { localStorage.setItem('aiToolReportFontSize', px); } catch (e) {}
+}
+function changeFontSize(direction) {
+    let current = parseFloat(document.body.style.fontSize) || 16;
+    let next = current + direction * FONT_STEP;
+    next = Math.max(FONT_MIN, Math.min(FONT_MAX, next));
+    applyFontSize(next);
+}
+(function initFontSize() {
+    try {
+        const saved = localStorage.getItem('aiToolReportFontSize');
+        if (saved) { applyFontSize(parseFloat(saved)); }
+    } catch (e) {}
+})();
+
+function clearSearchHighlights() {
+    document.querySelectorAll('.ln.search-hit').forEach(function(el) {
+        el.classList.remove('search-hit', 'current');
+    });
+}
+
+function doToolSearch() {
+    const kw = document.getElementById('toolSearchBox').value.trim();
+    clearSearchHighlights();
+    searchHits = [];
+    searchIdx = -1;
+    const countEl = document.getElementById('searchCount');
+    if (!kw) { countEl.textContent = ''; return; }
+
+    const lowerKw = kw.toLowerCase();
+    document.querySelectorAll('.ln, .headline, .usecase').forEach(function(el) {
+        if (el.textContent.toLowerCase().indexOf(lowerKw) !== -1) {
+            el.classList.add('search-hit');
+            searchHits.push(el);
+        }
+    });
+
+    if (searchHits.length === 0) {
+        countEl.textContent = '0 筆';
+        return;
+    }
+    searchIdx = 0;
+    goToHit(0);
+}
+
+function goToHit(idx) {
+    if (searchHits.length === 0) return;
+    searchHits.forEach(function(el) { el.classList.remove('current'); });
+    idx = ((idx % searchHits.length) + searchHits.length) % searchHits.length;
+    searchIdx = idx;
+    const el = searchHits[idx];
+    el.classList.add('current');
+    const details = el.closest('details');
+    if (details && !details.open) { details.open = true; }
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('searchCount').textContent = (idx + 1) + ' / ' + searchHits.length;
+}
+
+function searchNext() {
+    if (searchHits.length === 0) { doToolSearch(); return; }
+    goToHit(searchIdx + 1);
+}
+function searchPrev() {
+    if (searchHits.length === 0) { doToolSearch(); return; }
+    goToHit(searchIdx - 1);
+}
+
+document.getElementById('toolSearchBox').addEventListener('input', function() {
+    if (this.value.trim() === '') { clearSearchHighlights(); document.getElementById('searchCount').textContent = ''; }
+});
+document.getElementById('toolSearchBox').addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') { event.preventDefault(); doToolSearch(); }
+});
+</script>
+
+
+<script>
+const TOOLDATA = {"manus": {"n": "Manus", "c": "🤖 AI Agent（自主代理）", "h": "會自己動手做完整任務的 AI 代理", "f": "每日300點自動重置,支援1個並行任務", "p": "US$20/月(Standard,4,000點)", "usd": 20, "ntd": 660, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "每日免費點數", "dp": "官方說只用「彙整或去識別化」的資料改善服務〔官方〕", "v": "2026/12/11"}, "genspark": {"n": "Genspark", "c": "🤖 AI Agent（自主代理）", "h": "整合 80+ 工具與多模型的 All-in-One 工作站", "f": "免費點數改為終身上限(2026/10起),無需信用卡", "p": "US$24.99/月（Plus）", "usd": 24.99, "ntd": 825, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "終身上限額度（用完不補）", "dp": "企業版合約保證不拿資料訓練；個人版是否拿去訓練、能否關閉：不知道〔官方企業版政策〕", "v": "2026/12/11"}, "muse": {"n": "Meta Muse", "c": "🤖 AI Agent（自主代理）", "h": "幫你訂位、比價下單、寄信的個人生活 AI 代理", "f": "每週約1億token免費(需綁信用卡),12/10起台灣可用", "p": "US$20/月（Power）", "usd": 20, "ntd": 660, "est": true, "inc": "", "tw": "12/10 起台灣可直接用，不用 VPN（台灣網頁 Power 約 NT$530，iPhone 約 NT$650）", "fk": "每週免費額度", "dp": "預設會拿你的對話訓練 Meta 的 AI，可在「設定 → 資料控制 → Help improve our AI models」關閉，關閉後連過去的對話也不再使用〔官方〕", "v": "2026/12/12"}, "duet": {"n": "Claude Duet", "c": "🤖 AI Agent（自主代理）", "h": "會主動找你的工作代理：盯信箱行事曆、先準備好再請你決定", "f": "無免費版(含在 Claude Pro 內),12/10 起台灣可用,限時每週送US$500額度", "p": "US$20/月（Claude Pro，不另收費）", "usd": 0, "ntd": null, "est": false, "inc": "含在 Claude Pro", "tw": "12/10 起台灣可直接用（依付款帳單國家認定），不用 VPN", "fk": "無免費版", "dp": "跟 Claude 個人版同一個「拿對話訓練模型」開關：可自己選擇開或關，開啟時資料最多保存 5 年〔官方〕", "v": "2026/12/12"}, "dots": {"n": "ChatGPT Dots", "c": "🤖 AI Agent（自主代理）", "h": "ChatGPT 裡的常駐代理，對話結束後還會繼續做事", "f": "無免費版(含在 ChatGPT Plus 內),台灣可用(Plus 分批開放)", "p": "US$20/月（ChatGPT Plus，不另收費）", "usd": 0, "ntd": null, "est": false, "inc": "含在 ChatGPT Plus", "tw": "台灣可用（Plus 分批開放，可能還看不到），不用 VPN", "fk": "無免費版", "dp": "跟 ChatGPT 同一個設定：預設會拿去訓練，可在「設定 → 資料控制」關閉〔第三方整理〕", "v": "2026/12/12"}, "chatgpt": {"n": "ChatGPT", "c": "💬 全能聊天／搜尋助手", "h": "生態最完整、上手門檻最低的國民 AI", "f": "文字對話不限次數／圖片、Deep Research、Codex 仍有限額", "p": "約US$8／月（Go）", "usd": 8, "ntd": 270, "est": false, "inc": "", "tw": "台灣可直接用，有官方台幣價：Go NT$270、Plus NT$690／月〔官方〕", "fk": "永久免費（有限制）", "dp": "免費與付費個人版預設都會拿對話訓練模型，可在「設定 → 資料控制 → 為所有人改善模型」關閉；也可用「暫時對話」〔第三方整理〕", "v": "2026/12/11"}, "claude": {"n": "Claude", "c": "💬 全能聊天／搜尋助手", "h": "寫作與程式碼品質最穩定的全能助手", "f": "無限期免費／依5小時＋每週額度限用量，無 Claude Code", "p": "US$20／月（Pro）", "usd": 20, "ntd": 660, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "永久免費（有限制）", "dp": "個人版（Free／Pro／Max）要自己選擇是否讓對話拿去訓練，可隨時在隱私設定關閉；開啟時資料最多保存 5 年，已刪除的對話不會被拿去訓練〔官方〕", "v": "2026/12/11"}, "gemini": {"n": "Gemini", "c": "💬 全能聊天／搜尋助手", "h": "與 Google 辦公生態系整合最深的 AI", "f": "15GB雲端／10/9起免費版只剩Flash-Lite模型", "p": "約NT$155／月（AI Plus）", "usd": null, "ntd": 155, "est": false, "inc": "", "tw": "台灣可直接用，有官方台幣價〔官方〕", "fk": "永久免費（有限制）", "dp": "個人帳號預設會拿去改善模型，部分對話可能有人工審閱（最多保存 3 年）；關閉「保留活動記錄」可停止，但仍會保存 72 小時〔第三方整理〕", "v": "2026/12/11"}, "grok": {"n": "Grok", "c": "💬 全能聊天／搜尋助手", "h": "唯一即時整合 X 平台輿情的 AI", "f": "即時搜尋+語音／圖片影片需付費", "p": "US$8／月起（The X Subscription）／US$30（SuperGrok）", "usd": 8, "ntd": 264, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "永久免費（有限制）", "dp": "預設會拿去訓練，可在 Grok「設定 → 資料控制」關閉；X 貼文是否拿去訓練是另一個開關〔第三方整理〕", "v": "2026/12/11"}, "perplexity": {"n": "Perplexity", "c": "💬 全能聊天／搜尋助手", "h": "會附來源引用的AI搜尋引擎", "f": "基本搜尋不限次數,進階Pro搜尋約3-5次/日", "p": "US$20／月（Pro）", "usd": 20, "ntd": 660, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "永久免費（有限制）", "dp": "預設會拿去訓練，可在設定關閉，另有無痕模式〔第三方整理〕", "v": "2026/12/11"}, "ms_copilot": {"n": "Microsoft Copilot", "c": "💬 全能聊天／搜尋助手", "h": "深度整合 Windows／Office 的辦公室 AI", "f": "免費版功能完整,一般問答/圖片生成皆可用", "p": "約US$19.99／月（Microsoft 365 Premium）", "usd": 19.99, "ntd": 660, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "永久免費", "dp": "2026/8/18 起的新版 Copilot App 表示不拿對話訓練基礎模型（沒有開關）；舊版 App 可在「隱私 → 對話活動訓練」關閉〔第三方整理〕", "v": "2026/12/11"}, "deepseek": {"n": "DeepSeek", "c": "🌐 中文AI助手", "h": "永久免費開源、程式與數學能力突出的中文 AI", "f": "網頁版/App完全免費,無廣告無內購", "p": "無消費版訂閱,API走用量計費", "usd": null, "ntd": null, "est": false, "inc": "", "tw": "台灣可直接用，但國安局建議避免下載、公務機關禁用", "fk": "完全免費", "dp": "預設會拿去訓練；政策寫有退出權利但可能依居住地而定，有報導指設定裡有「為所有人改善模型」可關閉；資料存在中國伺服器〔第三方整理，說法不一〕", "v": "2026/12/11"}, "doubao": {"n": "豆包（Doubao）", "c": "🌐 中文AI助手", "h": "字節跳動旗下、多模態能力最完整的中文 AI 助手", "f": "基礎對話免費,2026年5月起推出付費會員", "p": "約人民幣68元/月（標準版）", "usd": null, "ntd": 320, "est": true, "inc": "", "tw": "台灣能否註冊、要不要中國手機號：不知道；國安局抽測有資安疑慮", "fk": "基礎對話免費", "dp": "有沒有「不拿去訓練」的開關：不知道；國安局抽測發現有強迫同意隱私條款等問題〔官方抽測〕", "v": "2026/12/11"}, "kimi": {"n": "Kimi", "c": "🌐 中文AI助手", "h": "主打超長上下文與中文長文件處理的 AI", "f": "基礎對話免費,進階功能加購會員", "p": "國際版US$19/月起", "usd": 19, "ntd": 627, "est": true, "inc": "", "tw": "國際版 kimi.com 台灣可直接用，不用 VPN", "fk": "基礎對話免費", "dp": "隱私權政策表示對話與上傳內容可能拿去訓練；能否關閉：不知道〔第三方整理〕", "v": "2026/12/11"}, "mixboard": {"n": "Google Mixboard", "c": "🎨 圖片生成／設計", "h": "目前完全免費的靈感拼貼畫布", "f": "公開Beta,完全免費,已開放全球180+國家/地區", "p": "尚未推出付費方案", "usd": null, "ntd": null, "est": false, "inc": "", "tw": "官方稱開放全球 180+ 國家；台灣是否在名單內：不知道", "fk": "完全免費（Beta）", "dp": "用 Google 帳號，依 Google 隱私權政策；是否另有不訓練的開關：不知道", "v": "2026/12/11"}, "nanobanana": {"n": "Nano Banana Pro", "c": "🎨 圖片生成／設計", "h": "會思考、能生成資訊圖表的圖片模型", "f": "Gemini App內少量試用,10/9起免費限制更緊", "p": "隨Gemini AI Plus起(約NT$155/月)", "usd": 0, "ntd": null, "est": false, "inc": "含在 Gemini AI Plus", "tw": "台灣可直接用（在 Gemini App 裡）", "fk": "少量試用", "dp": "跟 Gemini 同一個「保留活動記錄」設定〔第三方整理〕", "v": "2026/12/11"}, "lovart": {"n": "Lovart", "c": "🎨 圖片生成／設計", "h": "一次 prompt 產出整套品牌視覺的設計代理", "f": "每日30點,無需信用卡", "p": "US$19/月起（Starter）", "usd": 19, "ntd": 627, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "每日免費點數", "dp": "是否拿作品訓練、能否關閉：不知道", "v": "2026/12/11"}, "midjourney": {"n": "Midjourney", "c": "🎨 圖片生成／設計", "h": "畫面美感公認最強的 AI 繪圖工具", "f": "已無免費試用,需直接訂閱付費方案", "p": "US$10／月（Basic）", "usd": 10, "ntd": 330, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "無免費版", "dp": "作品預設公開在官網；隱身模式（不公開）只有 Pro 以上方案才有；是否承諾不拿作品訓練：不清楚〔第三方整理〕", "v": "2026/12/11"}, "firefly": {"n": "Adobe Firefly", "c": "🎨 圖片生成／設計", "h": "版權最乾淨、與 Creative Cloud 整合最深的 AI 創作平台", "f": "免費帳號提供有限生成點數(約25點/月)", "p": "US$9.99/月（Standard）", "usd": 9.99, "ntd": 330, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "每月少量點數", "dp": "Adobe 表示不用客戶內容訓練 Firefly；帳號裡另有「內容分析」開關可關閉〔第三方整理〕", "v": "2026/12/11"}, "ideogram": {"n": "Ideogram", "c": "🎨 圖片生成／設計", "h": "圖片內文字渲染最準確的 AI 繪圖工具", "f": "每週約10點慢速生成,圖片預設公開", "p": "US$20/月（Plus；Basic 已取消）", "usd": 20, "ntd": 660, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "每週少量點數（圖片公開）", "dp": "免費版圖片預設公開；付費方案的資料保護依方案而定〔第三方整理〕", "v": "2026/12/11"}, "veo": {"n": "Veo 3.1", "c": "🎬 影片生成", "h": "免費額度最大方的官方影片工具", "f": "每日50點免費(約可生成5支Lite短片)+每月10支(Vids)", "p": "無獨立訂閱,隨Gemini方案附贈", "usd": 0, "ntd": null, "est": false, "inc": "含在 Gemini 方案", "tw": "台灣可直接用（Google Flow、Google Vids）", "fk": "每日免費點數", "dp": "用 Google 帳號，依 Google 隱私權政策；Flow 是否另有不訓練的開關：不知道", "v": "2026/12/11"}, "seedance": {"n": "Seedance 2.0", "c": "🎬 影片生成", "h": "跑分最強的多模態導演級影片模型", "f": "Dreamina每日約225點共用點數,約可生成1-2支短片", "p": "約US$5起(Dreamina,依批量計)", "usd": 5, "ntd": 165, "est": true, "inc": "", "tw": "國際版 Dreamina 台灣可直接用，不用 VPN", "fk": "每日免費點數", "dp": "字節跳動旗下，是否拿作品訓練、能否關閉：不知道", "v": "2026/12/11"}, "runway": {"n": "Runway", "c": "🎬 影片生成", "h": "功能最完整的 AI 影片編輯與生成平台", "f": "約125點免費額度(約可生成25秒影片)", "p": "US$12~15/月（Standard）", "usd": 15, "ntd": 495, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "一次性點數（用完不補）", "dp": "依方案與合約而定，個人版細節：不知道〔第三方整理〕", "v": "2026/12/11"}, "kling": {"n": "可靈 Kling", "c": "🎬 影片生成", "h": "性價比最高、中文最友善的 AI 影片生成工具", "f": "每日約30-66點免費積分,約可生成1-6支720p短片", "p": "約人民幣46~58元/月或US$10/月（海外版）", "usd": 10, "ntd": 330, "est": true, "inc": "", "tw": "海外版台灣可直接用，不用 VPN", "fk": "每日免費點數", "dp": "一般服務條款允許拿內容訓練，可撤回授權〔第三方整理〕", "v": "2026/12/11"}, "cursor": {"n": "Grok Build（原 Cursor）", "c": "💻 AI程式開發", "h": "AI 原生的程式編輯器，Agent 自動化能力最強", "f": "有限額度免費試用(依方案調整,常態性變動)", "p": "US$8/月（Plus,僅Grok模型）", "usd": 8, "ntd": 264, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "有限試用", "dp": "原 Cursor 有「隱私模式」（開啟後不保存程式碼）；改名 Grok Build 後是否不變：不知道", "v": "2026/12/11"}, "gh_copilot": {"n": "GitHub Copilot", "c": "💻 AI程式開發", "h": "IDE 相容性最廣、CP 值最高的程式碼助手", "f": "每月2,000次程式碼補全+50次聊天,永久免費", "p": "US$10/月（Pro）", "usd": 10, "ntd": 330, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "永久免費（每月額度）", "dp": "2026/4/24 起 Free／Pro／Pro+ 預設拿互動資料訓練，可在 GitHub「設定 → Copilot → Privacy」關閉；Business／Enterprise 不受影響〔官方〕", "v": "2026/12/11"}, "orca": {"n": "Orca", "c": "💻 AI程式開發", "h": "同時指揮多個寫程式 AI 代理的免費總控台", "f": "App 本身免費開源(需自備 Claude Code 等訂閱)", "p": "免費（AI 額度用你自己的訂閱）", "usd": 0, "ntd": null, "est": false, "inc": "App 免費，AI 額度用你自己的訂閱", "tw": "台灣可直接用（Windows／Mac／Linux）", "fk": "App 免費（AI 自付）", "dp": "裝在自己電腦上，資料不經 Orca 伺服器轉送；對話資料政策依你接的 Claude Code／Codex 等〔第三方整理〕", "v": "2026/12/12"}, "suno": {"n": "Suno", "c": "🎵 AI音樂／語音", "h": "文字生成完整歌曲的音樂創作工具", "f": "每日50點免費點數,約可生成10首歌(僅個人非商用)", "p": "US$10/月（Pro）", "usd": 10, "ntd": 330, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "每日免費點數（非商用）", "dp": "官方揭露會用使用者內容訓練模型；未查到關閉方式〔官方〕", "v": "2026/12/11"}, "elevenlabs": {"n": "ElevenLabs", "c": "🎵 AI音樂／語音", "h": "業界公認最自然的 AI 語音生成與克隆工具", "f": "每月約10,000點數(約10分鐘語音),不可商用", "p": "US$6/月（Starter）", "usd": 6, "ntd": 198, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "每月免費點數（非商用）", "dp": "一般個人服務允許拿去訓練，可選擇退出；企業版另有規範〔第三方整理〕", "v": "2026/12/11"}, "notion": {"n": "Notion AI", "c": "📊 辦公／簡報", "h": "深度嵌入筆記與知識庫工作流的 AI 同事", "f": "Free/Plus方案共用20次一次性AI試用額度(非每月重置)", "p": "US$20/人/月（Business,含完整AI功能）", "usd": 20, "ntd": 660, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "一次性試用", "dp": "預設不拿客戶資料訓練，合約也禁止 AI 供應商拿去訓練〔官方〕", "v": "2026/12/11"}, "gamma": {"n": "Gamma", "c": "📊 辦公／簡報", "h": "一句話生成簡報、文件、網頁的 AI 設計工具", "f": "一次性400點(不每月補充),支援繁中", "p": "US$9/月起（Plus）", "usd": 12, "ntd": 396, "est": true, "inc": "", "tw": "台灣可直接用，支援繁中，不用 VPN", "fk": "一次性點數（用完不補）", "dp": "是否拿內容訓練、能否關閉：不知道", "v": "2026/12/11"}, "minimax": {"n": "MiniMax", "c": "🌐 多模態生態系", "h": "一組訂閱打通文字／音樂／影片／語音的中國 AI 生態系", "f": "各產品線提供少量試用額度,無統一標準", "p": "US$22/月起(M Plan Go)", "usd": 22, "ntd": 726, "est": true, "inc": "", "tw": "國際版台灣可直接用，不用 VPN", "fk": "少量試用", "dp": "是否拿去訓練、能否關閉：不知道；另見上方 Dragos 測試事件", "v": "2026/12/11"}, "fathom": {"n": "Fathom", "c": "📝 會議記錄", "h": "免費版最佳的 AI 會議記錄工具", "f": "錄製/轉錄無限次數,進階AI摘要每月限5通", "p": "US$16~20/月(Premium)", "usd": 20, "ntd": 660, "est": true, "inc": "", "tw": "台灣可直接用，不用 VPN", "fk": "永久免費（錄音轉文字無限）", "dp": "免費版預設用去識別化的會議資料訓練模型，可在設定關閉〔第三方整理〕", "v": "2026/12/11"}, "speakly": {"n": "Speakly", "c": "🗣️ 語言學習", "h": "用單字使用頻率排序學習優先度的語言 App", "f": "7天完整試用(需先綁信用卡),之後降為受限免費版", "p": "US$9.99起/月", "usd": 9.99, "ntd": 330, "est": true, "inc": "", "tw": "台灣可直接用（App 價格依地區不同）", "fk": "7 天試用（之後受限）", "dp": "是否拿學習紀錄訓練：不知道", "v": "2026/12/11"}};
+function picked(){ try { return Array.from(document.querySelectorAll('.pick input:checked')).map(function(x){return x.value;}); } catch(e){ return []; } }
+function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+function clearPicks(){ document.querySelectorAll('.pick input').forEach(function(x){x.checked=false;}); pickChanged(); }
+function pickChanged(){
+  var ids = picked();
+  document.getElementById('pickCount').textContent = ids.length ? ('已勾選 ' + ids.length + ' 款') : '';
+  var usd=0, ntd=0, anyEst=false, lines=[];
+  ids.forEach(function(k){ var d=TOOLDATA[k];
+    if(d.inc){ lines.push(esc(d.n)+'：0（'+esc(d.inc)+'）'); return; }
+    if(d.ntd==null){ lines.push(esc(d.n)+'：沒有個人訂閱方案'); return; }
+    ntd+=d.ntd; if(d.usd) usd+=d.usd; if(d.est) anyEst=true;
+    lines.push(esc(d.n)+'：'+(d.usd?('US$'+d.usd+' ≈ '):'')+'NT$'+d.ntd+(d.est?'（估算）':'（官方台幣）'));
+  });
+  var cb=document.getElementById('calcBox');
+  if(!ids.length){ cb.innerHTML="<div class='budget-title'>🧮 訂閱費用計算器</div><div class='ln sub'>▪ 在上面勾選工具，這裡會自動加總每月、每年費用</div>"; }
+  else { cb.innerHTML="<div class='budget-title'>🧮 每月約 NT$"+ntd.toLocaleString()+"，每年約 NT$"+(ntd*12).toLocaleString()+(anyEst?'（含估算）':'')+"</div>"+lines.map(function(l){return "<div class='ln sub'>▪ "+l+"</div>";}).join('')+"<div class='ln sub'>▪ 用最低方案月繳計算；年繳通常較便宜，實際以官方結帳頁為準</div>"; }
+  var bx=document.getElementById('cmpBox');
+  if(ids.length<2){ bx.innerHTML = ids.length===1?"<p class='cat-intro'>再勾 1 款以上就會並排比較（最多 4 款）。</p>":''; return; }
+  if(ids.length>4){ bx.innerHTML="<p class='cat-intro'>比較最多 4 款，目前勾了 "+ids.length+" 款（計算器照樣加總全部）。</p>"; return; }
+  var rowsDef=[['類別','c'],['一句話','h'],['免費版類型','fk'],['免費額度','f'],['最低付費','p'],['約合台幣',null],['台灣使用','tw'],['資料政策','dp'],['最後查證','v']];
+  var t="<table class='cmp-table'><thead><tr><th>項目</th>"+ids.map(function(k){return "<th>"+esc(TOOLDATA[k].n)+"</th>";}).join('')+"</tr></thead><tbody>";
+  rowsDef.forEach(function(r){ t+="<tr><td>"+r[0]+"</td>"+ids.map(function(k){ var d=TOOLDATA[k]; var v;
+      if(r[1]===null){ v = d.inc ? ('0（'+d.inc+'）') : (d.ntd==null?'—':('NT$'+d.ntd+(d.est?'（估算）':'（官方）'))); } else { v=d[r[1]]; }
+      return "<td>"+esc(v)+"</td>"; }).join('')+"</tr>"; });
+  bx.innerHTML=t+"</tbody></table>";
+}
+document.addEventListener('DOMContentLoaded', pickChanged);
+</script>
+<button type="button" onclick="twShare()" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;border:0;padding:10px 14px;border-radius:20px;font:15px sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)">📤 分享</button>
+<script>function twShare(){var u=location.href.split('#')[0].split('?')[0];var t=document.title||'景淵報表';
+if(navigator.share){navigator.share({title:t,text:t+'',url:u}).catch(function(){});return;}
+var ok=function(){alert('已複製連結,可以貼到 LINE 傳給朋友');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('長按複製這個連結',u);});}else{window.prompt('長按複製這個連結',u);}}</script><a href="index.html" onclick="location.href='index.html?v='+Date.now();return false;" style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;padding:10px 14px;border-radius:20px;font:15px sans-serif;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回目錄</a></body></html>

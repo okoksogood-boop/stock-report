@@ -1,0 +1,396 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>手機效能與CP值報表</title><style>
+* { box-sizing: border-box; }
+body{background:#0a0b0d;color:#e4e4e7;font-family:'Microsoft JhengHei','PingFang TC',sans-serif;margin:0;padding:0;font-size:15px;}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px;}
+h1{font-size:24px;color:#f0d789;margin:4px 0 8px;}
+h2{font-size:16px;color:#f0d789;margin:22px 0 10px;}
+.meta{color:#a1a1aa;font-size:13px;margin-bottom:12px;line-height:1.8;}
+.warn{background:rgba(234,179,8,0.10);border:1px solid rgba(234,179,8,0.35);color:#eab308;font-size:12.5px;padding:10px 14px;border-radius:10px;margin-bottom:16px;line-height:1.8;}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:8px;}
+.pick{background:#131417;border:1px solid #23252b;border-radius:12px;padding:12px 14px;}
+.pick .pl{font-size:12px;color:#a1a1aa;} .pick .pn{font-size:16px;font-weight:800;margin:4px 0;} .pick .ps{font-size:12.5px;color:#c7ccd6;}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:center;}
+input[type=text]{flex:1;min-width:200px;background:#131417;border:1px solid #262a33;border-radius:8px;padding:10px 12px;color:#e4e4e7;font-size:14px;}
+select{background:#131417;border:1px solid #262a33;border-radius:8px;padding:9px 10px;color:#e4e4e7;font-size:13.5px;}
+.seg{display:flex;gap:6px;}
+.seg button{padding:8px 14px;border-radius:8px;border:1px solid #262a33;background:#131417;color:#c7ccd6;cursor:pointer;font-size:13px;}
+.seg button.active{background:#f0d789;color:#1a1408;font-weight:700;}
+#cardList{display:grid;grid-template-columns:repeat(auto-fill,minmax(500px,1fr));gap:12px;}
+.card{background:#131417;border:1px solid #1c1d21;border-radius:12px;padding:14px 16px 14px 60px;position:relative;}
+.rank{position:absolute;left:0;top:0;bottom:0;width:46px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#5f6672;background:#0e0f11;border-radius:12px 0 0 12px;}
+.rank.top3{color:#1a1408;background:#f0d789;}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;}
+.gname{font-weight:800;font-size:17px;}
+.badge{font-size:11px;padding:2px 8px;border-radius:6px;font-weight:700;white-space:nowrap;}
+.b-redmi{background:rgba(255,107,53,0.18);color:#ff8f5c;} .b-poco{background:rgba(255,214,0,0.18);color:#ffd600;} .b-iphone{background:rgba(160,160,170,0.18);color:#c7ccd6;}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px;color:#a1a1aa;margin-bottom:10px;}
+.specs b{color:#e4e4e7;font-weight:600;}
+.usage{font-size:12px;color:#f0d789;background:rgba(240,215,137,0.08);border-radius:6px;padding:4px 9px;margin-bottom:10px;display:inline-block;}
+.rk-high{color:#9fd830;font-weight:600;} .rk-mid{color:#eab308;font-weight:600;} .rk-low{color:#8a93a3;font-weight:600;}
+.stats{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;}
+.stat{background:#1a1d22;border-radius:8px;padding:8px 10px;}
+.stat-label{display:block;font-size:11px;color:#8a93a3;margin-bottom:3px;}
+.stat-value{display:block;font-size:15px;font-weight:800;color:#e4e4e7;}
+.stat-value.price{color:#f0d789;font-size:14px;}
+.nodata{color:#6b7280;font-size:12.5px;font-weight:400;}
+.src{font-size:10.5px;color:#8a93a3;font-weight:400;display:block;margin-top:2px;}
+.newbox{background:#131417;border:1px solid #23252b;border-radius:12px;padding:14px 16px;margin-top:20px;font-size:13px;color:#c7ccd6;line-height:1.9;}
+.newTag{display:inline-block;margin:3px 4px 3px 0;padding:2px 8px;border-radius:6px;background:#1f2127;border:1px solid #2a2d33;font-size:12.5px;}
+.pinfo{font-size:11.5px;color:#a1a1aa;margin-top:8px;line-height:1.7;} .pinfo a{color:#f0d789;} .up{color:#ff6b6b;font-weight:700;} .down{color:#76b900;font-weight:700;}
+.utag{display:inline-block;font-size:12px;color:#f0d789;background:rgba(240,215,137,0.08);border-radius:6px;padding:3px 8px;margin:0 4px 6px 0;}
+.cmpLbl{font-size:12px;color:#c7ccd6;display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;} .cmpChk{width:16px;height:16px;accent-color:#f0d789;cursor:pointer;}
+#cmpBar{position:fixed;left:0;right:0;bottom:0;background:#171a20;border-top:1px solid #f0d78966;padding:10px 16px;display:none;gap:10px;align-items:center;justify-content:center;z-index:50;flex-wrap:wrap;font-size:13px;}
+#cmpBar button,#cmpPanel button{background:#f0d789;color:#1a1408;border:none;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;}
+#cmpBar button.ghost,#cmpPanel button.ghost{background:#1a1d24;color:#c7ccd6;border:1px solid #2a2e38;}
+#cmpPanel{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;z-index:60;overflow:auto;padding:24px 12px;}
+#cmpPanel .box{max-width:1100px;margin:0 auto;background:#131417;border:1px solid #2a2e38;border-radius:12px;padding:16px;}
+#cmpPanel table{width:100%;border-collapse:collapse;font-size:12.5px;} #cmpPanel th,#cmpPanel td{border-bottom:1px solid #23252b;padding:8px;text-align:left;vertical-align:top;}
+#cmpPanel th{color:#f0d789;white-space:nowrap;} #cmpPanel td.best{color:#76b900;font-weight:700;} #cmpPanel .tblwrap{overflow-x:auto;} .cmpNote{font-size:12px;color:#8a93a3;margin-top:10px;line-height:1.7;} .cmpWarn{color:#eab308;font-size:12.5px;margin-bottom:8px;}
+@media (max-width:640px){#cardList{grid-template-columns:1fr;} .card{padding-left:50px;} .rank{width:40px;font-size:15px;} .gname{font-size:15px;} .stats{grid-template-columns:1fr 1fr;} .stats .stat:nth-child(2){grid-column:1 / span 2;grid-row:1;}}
+</style></head><body><div class='wrap'>
+<h1>📱 手機效能與CP值報表</h1>
+<div class='meta'>更新時間:2026/12/10 08:05 ・ 列出 24 款(Redmi / POCO / iPhone;抓不到價格的 9 款這次不顯示)・<b style='color:#e4e4e7'>價格是本次執行(2026/12/10 08:05)抓到的價格,不會自動更新</b>,取自米可手機館,抓不到再用傑昇通信,新機兩家都還沒上架時用官方建議售價 ・ <b style='color:#e4e4e7'>CP值 = 安兔兔跑分 ÷ (最低價/1000)</b>,也就是「每花1000元買到多少跑分」,越高越划算</div>
+<div class='warn'>⚠️iPhone用的是iOS版安兔兔,與Android版計算基準不同,iPhone和Android互相比較只能當概念參考<br>💡用途分類是程式依門檻判斷,非AI生成:🎮遊戲效能型=安兔兔200萬以上、📸拍照攝影型=有長焦/潛望鏡頭、🔋長續航型=電池6500mAh以上、💰高CP值型=同系統CP名次前三分之一、📱日常實用型=以上都不符合;散熱、持續效能、功耗沒有可靠資料,沒有列入<br>🏅CP值除了總排名,另外列出「Android 內」「iPhone 內」的名次,同系統比較才是同一套跑分基準<br>🕒每次執行都會把價格記到「報表與紀錄\手機價格紀錄.csv」,卡片上的「上次」是前一次有記錄那天的最低價<br>📊處理器排名為本報表收錄的 14 顆晶片互相比較的相對名次,不是完整業界天梯圖<br>🆕2026/10新增的機型(POCO F9系列、iPhone 18 Pro系列等)跑分取自nanoreview(AnTuTu 11平均),查不到可靠跑分的(例如iPhone Duo、Redmi 17 5G)只列價格與規格、不列入CP排名</div>
+<h2>💰 各預算區間 CP 值最高</h2><div class='picks'>
+<div class='pick'><div class='pl'>8,000元以下</div><div class='pn' style='color:#ff8f5c'>Redmi 15C</div><div class='ps'>NT$3,490 起 ・ 安兔兔 466,000 ・ CP 133,524</div></div>
+<div class='pick'><div class='pl'>8,000~15,000元</div><div class='pn' style='color:#ffd600'>POCO X8 Pro Max</div><div class='ps'>NT$14,990 起 ・ 安兔兔 3,085,998 ・ CP 205,870</div></div>
+<div class='pick'><div class='pl'>15,000~25,000元</div><div class='pn' style='color:#ffd600'>POCO F8 Ultra</div><div class='ps'>NT$19,790 起 ・ 安兔兔 3,900,000 ・ CP 197,069</div></div>
+<div class='pick'><div class='pl'>25,000元以上</div><div class='pn' style='color:#e4e4e7'>iPhone 18 Pro</div><div class='ps'>NT$41,690 起 ・ 安兔兔 3,659,652 ・ CP 87,782</div></div>
+</div>
+<div class='controls'><input type='text' id='searchBox' placeholder='輸入型號關鍵字,例如 F9 或 18 Pro' oninput='applyView()'>
+<div class='seg' id='brandSeg'><button class='active' data-b='all' onclick="setBrand('all',this)">全部</button><button data-b='redmi' onclick="setBrand('redmi',this)">Redmi</button><button data-b='poco' onclick="setBrand('poco',this)">POCO</button><button data-b='iphone' onclick="setBrand('iphone',this)">iPhone</button><button data-b='android' onclick="setBrand('android',this)">全部Android</button></div>
+<select id='sortSel' onchange='applyView()'><option value='cp'>依CP值排序</option><option value='antutu'>依跑分排序</option><option value='price'>依價格(低→高)</option></select><select id='useSel' onchange='applyView()'><option value=''>用途:全部</option><option value='game'>🎮遊戲效能型</option><option value='photo'>📸拍照攝影型</option><option value='battery'>🔋長續航型</option><option value='cp'>💰高CP值型</option><option value='daily'>📱日常實用型</option></select></div>
+<div id='cardList'>
+<div class='card' data-name='poco x8 pro max' data-brand='poco' data-cp='205870' data-antutu='3085998' data-price='14990' data-use='game battery cp'>
+<div class='rank top3'>1</div>
+<div class='card-head'><span class='gname'>POCO X8 Pro Max</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-poco'>POCO</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='POCO X8 Pro Max'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>天璣9500s</b> (<span class='rk-high'>本報表第4/14名</span>)</span><span>記憶體</span><span><b>12GB + 256GB</b></span><span>相機</span><span><b>5000萬主鏡OIS+800萬超廣</b></span><span>電池/快充</span><span><b style='color:#76b900'>8500mAh</b> ・ <b style='color:#76b900'>100W</b></span></div>
+<div><span class='utag'>🎮遊戲效能型</span><span class='utag'>🔋長續航型</span><span class='utag'>💰高CP值型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>3,085,998</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$14,990~19,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>205,870</span><span class='src'>Android 內第 1/12 名</span></div>
+</div><div class='pinfo'>最低 NT$14,990:米可手機館・米可破盤價・POCO X8 Pro Max (12+256GB) <a href='https://www.miko3c.com/products-detail/poco-x8-pro-max/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$19,999:原廠建議售價・POCO X8 Pro Max (12+512GB)<br>上次 12/08:NT$14,990(持平) ・ 記錄 4 次中最低 NT$14,990(11/27)</div></div>
+<div class='card' data-name='poco f8 ultra' data-brand='poco' data-cp='197069' data-antutu='3900000' data-price='19790' data-use='game photo battery cp'>
+<div class='rank top3'>2</div>
+<div class='card-head'><span class='gname'>POCO F8 Ultra</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-poco'>POCO</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='POCO F8 Ultra'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Snapdragon 8 Elite Gen5</b> (<span class='rk-high'>本報表第1/14名</span>)</span><span>記憶體</span><span><b>12GB + 256GB</b></span><span>相機</span><span><b>5000萬主鏡+5000萬5x長焦潛望+5000萬超廣</b></span><span>電池/快充</span><span><b style='color:#76b900'>6500mAh</b> ・ <b style='color:#76b900'>100W</b></span></div>
+<div><span class='utag'>🎮遊戲效能型</span><span class='utag'>📸拍照攝影型</span><span class='utag'>🔋長續航型</span><span class='utag'>💰高CP值型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>3,900,000</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$19,790~21,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>197,069</span><span class='src'>Android 內第 2/12 名</span></div>
+</div><div class='pinfo'>最低 NT$19,790:米可手機館・米可破盤價・POCO F8 Ultra (12+256GB) <a href='https://www.miko3c.com/products-detail/poco-f8-ultra__1/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$21,999:原廠建議售價・POCO F8 Ultra (12+256GB)<br>上次 12/08:NT$19,790(持平) ・ 記錄 4 次中最低 NT$19,790(11/27)</div></div>
+<div class='card' data-name='poco f9 ultra' data-brand='poco' data-cp='181170' data-antutu='4165108' data-price='22990' data-use='game photo battery cp'>
+<div class='rank top3'>3</div>
+<div class='card-head'><span class='gname'>POCO F9 Ultra</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-poco'>POCO</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='POCO F9 Ultra'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Snapdragon 8 Elite Gen5</b> (<span class='rk-high'>本報表第1/14名</span>)</span><span>記憶體</span><span><b>12GB + 256GB</b></span><span>相機</span><span><b>2億主鏡+5000萬長焦+5000萬超廣</b></span><span>電池/快充</span><span><b style='color:#76b900'>8050mAh</b> ・ <b style='color:#76b900'>100W</b></span></div>
+<div><span class='utag'>🎮遊戲效能型</span><span class='utag'>📸拍照攝影型</span><span class='utag'>🔋長續航型</span><span class='utag'>💰高CP值型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>4,165,108</span><span class='src'>nanoreview AnTuTu 11</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$22,990~29,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>181,170</span><span class='src'>Android 內第 3/12 名</span></div>
+</div><div class='pinfo'>最低 NT$22,990:米可手機館・米可破盤價・POCO F9 Ultra (12+256GB) <a href='https://www.miko3c.com/products-detail/poco-f9-ultra/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$29,999:原廠建議售價・POCO F9 Ultra (16+512GB)<br>上次 12/08:NT$22,990(持平) ・ 記錄 4 次中最低 NT$22,990(12/08)</div></div>
+<div class='card' data-name='poco x8 pro' data-brand='poco' data-cp='169278' data-antutu='2283558' data-price='13490' data-use='game battery cp'>
+<div class='rank'>4</div>
+<div class='card-head'><span class='gname'>POCO X8 Pro</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-poco'>POCO</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='POCO X8 Pro'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>天璣8500-Ultra</b> (<span class='rk-mid'>本報表第6/14名</span>)</span><span>記憶體</span><span><b>8GB + 256GB</b></span><span>相機</span><span><b>5000萬主鏡+200萬微距</b></span><span>電池/快充</span><span><b style='color:#76b900'>6500mAh</b> ・ <b style='color:#76b900'>100W</b></span></div>
+<div><span class='utag'>🎮遊戲效能型</span><span class='utag'>🔋長續航型</span><span class='utag'>💰高CP值型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>2,283,558</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$13,490~13,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>169,278</span><span class='src'>Android 內第 4/12 名</span></div>
+</div><div class='pinfo'>最低 NT$13,490:米可手機館・米可破盤價・POCO X8 Pro (12+512GB) <a href='https://www.miko3c.com/products-detail/poco-x8-pro__1/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$13,999:原廠建議售價・POCO X8 Pro (12+512GB)<br>上次 12/08:NT$13,490(持平) ・ 記錄 4 次中最低 NT$10,790(11/11)</div></div>
+<div class='card' data-name='poco f9 pro' data-brand='poco' data-cp='162314' data-antutu='3228426' data-price='19890' data-use='game photo'>
+<div class='rank'>5</div>
+<div class='card-head'><span class='gname'>POCO F9 Pro</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-poco'>POCO</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='POCO F9 Pro'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Snapdragon 8 Elite Gen5 V</b> (<span class='rk-high'>本報表第3/14名</span>)</span><span>記憶體</span><span><b>12GB + 256GB</b></span><span>相機</span><span><b>2億主鏡+5000萬長焦+800萬超廣</b></span><span>電池/快充</span><span><b style='color:#76b900'>6330mAh</b> ・ <b style='color:#76b900'>100W</b></span></div>
+<div><span class='utag'>🎮遊戲效能型</span><span class='utag'>📸拍照攝影型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>3,228,426</span><span class='src'>nanoreview AnTuTu 11</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$19,890~24,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>162,314</span><span class='src'>Android 內第 5/12 名</span></div>
+</div><div class='pinfo'>最低 NT$19,890:米可手機館・米可破盤價・POCO F9 Pro (12+256GB) <a href='https://www.miko3c.com/products-detail/poco-f9-pro/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$24,999:原廠建議售價・POCO F9 Pro (12+512GB)<br>上次 12/08:NT$19,890(持平) ・ 記錄 4 次中最低 NT$19,890(11/11)</div></div>
+<div class='card' data-name='redmi 15c' data-brand='redmi' data-cp='133524' data-antutu='466000' data-price='3490' data-use='daily'>
+<div class='rank'>6</div>
+<div class='card-head'><span class='gname'>Redmi 15C</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-redmi'>Redmi</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='Redmi 15C'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>天璣6300</b> (<span class='rk-low'>本報表第14/14名</span>)</span><span>記憶體</span><span><b>8GB + 256GB</b></span><span>相機</span><span><b>5000萬主鏡</b></span><span>電池/快充</span><span><b style='color:#9fd830'>5230mAh</b> ・ <b style='color:#ff9500'>18W</b></span></div>
+<div><span class='utag'>📱日常實用型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>466,000</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$3,490~4,499<span class='src'>傑昇通信備援,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>133,524</span><span class='src'>Android 內第 6/12 名</span></div>
+</div><div class='pinfo'>最低 NT$3,490:傑昇通信・破盤價・紅米 15C (4G/128G) <a href='https://www.jyes.com.tw/product.php?act=list&amp;cid=143' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$4,499:原廠建議售價・紅米 15C (4G/128G)<br>上次 12/08:NT$3,690(<span class='down'>▼200</span>) ・ 記錄 4 次中最低 NT$3,490(12/10)</div></div>
+<div class='card' data-name='redmi note 15 pro 5g' data-brand='redmi' data-cp='95095' data-antutu='950000' data-price='9990' data-use='battery'>
+<div class='rank'>7</div>
+<div class='card-head'><span class='gname'>Redmi Note 15 Pro 5G</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-redmi'>Redmi</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='Redmi Note 15 Pro 5G'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>天璣7400-Ultra</b> (<span class='rk-mid'>本報表第9/14名</span>)</span><span>記憶體</span><span><b>12GB + 256GB</b></span><span>相機</span><span><b>2億主鏡+800萬超廣</b></span><span>電池/快充</span><span><b style='color:#76b900'>6580mAh</b> ・ <b style='color:#9fd830'>45W</b></span></div>
+<div><span class='utag'>🔋長續航型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>950,000</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$9,990~11,999<span class='src'>傑昇通信備援,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>95,095</span><span class='src'>Android 內第 7/12 名</span></div>
+</div><div class='pinfo'>最低 NT$9,990:傑昇通信・破盤價・紅米 Note 15 Pro (12G/512G) <a href='https://www.jyes.com.tw/product.php?act=list&amp;cid=136' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$11,999:原廠建議售價・紅米 Note 15 Pro (12G/512G)<br>上次 12/08:NT$9,990(持平) ・ 記錄 4 次中最低 NT$9,990(11/11)</div></div>
+<div class='card' data-name='iphone 18 pro' data-brand='iphone' data-cp='87782' data-antutu='3659652' data-price='41690' data-use='game photo cp'>
+<div class='rank'>8</div>
+<div class='card-head'><span class='gname'>iPhone 18 Pro</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-iphone'>iPhone</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='iPhone 18 Pro'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>A20 Pro</b> (<span class='rk-high'>本報表第2/14名</span>)</span><span>記憶體</span><span><b>12GB + 256GB</b></span><span>相機</span><span><b>4800萬三鏡頭(主+超廣+長焦)</b></span><span>電池/快充</span><span><b style='color:#eab308'>4288mAh</b> ・ <span class='nodata'>官方未公布</span></span></div>
+<div><span class='utag'>🎮遊戲效能型</span><span class='utag'>📸拍照攝影型</span><span class='utag'>💰高CP值型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>3,659,652</span><span class='src'>nanoreview AnTuTu 11</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$41,690~66,900<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>87,782</span><span class='src'>iPhone 內第 1/6 名</span></div>
+</div><div class='pinfo'>最低 NT$41,690:米可手機館・米可破盤價・Apple 蘋果 iPhone 18 Pro (256GB) <a href='https://www.miko3c.com/products-detail/apple-iphone-18-pro/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$66,900:原廠建議售價・Apple 蘋果 iPhone 18 Pro (1TB)<br>上次 12/08:NT$41,790(<span class='down'>▼100</span>) ・ 記錄 4 次中最低 NT$41,690(12/10)</div></div>
+<div class='card' data-name='poco m8s' data-brand='poco' data-cp='86116' data-antutu='490000' data-price='5690' data-use='daily'>
+<div class='rank'>9</div>
+<div class='card-head'><span class='gname'>POCO M8s</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-poco'>POCO</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='POCO M8s'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Snapdragon 6s Gen3</b> (<span class='rk-low'>本報表第12/14名</span>)</span><span>記憶體</span><span><b>6GB + 128GB</b></span><span>相機</span><span><b>5000萬主鏡</b></span><span>電池/快充</span><span><b style='color:#76b900'>6300mAh</b> ・ <b style='color:#eab308'>33W</b></span></div>
+<div><span class='utag'>📱日常實用型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>490,000</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$5,690~8,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>86,116</span><span class='src'>Android 內第 8/12 名</span></div>
+</div><div class='pinfo'>最低 NT$5,690:米可手機館・米可破盤價・POCO M8s (128GB) <a href='https://www.miko3c.com/products-detail/poco-m8s/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$8,999:原廠建議售價・POCO M8s (256GB)<br>上次 12/08:NT$5,690(持平) ・ 記錄 4 次中最低 NT$5,690(11/11)</div></div>
+<div class='card' data-name='redmi note 15 pro+ 5g' data-brand='redmi' data-cp='84697' data-antutu='880000' data-price='10390' data-use='battery'>
+<div class='rank'>10</div>
+<div class='card-head'><span class='gname'>Redmi Note 15 Pro+ 5G</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-redmi'>Redmi</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='Redmi Note 15 Pro+ 5G'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Snapdragon 7s Gen4</b> (<span class='rk-low'>本報表第10/14名</span>)</span><span>記憶體</span><span><b>12GB + 256GB</b></span><span>相機</span><span><b>2億主鏡OIS+800萬超廣+200萬微距</b></span><span>電池/快充</span><span><b style='color:#76b900'>6500mAh</b> ・ <b style='color:#76b900'>90W</b></span></div>
+<div><span class='utag'>🔋長續航型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>880,000</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$10,390~12,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>84,697</span><span class='src'>Android 內第 9/12 名</span></div>
+</div><div class='pinfo'>最低 NT$10,390:米可手機館・米可破盤價・Redmi 紅米 Note 15 Pro+ 5G (12+256GB) <a href='https://www.miko3c.com/products-detail/redmi-note-15-pro-plus-5g__1/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$12,999:原廠建議售價・Redmi 紅米 Note 15 Pro+ 5G (12+256GB)<br>上次 12/08:NT$10,390(持平) ・ 記錄 4 次中最低 NT$10,390(11/27)</div></div>
+<div class='card' data-name='iphone 17e' data-brand='iphone' data-cp='81476' data-antutu='1946451' data-price='23890' data-use='cp'>
+<div class='rank'>11</div>
+<div class='card-head'><span class='gname'>iPhone 17e</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-iphone'>iPhone</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='iPhone 17e'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>A19</b> (<span class='rk-mid'>本報表第7/14名</span>)</span><span>記憶體</span><span><b>8GB + 256GB</b></span><span>相機</span><span><b>4800萬單主鏡</b></span><span>電池/快充</span><span><b style='color:#ff9500'>3692mAh</b> ・ <b style='color:#ff9500'>20W</b></span></div>
+<div><span class='utag'>💰高CP值型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>1,946,451</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$23,890~32,900<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>81,476</span><span class='src'>iPhone 內第 2/6 名</span></div>
+</div><div class='pinfo'>最低 NT$23,890:米可手機館・米可破盤價・Apple 蘋果 iPhone 17e (256GB) <a href='https://www.miko3c.com/products-detail/apple-iphone-17e/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$32,900:原廠建議售價・Apple 蘋果 iPhone 17e (512GB)<br>上次 12/08:NT$23,890(持平) ・ 記錄 4 次中最低 NT$23,890(12/08)</div></div>
+<div class='card' data-name='redmi note 15' data-brand='redmi' data-cp='78464' data-antutu='470000' data-price='5990' data-use='daily'>
+<div class='rank'>12</div>
+<div class='card-head'><span class='gname'>Redmi Note 15</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-redmi'>Redmi</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='Redmi Note 15'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Helio G100-Ultra</b> (<span class='rk-low'>本報表第13/14名</span>)</span><span>記憶體</span><span><b>8GB + 256GB</b></span><span>相機</span><span><b>1億主鏡</b></span><span>電池/快充</span><span><b style='color:#76b900'>6300mAh</b> ・ <b style='color:#eab308'>33W</b></span></div>
+<div><span class='utag'>📱日常實用型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>470,000</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$5,990~9,999<span class='src'>傑昇通信備援,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>78,464</span><span class='src'>Android 內第 10/12 名</span></div>
+</div><div class='pinfo'>最低 NT$5,990:傑昇通信・破盤價・紅米 Note 15 (6G/128G) <a href='https://www.jyes.com.tw/product.php?act=list&amp;cid=136' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$9,999:原廠建議售價・紅米 Note 15 (8G/256G)<br>上次 12/08:NT$5,990(持平) ・ 記錄 4 次中最低 NT$4,890(11/11)</div></div>
+<div class='card' data-name='iphone 17' data-brand='iphone' data-cp='76794' data-antutu='2280000' data-price='29690' data-use='game'>
+<div class='rank'>13</div>
+<div class='card-head'><span class='gname'>iPhone 17</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-iphone'>iPhone</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='iPhone 17'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>A19</b> (<span class='rk-mid'>本報表第7/14名</span>)</span><span>記憶體</span><span><b>8GB + 256GB</b></span><span>相機</span><span><b>4800萬雙鏡頭(主+超廣)</b></span><span>電池/快充</span><span><b style='color:#ff9500'>3692mAh</b> ・ <b style='color:#eab308'>30W</b></span></div>
+<div><span class='utag'>🎮遊戲效能型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>2,280,000</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$29,690~39,900<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>76,794</span><span class='src'>iPhone 內第 3/6 名</span></div>
+</div><div class='pinfo'>最低 NT$29,690:米可手機館・米可破盤價・Apple 蘋果 iPhone 17 (256GB) <a href='https://www.miko3c.com/products-detail/apple-iphone-17/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$39,900:原廠建議售價・Apple 蘋果 iPhone 17 (512GB)<br>上次 12/08:NT$29,690(持平) ・ 記錄 4 次中最低 NT$29,690(11/27)</div></div>
+<div class='card' data-name='iphone 18 pro max' data-brand='iphone' data-cp='74891' data-antutu='3504165' data-price='46790' data-use='game photo'>
+<div class='rank'>14</div>
+<div class='card-head'><span class='gname'>iPhone 18 Pro Max</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-iphone'>iPhone</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='iPhone 18 Pro Max'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>A20 Pro</b> (<span class='rk-high'>本報表第2/14名</span>)</span><span>記憶體</span><span><b>12GB + 256GB</b></span><span>相機</span><span><b>4800萬三鏡頭(主+超廣+長焦)</b></span><span>電池/快充</span><span><b style='color:#9fd830'>5567mAh</b> ・ <span class='nodata'>官方未公布</span></span></div>
+<div><span class='utag'>🎮遊戲效能型</span><span class='utag'>📸拍照攝影型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>3,504,165</span><span class='src'>nanoreview AnTuTu 11</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$46,790~71,900<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>74,891</span><span class='src'>iPhone 內第 4/6 名</span></div>
+</div><div class='pinfo'>最低 NT$46,790:米可手機館・米可破盤價・Apple 蘋果 iPhone 18 Pro Max (256GB) <a href='https://www.miko3c.com/products-detail/apple-iphone-18-pro-max/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$71,900:原廠建議售價・Apple 蘋果 iPhone 18 Pro Max (1TB)<br>上次 12/08:NT$46,890(<span class='down'>▼100</span>) ・ 記錄 4 次中最低 NT$46,790(12/10)</div></div>
+<div class='card' data-name='redmi note 17 pro max 5g' data-brand='redmi' data-cp='74827' data-antutu='972000' data-price='12990' data-use='battery'>
+<div class='rank'>15</div>
+<div class='card-head'><span class='gname'>Redmi Note 17 Pro Max 5G</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-redmi'>Redmi</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='Redmi Note 17 Pro Max 5G'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Snapdragon 6 Gen 5</b> (<span class='rk-mid'>本報表第8/14名</span>)</span><span>記憶體</span><span><b>12GB + 256GB</b></span><span>相機</span><span><b>5000萬主鏡OIS+800萬超廣</b></span><span>電池/快充</span><span><b style='color:#76b900'>9210mAh</b> ・ <b style='color:#76b900'>100W</b></span></div>
+<div><span class='utag'>🔋長續航型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>972,000</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$12,990~16,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>74,827</span><span class='src'>Android 內第 11/12 名</span></div>
+</div><div class='pinfo'>最低 NT$12,990:米可手機館・米可破盤價・Redmi 紅米 Note 17 Pro Max 5G (8G/256G) <a href='https://www.miko3c.com/products-detail/redmi-note-17-pro-max-5g/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$16,999:原廠建議售價・Redmi 紅米 Note 17 Pro Max 5G (8G/512G)<br>上次 12/08:NT$12,990(持平) ・ 記錄 4 次中最低 NT$11,990(11/27)</div></div>
+<div class='card' data-name='redmi note 17 pro 5g' data-brand='redmi' data-cp='68554' data-antutu='678000' data-price='9890' data-use='battery'>
+<div class='rank'>16</div>
+<div class='card-head'><span class='gname'>Redmi Note 17 Pro 5G</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-redmi'>Redmi</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='Redmi Note 17 Pro 5G'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Snapdragon 6s Gen 4</b> (<span class='rk-low'>本報表第11/14名</span>)</span><span>記憶體</span><span><b>8GB + 256GB</b></span><span>相機</span><span><b>5000萬主鏡OIS+800萬超廣</b></span><span>電池/快充</span><span><b style='color:#76b900'>8340mAh</b> ・ <b style='color:#9fd830'>67W</b></span></div>
+<div><span class='utag'>🔋長續航型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>678,000</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$9,890~14,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>68,554</span><span class='src'>Android 內第 12/12 名</span></div>
+</div><div class='pinfo'>最低 NT$9,890:米可手機館・米可破盤價・Redmi 紅米 Note 17 Pro 5G (8G/256G) <a href='https://www.miko3c.com/products-detail/redmi-note-17-pro-5g/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$14,999:原廠建議售價・Redmi 紅米 Note 17 Pro 5G (8G/512G)<br>上次 12/08:NT$9,890(持平) ・ 記錄 4 次中最低 NT$9,890(11/27)</div></div>
+<div class='card' data-name='iphone 17 pro' data-brand='iphone' data-cp='65396' data-antutu='2320908' data-price='35490' data-use='game photo'>
+<div class='rank'>17</div>
+<div class='card-head'><span class='gname'>iPhone 17 Pro</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-iphone'>iPhone</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='iPhone 17 Pro'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>A19 Pro</b> (<span class='rk-mid'>本報表第5/14名</span>)</span><span>記憶體</span><span><b>12GB + 256GB</b></span><span>相機</span><span><b>4800萬三鏡頭(主+超廣+長焦)</b></span><span>電池/快充</span><span><b style='color:#eab308'>4252mAh</b> ・ <b style='color:#eab308'>40W</b></span></div>
+<div><span class='utag'>🎮遊戲效能型</span><span class='utag'>📸拍照攝影型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>2,320,908</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$35,490~46,900<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#76b900;'>65,396</span><span class='src'>iPhone 內第 5/6 名</span></div>
+</div><div class='pinfo'>最低 NT$35,490:米可手機館・米可破盤價・Apple 蘋果 iPhone 17 Pro (256GB) <a href='https://www.miko3c.com/products-detail/apple-iphone-17-pro/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$46,900:原廠建議售價・Apple 蘋果 iPhone 17 Pro (512GB)<br>上次 12/08:NT$35,490(持平) ・ 記錄 4 次中最低 NT$35,490(12/08)</div></div>
+<div class='card' data-name='iphone 17 pro max' data-brand='iphone' data-cp='59382' data-antutu='2374676' data-price='39990' data-use='game photo'>
+<div class='rank'>18</div>
+<div class='card-head'><span class='gname'>iPhone 17 Pro Max</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-iphone'>iPhone</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='iPhone 17 Pro Max'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>A19 Pro</b> (<span class='rk-mid'>本報表第5/14名</span>)</span><span>記憶體</span><span><b>12GB + 256GB</b></span><span>相機</span><span><b>4800萬三鏡頭(主+超廣+5x長焦)</b></span><span>電池/快充</span><span><b style='color:#9fd830'>5088mAh</b> ・ <b style='color:#eab308'>40W</b></span></div>
+<div><span class='utag'>🎮遊戲效能型</span><span class='utag'>📸拍照攝影型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'>2,374,676</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$39,990~58,900<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#9fd830;'>59,382</span><span class='src'>iPhone 內第 6/6 名</span></div>
+</div><div class='pinfo'>最低 NT$39,990:米可手機館・米可破盤價・Apple 蘋果 iPhone 17 Pro Max (256GB) <a href='https://www.miko3c.com/products-detail/apple-iphone-17-pro-max/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$58,900:原廠建議售價・Apple 蘋果 iPhone 17 Pro Max (1TB)<br>上次 12/08:NT$39,990(持平) ・ 記錄 4 次中最低 NT$39,990(12/08)</div></div>
+<div class='card' data-name='poco c95 pro' data-brand='poco' data-cp='-1' data-antutu='0' data-price='6490' data-use='battery'>
+<div class='rank'>19</div>
+<div class='card-head'><span class='gname'>POCO C95 Pro</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-poco'>POCO</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='POCO C95 Pro'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Helio G91-Ultra</b> (<span class='rk-low'>跑分不明,未排名</span>)</span><span>記憶體</span><span><b>6GB + 128GB</b></span><span>相機</span><span><b>5000萬主鏡</b></span><span>電池/快充</span><span><b style='color:#76b900'>7500mAh</b> ・ <b style='color:#9fd830'>45W</b></span></div>
+<div><span class='utag'>🔋長續航型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'><span class='nodata'>查無可靠跑分</span></span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$6,490~7,599<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#71717a;'><span class='nodata'>—</span></span></div>
+</div><div class='pinfo'>最低 NT$6,490:米可手機館・米可破盤價・POCO C95 Pro <a href='https://www.miko3c.com/products-detail/poco-c95-pro/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$7,599:原廠建議售價・POCO C95 Pro<br>上次 12/08:NT$6,490(持平) ・ 記錄 4 次中最低 NT$6,490(11/11)</div></div>
+<div class='card' data-name='iphone duo' data-brand='iphone' data-cp='-1' data-antutu='0' data-price='70990' data-use='daily'>
+<div class='rank'>20</div>
+<div class='card-head'><span class='gname'>iPhone Duo</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-iphone'>iPhone</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='iPhone Duo'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>A20 Pro</b> (<span class='rk-high'>本報表第2/14名</span>)</span><span>記憶體</span><span><b>未公布 + 256GB</b></span><span>相機</span><span><b>4800萬雙鏡頭(主+超廣)</b></span><span>電池/快充</span><span><span class='nodata'>官方未公布</span> ・ <span class='nodata'>官方未公布</span></span></div>
+<div><span class='utag'>📱日常實用型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'><span class='nodata'>查無可靠跑分</span></span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$70,990~74,900<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#71717a;'><span class='nodata'>—</span></span></div>
+</div><div class='pinfo'>最低 NT$70,990:米可手機館・米可破盤價・Apple 蘋果 iPhone Duo (256GB) <a href='https://www.miko3c.com/products-detail/apple-iphone-duo/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$74,900:原廠建議售價・Apple 蘋果 iPhone Duo (256GB)<br>上次 12/08:NT$71,290(<span class='down'>▼300</span>) ・ 記錄 4 次中最低 NT$70,990(12/10)</div></div>
+<div class='card' data-name='redmi note 17 5g' data-brand='redmi' data-cp='-1' data-antutu='0' data-price='6890' data-use='battery'>
+<div class='rank'>21</div>
+<div class='card-head'><span class='gname'>Redmi Note 17 5G</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-redmi'>Redmi</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='Redmi Note 17 5G'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Snapdragon 4 Gen 4</b> (<span class='rk-low'>跑分不明,未排名</span>)</span><span>記憶體</span><span><b>6GB + 128GB</b></span><span>相機</span><span><b>5000萬主鏡</b></span><span>電池/快充</span><span><b style='color:#76b900'>7700mAh</b> ・ <b style='color:#9fd830'>45W</b></span></div>
+<div><span class='utag'>🔋長續航型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'><span class='nodata'>查無可靠跑分</span></span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$6,890~11,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#71717a;'><span class='nodata'>—</span></span></div>
+</div><div class='pinfo'>最低 NT$6,890:米可手機館・米可破盤價・Redmi 紅米 Note 17 5G (6G/128G) <a href='https://www.miko3c.com/products-detail/redmi-note-17-5g/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$11,999:原廠建議售價・Redmi 紅米 Note 17 5G (8G/256G)<br>上次 12/08:NT$6,890(持平) ・ 記錄 4 次中最低 NT$6,890(11/27)</div></div>
+<div class='card' data-name='poco x8' data-brand='poco' data-cp='-1' data-antutu='0' data-price='9490' data-use='battery'>
+<div class='rank'>22</div>
+<div class='card-head'><span class='gname'>POCO X8</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-poco'>POCO</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='POCO X8'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Snapdragon 6s Gen 4</b> (<span class='rk-low'>本報表第11/14名</span>)</span><span>記憶體</span><span><b>8GB + 256GB</b></span><span>相機</span><span><b>5000萬主鏡OIS+200萬景深</b></span><span>電池/快充</span><span><b style='color:#76b900'>8340mAh</b> ・ <b style='color:#9fd830'>67W</b></span></div>
+<div><span class='utag'>🔋長續航型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'><span class='nodata'>查無可靠跑分</span></span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$9,490~11,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#71717a;'><span class='nodata'>—</span></span></div>
+</div><div class='pinfo'>最低 NT$9,490:米可手機館・米可破盤價・POCO X8 (8+256GB) <a href='https://www.miko3c.com/products-detail/poco-x8/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$11,999:原廠建議售價・POCO X8 (12+256GB)<br>上次 12/08:NT$9,490(持平) ・ 記錄 4 次中最低 NT$9,490(12/08)</div></div>
+<div class='card' data-name='redmi note 17 4g' data-brand='redmi' data-cp='-1' data-antutu='0' data-price='5990' data-use='battery'>
+<div class='rank'>23</div>
+<div class='card-head'><span class='gname'>Redmi Note 17 4G</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-redmi'>Redmi</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='Redmi Note 17 4G'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Snapdragon 6s 4G Gen 2</b> (<span class='rk-low'>跑分不明,未排名</span>)</span><span>記憶體</span><span><b>6GB + 128GB</b></span><span>相機</span><span><b>5000萬主鏡</b></span><span>電池/快充</span><span><b style='color:#76b900'>7700mAh</b> ・ <b style='color:#9fd830'>45W</b></span></div>
+<div><span class='utag'>🔋長續航型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'><span class='nodata'>查無可靠跑分</span></span><span class='src'>洋蔥網通 Note 17 系列規格比較</span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$5,990~6,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#71717a;'><span class='nodata'>—</span></span></div>
+</div><div class='pinfo'>最低 NT$5,990:米可手機館・米可破盤價・Redmi 紅米 Note 17 4G (6G/128G) <a href='https://www.miko3c.com/products-detail/redmi-note-17-4g/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$6,999:原廠建議售價・Redmi 紅米 Note 17 4G (6G/128G)<br>上次 12/08:NT$5,990(持平) ・ 記錄 4 次中最低 NT$5,990(11/11)</div></div>
+<div class='card' data-name='redmi 17 5g' data-brand='redmi' data-cp='-1' data-antutu='0' data-price='5390' data-use='battery'>
+<div class='rank'>24</div>
+<div class='card-head'><span class='gname'>Redmi 17 5G</span><span style='display:flex;gap:8px;align-items:center;'><span class='badge b-redmi'>Redmi</span><label class='cmpLbl'><input type='checkbox' class='cmpChk' data-n='Redmi 17 5G'>比較</label></span></div>
+<div class='specs'><span>處理器</span><span><b>Snapdragon 4 Gen 5</b> (<span class='rk-low'>跑分不明,未排名</span>)</span><span>記憶體</span><span><b>4GB + 128GB</b></span><span>相機</span><span><b>5000萬主鏡</b></span><span>電池/快充</span><span><b style='color:#76b900'>7500mAh</b> ・ <b style='color:#9fd830'>45W</b></span></div>
+<div><span class='utag'>🔋長續航型</span></div>
+<div class='stats'>
+<div class='stat'><span class='stat-label'>安兔兔跑分</span><span class='stat-value'><span class='nodata'>查無可靠跑分</span></span></div>
+<div class='stat'><span class='stat-label'>目前售價</span><span class='stat-value price'>NT$5,390~9,999<span class='src'>米可手機館,依容量/價格種類不同</span></span></div>
+<div class='stat'><span class='stat-label'>CP值</span><span class='stat-value' style='color:#71717a;'><span class='nodata'>—</span></span></div>
+</div><div class='pinfo'>最低 NT$5,390:米可手機館・米可破盤價・Redmi 紅米 17 5G (4G/128G) <a href='https://www.miko3c.com/products-detail/redmi-17-5G/' target='_blank' rel='noopener'>前往賣場↗</a><br>最高 NT$9,999:原廠建議售價・Redmi 紅米 17 5G (6G/256G)<br>上次 12/08:NT$5,390(持平) ・ 記錄 4 次中最低 NT$5,390(11/27)</div></div>
+</div>
+<div id='cmpBar'><span id='cmpCount'></span><button onclick='openCompare()'>🆚 並排比較</button><button class='ghost' onclick='clearCompare()'>清除勾選</button></div>
+<div id='cmpPanel' onclick='if(event.target===this)closeCompare()'><div class='box'><div style='display:flex;align-items:center;gap:10px;margin-bottom:12px;'><b style='color:#f0d789;font-size:15px;'>🆚 手機並排比較</b><button class='ghost' style='margin-left:auto;' onclick='closeCompare()'>關閉</button></div><div id='cmpWarn' class='cmpWarn'></div><div class='tblwrap' id='cmpTable'></div><div class='cmpNote'>綠字=該列最好的一款。價格是本次執行(12/10 08:05)抓到的最低價;iPhone 與 Android 的安兔兔基準不同,跨系統比跑分/CP值只能當概念參考。</div></div></div>
+<script>var PH = [{"n":"Redmi Note 17 Pro Max 5G","brand":"REDMI","sys":"Android","chip":"Snapdragon 6 Gen 5","antutu":972000,"ram":"12GB","storage":"256GB","camera":"5000萬主鏡OIS+800萬超廣","battery":9210,"fc":100,"pmin":12990,"pmax":16999,"official":false,"src":"米可手機館・米可破盤價","cp":74827,"sysRank":11,"sysTotal":12,"use":"🔋長續航型","prev":12990,"prevDate":"12/08"},{"n":"Redmi Note 17 Pro 5G","brand":"REDMI","sys":"Android","chip":"Snapdragon 6s Gen 4","antutu":678000,"ram":"8GB","storage":"256GB","camera":"5000萬主鏡OIS+800萬超廣","battery":8340,"fc":67,"pmin":9890,"pmax":14999,"official":false,"src":"米可手機館・米可破盤價","cp":68554,"sysRank":12,"sysTotal":12,"use":"🔋長續航型","prev":9890,"prevDate":"12/08"},{"n":"Redmi Note 15 Pro+ 5G","brand":"REDMI","sys":"Android","chip":"Snapdragon 7s Gen4","antutu":880000,"ram":"12GB","storage":"256GB","camera":"2億主鏡OIS+800萬超廣+200萬微距","battery":6500,"fc":90,"pmin":10390,"pmax":12999,"official":false,"src":"米可手機館・米可破盤價","cp":84697,"sysRank":9,"sysTotal":12,"use":"🔋長續航型","prev":10390,"prevDate":"12/08"},{"n":"Redmi Note 15 Pro 5G","brand":"REDMI","sys":"Android","chip":"天璣7400-Ultra","antutu":950000,"ram":"12GB","storage":"256GB","camera":"2億主鏡+800萬超廣","battery":6580,"fc":45,"pmin":9990,"pmax":11999,"official":false,"src":"傑昇通信・破盤價","cp":95095,"sysRank":7,"sysTotal":12,"use":"🔋長續航型","prev":9990,"prevDate":"12/08"},{"n":"Redmi Note 15","brand":"REDMI","sys":"Android","chip":"Helio G100-Ultra","antutu":470000,"ram":"8GB","storage":"256GB","camera":"1億主鏡","battery":6300,"fc":33,"pmin":5990,"pmax":9999,"official":false,"src":"傑昇通信・破盤價","cp":78464,"sysRank":10,"sysTotal":12,"use":"📱日常實用型","prev":5990,"prevDate":"12/08"},{"n":"Redmi 15C","brand":"REDMI","sys":"Android","chip":"天璣6300","antutu":466000,"ram":"8GB","storage":"256GB","camera":"5000萬主鏡","battery":5230,"fc":18,"pmin":3490,"pmax":4499,"official":false,"src":"傑昇通信・破盤價","cp":133524,"sysRank":6,"sysTotal":12,"use":"📱日常實用型","prev":3690,"prevDate":"12/08"},{"n":"POCO F8 Ultra","brand":"POCO","sys":"Android","chip":"Snapdragon 8 Elite Gen5","antutu":3900000,"ram":"12GB","storage":"256GB","camera":"5000萬主鏡+5000萬5x長焦潛望+5000萬超廣","battery":6500,"fc":100,"pmin":19790,"pmax":21999,"official":false,"src":"米可手機館・米可破盤價","cp":197069,"sysRank":2,"sysTotal":12,"use":"🎮遊戲效能型、📸拍照攝影型、🔋長續航型、💰高CP值型","prev":19790,"prevDate":"12/08"},{"n":"POCO X8 Pro Max","brand":"POCO","sys":"Android","chip":"天璣9500s","antutu":3085998,"ram":"12GB","storage":"256GB","camera":"5000萬主鏡OIS+800萬超廣","battery":8500,"fc":100,"pmin":14990,"pmax":19999,"official":false,"src":"米可手機館・米可破盤價","cp":205870,"sysRank":1,"sysTotal":12,"use":"🎮遊戲效能型、🔋長續航型、💰高CP值型","prev":14990,"prevDate":"12/08"},{"n":"POCO X8 Pro","brand":"POCO","sys":"Android","chip":"天璣8500-Ultra","antutu":2283558,"ram":"8GB","storage":"256GB","camera":"5000萬主鏡+200萬微距","battery":6500,"fc":100,"pmin":13490,"pmax":13999,"official":false,"src":"米可手機館・米可破盤價","cp":169278,"sysRank":4,"sysTotal":12,"use":"🎮遊戲效能型、🔋長續航型、💰高CP值型","prev":13490,"prevDate":"12/08"},{"n":"POCO M8s","brand":"POCO","sys":"Android","chip":"Snapdragon 6s Gen3","antutu":490000,"ram":"6GB","storage":"128GB","camera":"5000萬主鏡","battery":6300,"fc":33,"pmin":5690,"pmax":8999,"official":false,"src":"米可手機館・米可破盤價","cp":86116,"sysRank":8,"sysTotal":12,"use":"📱日常實用型","prev":5690,"prevDate":"12/08"},{"n":"iPhone 17 Pro Max","brand":"IPHONE","sys":"iOS","chip":"A19 Pro","antutu":2374676,"ram":"12GB","storage":"256GB","camera":"4800萬三鏡頭(主+超廣+5x長焦)","battery":5088,"fc":40,"pmin":39990,"pmax":58900,"official":false,"src":"米可手機館・米可破盤價","cp":59382,"sysRank":6,"sysTotal":6,"use":"🎮遊戲效能型、📸拍照攝影型","prev":39990,"prevDate":"12/08"},{"n":"iPhone 17 Pro","brand":"IPHONE","sys":"iOS","chip":"A19 Pro","antutu":2320908,"ram":"12GB","storage":"256GB","camera":"4800萬三鏡頭(主+超廣+長焦)","battery":4252,"fc":40,"pmin":35490,"pmax":46900,"official":false,"src":"米可手機館・米可破盤價","cp":65396,"sysRank":5,"sysTotal":6,"use":"🎮遊戲效能型、📸拍照攝影型","prev":35490,"prevDate":"12/08"},{"n":"iPhone 17","brand":"IPHONE","sys":"iOS","chip":"A19","antutu":2280000,"ram":"8GB","storage":"256GB","camera":"4800萬雙鏡頭(主+超廣)","battery":3692,"fc":30,"pmin":29690,"pmax":39900,"official":false,"src":"米可手機館・米可破盤價","cp":76794,"sysRank":3,"sysTotal":6,"use":"🎮遊戲效能型","prev":29690,"prevDate":"12/08"},{"n":"iPhone 17e","brand":"IPHONE","sys":"iOS","chip":"A19","antutu":1946451,"ram":"8GB","storage":"256GB","camera":"4800萬單主鏡","battery":3692,"fc":20,"pmin":23890,"pmax":32900,"official":false,"src":"米可手機館・米可破盤價","cp":81476,"sysRank":2,"sysTotal":6,"use":"💰高CP值型","prev":23890,"prevDate":"12/08"},{"n":"POCO F9 Ultra","brand":"POCO","sys":"Android","chip":"Snapdragon 8 Elite Gen5","antutu":4165108,"ram":"12GB","storage":"256GB","camera":"2億主鏡+5000萬長焦+5000萬超廣","battery":8050,"fc":100,"pmin":22990,"pmax":29999,"official":false,"src":"米可手機館・米可破盤價","cp":181170,"sysRank":3,"sysTotal":12,"use":"🎮遊戲效能型、📸拍照攝影型、🔋長續航型、💰高CP值型","prev":22990,"prevDate":"12/08"},{"n":"POCO F9 Pro","brand":"POCO","sys":"Android","chip":"Snapdragon 8 Elite Gen5 V","antutu":3228426,"ram":"12GB","storage":"256GB","camera":"2億主鏡+5000萬長焦+800萬超廣","battery":6330,"fc":100,"pmin":19890,"pmax":24999,"official":false,"src":"米可手機館・米可破盤價","cp":162314,"sysRank":5,"sysTotal":12,"use":"🎮遊戲效能型、📸拍照攝影型","prev":19890,"prevDate":"12/08"},{"n":"POCO X8","brand":"POCO","sys":"Android","chip":"Snapdragon 6s Gen 4","antutu":0,"ram":"8GB","storage":"256GB","camera":"5000萬主鏡OIS+200萬景深","battery":8340,"fc":67,"pmin":9490,"pmax":11999,"official":false,"src":"米可手機館・米可破盤價","cp":null,"sysRank":null,"sysTotal":null,"use":"🔋長續航型","prev":9490,"prevDate":"12/08"},{"n":"Redmi Note 17 5G","brand":"REDMI","sys":"Android","chip":"Snapdragon 4 Gen 4","antutu":0,"ram":"6GB","storage":"128GB","camera":"5000萬主鏡","battery":7700,"fc":45,"pmin":6890,"pmax":11999,"official":false,"src":"米可手機館・米可破盤價","cp":null,"sysRank":null,"sysTotal":null,"use":"🔋長續航型","prev":6890,"prevDate":"12/08"},{"n":"Redmi 17 5G","brand":"REDMI","sys":"Android","chip":"Snapdragon 4 Gen 5","antutu":0,"ram":"4GB","storage":"128GB","camera":"5000萬主鏡","battery":7500,"fc":45,"pmin":5390,"pmax":9999,"official":false,"src":"米可手機館・米可破盤價","cp":null,"sysRank":null,"sysTotal":null,"use":"🔋長續航型","prev":5390,"prevDate":"12/08"},{"n":"Redmi Note 17 4G","brand":"REDMI","sys":"Android","chip":"Snapdragon 6s 4G Gen 2","antutu":0,"ram":"6GB","storage":"128GB","camera":"5000萬主鏡","battery":7700,"fc":45,"pmin":5990,"pmax":6999,"official":false,"src":"米可手機館・米可破盤價","cp":null,"sysRank":null,"sysTotal":null,"use":"🔋長續航型","prev":5990,"prevDate":"12/08"},{"n":"iPhone 18 Pro Max","brand":"IPHONE","sys":"iOS","chip":"A20 Pro","antutu":3504165,"ram":"12GB","storage":"256GB","camera":"4800萬三鏡頭(主+超廣+長焦)","battery":5567,"fc":0,"pmin":46790,"pmax":71900,"official":false,"src":"米可手機館・米可破盤價","cp":74891,"sysRank":4,"sysTotal":6,"use":"🎮遊戲效能型、📸拍照攝影型","prev":46890,"prevDate":"12/08"},{"n":"iPhone 18 Pro","brand":"IPHONE","sys":"iOS","chip":"A20 Pro","antutu":3659652,"ram":"12GB","storage":"256GB","camera":"4800萬三鏡頭(主+超廣+長焦)","battery":4288,"fc":0,"pmin":41690,"pmax":66900,"official":false,"src":"米可手機館・米可破盤價","cp":87782,"sysRank":1,"sysTotal":6,"use":"🎮遊戲效能型、📸拍照攝影型、💰高CP值型","prev":41790,"prevDate":"12/08"},{"n":"iPhone Duo","brand":"IPHONE","sys":"iOS","chip":"A20 Pro","antutu":0,"ram":"未公布","storage":"256GB","camera":"4800萬雙鏡頭(主+超廣)","battery":0,"fc":0,"pmin":70990,"pmax":74900,"official":false,"src":"米可手機館・米可破盤價","cp":null,"sysRank":null,"sysTotal":null,"use":"📱日常實用型","prev":71290,"prevDate":"12/08"},{"n":"POCO C95 Pro","brand":"POCO","sys":"Android","chip":"Helio G91-Ultra","antutu":0,"ram":"6GB","storage":"128GB","camera":"5000萬主鏡","battery":7500,"fc":45,"pmin":6490,"pmax":7599,"official":false,"src":"米可手機館・米可破盤價","cp":null,"sysRank":null,"sysTotal":null,"use":"🔋長續航型","prev":6490,"prevDate":"12/08"}];</script>
+<div class='newbox'><b style='color:#f0d789'>📌 賣場有賣、但本報表還沒收錄的機型(1 款,已合併同型號不同容量)</b><br><span class='newTag'>Redmi:紅米 Note 17</span><br><span style='color:#8a93a3;font-size:12px;'>這些機型還沒有可靠跑分,所以先不列入。想加入的話,打開「桌面\台股工具箱\共用設定\手機機型補充.txt」照說明加一行即可,不用改程式。</span></div>
+<script>
+var curBrand = 'all';
+function priceVal(c) { var v = parseFloat(c.dataset.price); return isNaN(v) ? Infinity : v; }
+function applyView() {
+    var kw = document.getElementById('searchBox').value.toLowerCase();
+    var sortBy = document.getElementById('sortSel').value;
+    var use = document.getElementById('useSel').value;
+    var list = document.getElementById('cardList');
+    var cards = Array.prototype.slice.call(list.querySelectorAll('.card'));
+    cards.sort(function(a, b) {
+        if (sortBy === 'price') { var pa = priceVal(a), pb = priceVal(b); return pa === pb ? 0 : (pa < pb ? -1 : 1); }
+        return parseFloat(b.dataset[sortBy]) - parseFloat(a.dataset[sortBy]);
+    });
+    var n = 0;
+    cards.forEach(function(c) {
+        list.appendChild(c);
+        var brandOk = curBrand === 'all' || c.dataset.brand === curBrand || (curBrand === 'android' && c.dataset.brand !== 'iphone');
+        var useOk = !use || (' ' + c.dataset.use + ' ').indexOf(' ' + use + ' ') >= 0;
+        var show = c.dataset.name.indexOf(kw) >= 0 && brandOk && useOk;
+        c.style.display = show ? '' : 'none';
+        if (show) { n++; var r = c.querySelector('.rank'); r.textContent = n; r.className = (n <= 3 && parseFloat(c.dataset.cp) > 0 && sortBy === 'cp') ? 'rank top3' : 'rank'; }
+    });
+}
+function setBrand(brand, btn) {
+    document.querySelectorAll('#brandSeg button').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    curBrand = brand;
+    applyView();
+}
+var cmpList = [];
+function fmt(v) { return (v === null || v === undefined || v === '' || v === 0) ? '—' : Number(v).toLocaleString('en-US'); }
+function esc(t) { return String(t === null || t === undefined ? '' : t).replace(/[&<>"']/g, function(ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+document.addEventListener('change', function(e) {
+    if (!e.target.classList || !e.target.classList.contains('cmpChk')) return;
+    var n = e.target.getAttribute('data-n');
+    if (e.target.checked) {
+        if (cmpList.length >= 4) { e.target.checked = false; updateCmpBar('最多只能比較 4 款'); return; }
+        if (cmpList.indexOf(n) < 0) cmpList.push(n);
+    } else cmpList = cmpList.filter(function(x) { return x !== n; });
+    updateCmpBar();
+});
+function updateCmpBar(msg) {
+    document.getElementById('cmpBar').style.display = cmpList.length ? 'flex' : 'none';
+    document.getElementById('cmpCount').textContent = msg ? msg : '已勾選 ' + cmpList.length + ' 款(2~4 款可比較)';
+}
+function clearCompare() { cmpList = []; document.querySelectorAll('.cmpChk').forEach(function(c) { c.checked = false; }); updateCmpBar(); }
+function closeCompare() { document.getElementById('cmpPanel').style.display = 'none'; }
+function openCompare() {
+    if (cmpList.length < 2) { updateCmpBar('請至少勾選 2 款'); return; }
+    var items = cmpList.map(function(n) { return PH.filter(function(d) { return d.n === n; })[0]; }).filter(function(d) { return d; });
+    var sys = {}; items.forEach(function(d) { sys[d.sys] = 1; });
+    document.getElementById('cmpWarn').textContent = Object.keys(sys).length > 1 ? '⚠️ 這次同時比較 iPhone 與 Android:安兔兔跑分基準不同,跑分與 CP 值的高低只能當概念參考' : '';
+    function best(key, low) {
+        var vals = items.map(function(d) { return d[key]; }).filter(function(v) { return typeof v === 'number' && v > 0; });
+        if (vals.length < 2) return null;
+        return low ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
+    }
+    var rows = [
+        ['系統', function(d) { return d.sys === 'iOS' ? 'iOS' : 'Android'; }],
+        ['處理器', function(d) { return esc(d.chip); }],
+        ['安兔兔跑分', function(d) { return d.antutu > 0 ? fmt(d.antutu) : '查無可靠跑分'; }, 'antutu'],
+        ['最低價', function(d) { return d.pmin ? 'NT\u0024' + fmt(d.pmin) : '沒有價格'; }, 'pmin', true],
+        ['最高價', function(d) { return d.pmax ? 'NT\u0024' + fmt(d.pmax) : '—'; }],
+        ['價格來源', function(d) { return esc(d.src || '—'); }],
+        ['上次價格', function(d) { return d.prev ? 'NT\u0024' + fmt(d.prev) + '(' + esc(d.prevDate) + ')' : '—'; }],
+        ['CP值', function(d) { return d.cp ? fmt(d.cp) : '—'; }, 'cp'],
+        ['同系統CP名次', function(d) { return d.sysRank ? (d.sys === 'iOS' ? 'iPhone' : 'Android') + ' 內第 ' + d.sysRank + '/' + d.sysTotal + ' 名' : '—'; }],
+        ['電池', function(d) { return d.battery > 0 ? fmt(d.battery) + 'mAh' : '官方未公布'; }, 'battery'],
+        ['快充', function(d) { return d.fc > 0 ? d.fc + 'W' : '官方未公布'; }, 'fc'],
+        ['相機', function(d) { return esc(d.camera); }],
+        ['記憶體', function(d) { return esc(d.ram) + ' + ' + esc(d.storage); }],
+        ['用途', function(d) { return esc(d.use); }]
+    ];
+    var html = '<table><tr><th></th>' + items.map(function(d) { return '<th>' + esc(d.n) + '</th>'; }).join('') + '</tr>';
+    rows.forEach(function(r) {
+        var b = r[2] ? best(r[2], r[3]) : null;
+        html += '<tr><th>' + r[0] + '</th>' + items.map(function(d) { return '<td' + (b !== null && d[r[2]] === b ? " class='best'" : '') + '>' + r[1](d) + '</td>'; }).join('') + '</tr>';
+    });
+    document.getElementById('cmpTable').innerHTML = html + '</table>';
+    document.getElementById('cmpPanel').style.display = 'block';
+}
+</script>
+</div><button type="button" onclick="twShare()" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;border:0;padding:10px 14px;border-radius:20px;font:15px sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)">📤 分享</button>
+<script>function twShare(){var u=location.href.split('#')[0].split('?')[0];var t=document.title||'景淵報表';
+if(navigator.share){navigator.share({title:t,text:t+'',url:u}).catch(function(){});return;}
+var ok=function(){alert('已複製連結,可以貼到 LINE 傳給朋友');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('長按複製這個連結',u);});}else{window.prompt('長按複製這個連結',u);}}</script><a href="index.html" onclick="location.href='index.html?v='+Date.now();return false;" style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;padding:10px 14px;border-radius:20px;font:15px sans-serif;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回目錄</a></body></html>
+

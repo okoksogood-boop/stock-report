@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>景淵旅遊行前規劃室</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+  :root{
+    --sky:#eef6f6;
+    --paper:#fbf8f2;
+    --ink:#1f2b2e;
+    --line:#d8cdb8;
+    --terracotta:#c1622f;
+    --terracotta-dim:#e8ceb9;
+    --teal:#2f6d68;
+    --teal-dim:#dbe9e6;
+    --gold:#c99a3f;
+    --card:#ffffff;
+    --muted:#6b6558;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 500px at 100% -10%, rgba(193,98,47,.07), transparent 55%),
+      radial-gradient(900px 500px at -10% 20%, rgba(47,109,104,.08), transparent 55%),
+      var(--sky);
+    color:var(--ink);
+    font-family:'Noto Sans TC', sans-serif;
+    line-height:1.7;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:44px 22px 100px;}
+
+  header.hero{text-align:center; margin-bottom:36px;}
+  .kicker{font-family:'Fraunces', serif; font-style:italic; color:var(--terracotta); letter-spacing:.06em; font-size:14px; margin-bottom:8px;}
+  h1.title{font-family:'Fraunces', serif; font-weight:600; font-size:clamp(28px,4.6vw,40px); margin:0 0 12px;}
+  .route-line{display:flex; align-items:center; justify-content:center; gap:10px; color:var(--teal); font-size:14px; margin-bottom:14px;}
+  .route-line .dots{flex:0 0 auto; width:60px; height:1px; background:repeating-linear-gradient(90deg, var(--teal) 0 5px, transparent 5px 10px);}
+  p.lede{color:var(--muted); max-width:560px; margin:0 auto; font-size:15px;}
+
+  nav.tabs{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:30px 0 8px; position:sticky; top:0; background:var(--sky); padding:10px 0; z-index:5;}
+  nav.tabs a{
+    font-size:13.5px; padding:8px 16px; border-radius:20px; text-decoration:none;
+    background:var(--card); border:1px solid var(--line); color:var(--ink);
+  }
+  nav.tabs a:hover{border-color:var(--terracotta); color:var(--terracotta);}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:28px; margin-bottom:26px; position:relative;
+    box-shadow:0 2px 10px rgba(60,50,30,.04);
+  }
+  .stamp{
+    position:absolute; top:20px; right:24px; width:52px; height:52px; border-radius:50%;
+    border:2px dashed var(--terracotta); color:var(--terracotta); font-size:10px;
+    display:flex; align-items:center; justify-content:center; text-align:center; opacity:.55;
+    transform:rotate(8deg); font-weight:700; line-height:1.2;
+  }
+
+  .section-title{font-family:'Fraunces', serif; font-size:23px; margin:0 0 4px; display:flex; align-items:center; gap:10px;}
+  .section-sub{color:var(--muted); font-size:13px; margin-bottom:18px;}
+
+  .timeline{list-style:none; margin:0; padding:0;}
+  .timeline li{
+    display:grid; grid-template-columns:110px 1fr; gap:16px; padding:14px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .timeline li:last-child{border-bottom:none;}
+  .timeline .when{font-family:'Fraunces', serif; color:var(--terracotta); font-weight:600; font-size:14px;}
+  .timeline .what label{display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:14.5px;}
+  .timeline .what input[type=checkbox]{margin-top:3px; width:16px; height:16px; accent-color:var(--teal);}
+  .timeline .what .sub{color:var(--muted); font-size:12.5px; margin-top:2px;}
+
+  .chip-grid{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+  .chip{background:var(--teal-dim); color:var(--teal); border-radius:16px; padding:5px 13px; font-size:12.5px;}
+  .chip.warn{background:#fbe4d8; color:var(--terracotta);}
+  .chip.danger{background:#fadbdb; color:#b23a3a; font-weight:700;}
+  .chip.safe{background:#dcedd9; color:#3f7d3a;}
+
+  .sev-high{border-left:4px solid #b23a3a; background:#fdf3f3;}
+  .sev-mid{border-left:4px solid var(--gold); background:#fdf7ea;}
+  .sev-low{border-left:4px solid var(--teal); background:var(--teal-dim);}
+  .sev-box{padding:12px 16px; border-radius:6px; margin-bottom:10px; font-size:14px;}
+  .sev-box b.sev-tag{display:inline-block; font-size:11px; padding:2px 8px; border-radius:10px; margin-right:8px; vertical-align:middle;}
+  .sev-high b.sev-tag{background:#b23a3a; color:#fff;}
+  .sev-mid b.sev-tag{background:var(--gold); color:#fff;}
+  .sev-low b.sev-tag{background:var(--teal); color:#fff;}
+
+  table.rules{width:100%; border-collapse:collapse; font-size:14px; margin-top:6px;}
+  table.rules th, table.rules td{padding:9px 10px; border-bottom:1px solid var(--line); text-align:left;}
+  table.rules th{color:var(--muted); font-weight:600; font-size:12.5px;}
+
+  .formgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; margin-bottom:14px;}
+  .field label{display:block; font-size:12.5px; color:var(--muted); margin-bottom:6px;}
+  .field input, .field select{
+    width:100%; background:#fff; border:1px solid var(--line); color:var(--ink);
+    padding:9px 11px; border-radius:6px; font-size:14.5px; font-family:inherit;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--terracotta);}
+
+  button.primary{
+    background:var(--terracotta); color:#fff; border:none; font-weight:700;
+    padding:11px 24px; border-radius:22px; cursor:pointer; font-size:14.5px;
+    font-family:'Noto Sans TC', sans-serif;
+  }
+  button.primary:hover{background:#a8511f;}
+  button.ghost{
+    background:transparent; border:1px solid var(--line); color:var(--ink);
+    padding:11px 20px; border-radius:22px; cursor:pointer; font-size:14px;
+    font-family:'Noto Sans TC', sans-serif;
+  }
+  button.ghost:hover{border-color:var(--terracotta); color:var(--terracotta);}
+  button.small{
+    background:var(--teal-dim); color:var(--teal); border:none; border-radius:14px;
+    padding:4px 12px; font-size:12px; cursor:pointer;
+  }
+
+  .result-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
+  .stat{background:var(--sky); border:1px solid var(--line); border-radius:8px; padding:14px 16px;}
+  .stat .k{font-size:12px; color:var(--muted); margin-bottom:4px;}
+  .stat .v{font-family:'Fraunces', serif; font-size:20px; color:var(--terracotta);}
+
+  .divider{height:1px; background:repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px); margin:20px 0;}
+
+  .disc{font-size:12.5px; color:var(--muted); background:var(--sky); border-left:3px solid var(--terracotta); padding:10px 14px; border-radius:4px; margin-top:14px;}
+
+  .exrate-row{display:flex; gap:10px; align-items:center; margin-bottom:8px; flex-wrap:wrap;}
+  .exrate-row input{width:100px;}
+  .exrate-row span{font-size:13.5px; color:var(--muted);}
+
+  .pack-cats{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:16px;}
+  .pack-cat h4{font-family:'Fraunces', serif; margin:0 0 10px; font-size:16px; color:var(--teal);}
+  .pack-cat ul{list-style:none; margin:0; padding:0;}
+  .pack-cat li{padding:5px 0; font-size:14px; display:flex; gap:8px; align-items:flex-start;}
+  .pack-cat li input{margin-top:4px; accent-color:var(--terracotta);}
+
+  .checklist{list-style:none; margin:0; padding:0;}
+  .checklist li{padding:8px 0; border-bottom:1px solid var(--line); font-size:14.5px; display:flex; gap:10px; align-items:flex-start;}
+  .checklist li:last-child{border-bottom:none;}
+  .checklist input{margin-top:3px; accent-color:var(--terracotta);}
+
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:36px; padding-top:20px; border-top:1px solid var(--line);}
+
+  @media (max-width:560px){ .timeline li{grid-template-columns:1fr;} }
+
+  .twocol{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:640px){ .twocol{grid-template-columns:1fr;} }
+  .chkrow{display:flex; flex-wrap:wrap; gap:8px 16px; margin:4px 0 14px; font-size:14px;}
+  .chkrow label{display:flex; align-items:center; gap:6px; cursor:pointer;}
+  .chkrow input{accent-color:var(--teal);}
+  .trip-sum{background:var(--teal-dim); border-radius:8px; padding:12px 16px; font-size:14px; margin-top:8px;}
+  .emg-table td{vertical-align:top;}
+  .emg-table input{width:100%; border:1px solid var(--line); border-radius:5px; padding:6px 8px; font-size:14px; font-family:inherit;}
+  .hint{font-size:12px; color:var(--muted);}
+  .src{font-size:12px; color:var(--muted); margin-top:8px;}
+  .src a{color:var(--teal);}
+  table.rules input{width:100%; border:1px solid var(--line); border-radius:5px; padding:5px 7px; font-size:13.5px; font-family:inherit;}
+  @media print{
+    body.print-emg .wrap > *:not(#emergency){display:none !important;}
+    body.print-emg #emergency .noprint{display:none !important;}
+    input::placeholder{color:transparent !important;}
+    nav.tabs, #back-to-top, button{display:none !important;}
+    body{background:#fff;}
+    .card{box-shadow:none; border:1px solid #999; page-break-inside:avoid;}
+    a{color:inherit; text-decoration:none;}
+  }
+
+  #back-to-top{
+    position:fixed; bottom:24px; right:24px; width:44px; height:44px; border-radius:50%;
+    background:var(--terracotta); color:#fff; border:none; font-size:18px; cursor:pointer;
+    box-shadow:0 3px 10px rgba(0,0,0,.2); display:none; z-index:20;
+  }
+  #back-to-top.show{display:flex; align-items:center; justify-content:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Bon Voyage</div>
+    <h1 class="title">景淵旅遊行前規劃室</h1>
+    <div class="route-line">✈ <span class="dots"></span> 🧳 <span class="dots"></span> 🗺️</div>
+    <p class="lede">出發前該想到、該準備、該檢查的事,一次列給您看。這是通用型的規劃工具,不含特定城市的景點/餐廳/交通資料——確定目的地後,直接拿著這份清單來問我,我會用即時搜尋幫您查當地實際的資訊。</p>
+  </header>
+
+  <nav class="tabs">
+    <a href="#trip">旅遊基本資料</a>
+    <a href="#timeline">行前時間軸</a>
+    <a href="#entry">護照簽證入境</a>
+    <a href="#booking">訂票訂房檢查</a>
+    <a href="#prep">保險交通付款網路</a>
+    <a href="#budget">花費試算</a>
+    <a href="#baggage">行李規範</a>
+    <a href="#packing">打包清單</a>
+    <a href="#plugs">插座電壓</a>
+    <a href="#jetlag">時差速算</a>
+    <a href="#scams">詐騙提醒</a>
+    <a href="#tipping">小費文化</a>
+    <a href="#emergency">緊急資訊卡</a>
+    <a href="#onsite">在地資訊怎麼問我</a>
+  </nav>
+  <div style="text-align:center;margin-bottom:8px;">
+    <button class="ghost" style="font-size:12.5px;padding:6px 16px;" onclick="window.print()">🖨️ 列印本頁</button>
+  </div>
+
+  <div class="card" id="trip">
+    <div class="section-title">🧭 旅遊基本資料(填一次,下面各區共用)</div>
+    <div class="section-sub">這裡填好後會自動帶到時間軸、花費試算、打包清單、問句產生器;資料只存在這台電腦的瀏覽器裡,不會上傳</div>
+    <div class="formgrid">
+      <div class="field"><label>出發機場</label>
+        <select id="tpFrom"><option>桃園機場(TPE)</option><option>松山機場(TSA)</option><option>高雄小港(KHH)</option><option>台中清泉崗(RMQ)</option><option>其他</option></select></div>
+      <div class="field"><label>目的地國家</label><input type="text" id="tpCountry" placeholder="例如 日本" maxlength="20"></div>
+      <div class="field"><label>目的地城市</label><input type="text" id="tpCity" placeholder="例如 大阪" maxlength="20"></div>
+      <div class="field"><label>出發日期</label><input type="date" id="tpStart"></div>
+      <div class="field"><label>回程日期</label><input type="date" id="tpEnd"></div>
+      <div class="field"><label>護照</label><input type="text" id="tpPassport" value="中華民國(台灣)護照" maxlength="20"></div>
+      <div class="field"><label>大人人數</label><input type="number" id="tpAdults" value="1" min="1"></div>
+      <div class="field"><label>小孩人數</label><input type="number" id="tpKids" value="0" min="0"></div>
+      <div class="field"><label>房間數</label><input type="number" id="tpRooms" value="1" min="1"></div>
+      <div class="field"><label>旅遊方式</label>
+        <select id="tpStyle"><option value="free">自由行</option><option value="tour">跟團</option><option value="drive">自駕</option><option value="business">商務出差</option></select></div>
+      <div class="field"><label>氣候</label>
+        <select id="tpClimate"><option value="mild">溫和/春秋</option><option value="hot">炎熱/夏季</option><option value="cold">寒冷/冬季</option><option value="mixed">早晚溫差大</option></select></div>
+      <div class="field"><label>總預算(台幣,選填)</label><input type="number" id="tpBudget" min="0" placeholder="例如 60000"></div>
+      <div class="field"><label>飲食限制(選填)</label><input type="text" id="tpDiet" placeholder="例如 素食/不吃海鮮" maxlength="30"></div>
+    </div>
+    <div class="hint">同行有誰、要做什麼(可複選):</div>
+    <div class="chkrow" id="tpTags">
+      <label><input type="checkbox" value="baby">帶嬰幼兒</label>
+      <label><input type="checkbox" value="kid">帶小孩</label>
+      <label><input type="checkbox" value="elder">帶長輩</label>
+      <label><input type="checkbox" value="mobility">行動不便/輪椅</label>
+      <label><input type="checkbox" value="hike">健行登山</label>
+      <label><input type="checkbox" value="ski">滑雪</label>
+      <label><input type="checkbox" value="beach">海島/玩水</label>
+    </div>
+    <button class="primary" onclick="applyTrip(true)">套用到下面各區</button>
+    <div id="trip-summary"></div>
+  </div>
+
+  <div class="card" id="timeline">
+    <div class="stamp">READY<br>TO GO</div>
+    <div class="section-title">🗓️ 行前準備時間軸</div>
+    <div class="section-sub">依常見出國流程排列,實際時程請依簽證/航班規定調整;勾選狀態會自動存在這台電腦的瀏覽器裡,關掉視窗下次打開仍會記得</div>
+    <div class="formgrid" style="max-width:280px;">
+      <div class="field"><label>出發日期(選填,填了會換算實際日期)</label><input type="date" id="departDate" onchange="renderTimeline()"></div>
+    </div>
+    <div id="countdown-box"></div>
+    <div id="timeline-progress"></div>
+    <ul class="timeline" id="timeline-list"></ul>
+    <button class="ghost" style="margin-top:14px;font-size:12.5px;" onclick="resetChecklist('#timeline-list','travelplan-tl-','timeline-progress')">清空這份清單的勾選</button>
+    <div class="disc">簽證審理時間、護照效期規定依國家而異(常見要求為「入境時效期6個月以上」),請務必以目的地官方或該國駐台辦事處公告為準;確定目的地後也可以直接問我,我能查當下最新的簽證/入境規定。</div>
+  </div>
+
+  <div class="card" id="entry">
+    <div class="section-title">🛂 護照、簽證、入境與海關</div>
+    <div class="section-sub">出國前逐項確認;各國規定常變動,每一項都請以下方官方網站或目的地官方公告為準</div>
+    <div id="entry-progress"></div>
+    <ul class="checklist" id="entry-checklist"></ul>
+    <button class="ghost" style="margin-top:10px;font-size:12.5px;" onclick="resetChecklist('#entry-checklist','travelplan-en-','entry-progress')">清空這份清單的勾選</button>
+    <div class="src">官方查詢:
+      <a href="https://www.boca.gov.tw/" target="_blank" rel="noopener">外交部領事事務局(各國簽證及入境須知、旅外安全)</a>、
+      <a href="https://web.customs.gov.tw/" target="_blank" rel="noopener">財政部關務署(出入境攜帶現金、物品規定)</a>、
+      <a href="https://www.aphia.gov.tw/" target="_blank" rel="noopener">農業部動植物防疫檢疫署(肉品、水果、植物不可帶)</a>、
+      <a href="https://www.cdc.gov.tw/" target="_blank" rel="noopener">衛福部疾管署(旅遊醫學、疫苗)</a></div>
+  </div>
+
+  <div class="card" id="baggage">
+    <div class="section-title">🧳 行李託運與隨身規範</div>
+    <div class="section-sub">國際航空常見通用規範,實際限制仍以您搭乘的航空公司公告為準</div>
+
+    <h4 style="font-family:'Fraunces',serif;margin-bottom:6px;">隨身行李液體規範(俗稱3-1-1原則,多數機場的做法)</h4>
+    <div class="chip-grid">
+      <span class="chip safe">單一容器上限100ml</span>
+      <span class="chip safe">全部裝進1個透明夾鏈袋</span>
+      <span class="chip safe">夾鏈袋容量上限約1公升</span>
+      <span class="chip danger">每人限帶1袋通過安檢</span>
+    </div>
+    <div class="disc">這是多數機場安檢採用的做法,<b>不是全世界統一的法規</b>:每個機場依自己的安檢規定執行,部分機場換了新型掃描機後有放寬,也有機場另外加嚴。來回程與轉機的每一個機場都要查,以規定最嚴格的那一個為準,不然轉機時可能被沒收。</div>
+
+    <div class="divider"></div>
+
+    <h4 style="font-family:'Fraunces',serif;margin-bottom:10px;">常見隨身/託運違禁品對照(僅列常見項目)</h4>
+    <table class="rules">
+      <tr><th>物品</th><th>隨身攜帶</th><th>託運行李</th></tr>
+      <tr><td>打火機</td><td><span class="chip warn">限攜帶1個,需隨身</span></td><td><span class="chip danger">❌ 不可託運</span></td></tr>
+      <tr><td>行動電源/鋰電池</td><td><span class="chip safe">✅ 需隨身攜帶</span></td><td><span class="chip danger">❌ 通常不可託運</span></td></tr>
+      <tr><td>剪刀/水果刀/瑞士刀</td><td><span class="chip danger">❌ 不可隨身</span></td><td><span class="chip safe">✅ 可託運</span></td></tr>
+      <tr><td>超過100ml的液體/噴霧</td><td><span class="chip danger">❌ 不可隨身</span></td><td><span class="chip warn">可託運(需符合包裝規定)</span></td></tr>
+      <tr><td>自拍棒/腳架(金屬尖銳)</td><td><span class="chip warn">視長度可能需託運</span></td><td><span class="chip safe">✅ 可託運</span></td></tr>
+      <tr><td>護照/現金/貴重物品</td><td><span class="chip safe">✅ 建議隨身</span></td><td><span class="chip danger">❌ 不建議託運</span></td></tr>
+    </table>
+    <div class="disc">各國安檢細節與航空公司規定會不定期調整,鋰電池瓦數限制、刀具長度限制等細節請務必在訂票後查詢該航空公司官網最新公告,或直接問我,我能查到當下最新的規定。</div>
+
+    <div class="divider"></div>
+    <h4 style="font-family:'Fraunces',serif;margin-bottom:6px;">託運行李重量,常見等艙級距(僅供概念參考)</h4>
+    <div class="chip-grid">
+      <span class="chip">經濟艙 常見20~23kg/件</span>
+      <span class="chip">商務艙 常見30~32kg/件</span>
+      <span class="chip warn">廉價航空常需額外購買託運額度</span>
+      <span class="chip warn">超重通常按每公斤計費,現場加購更貴</span>
+    </div>
+  </div>
+
+  <div class="card" id="budget">
+    <div class="section-title">💰 粗估花費與換匯試算</div>
+    <div class="section-sub" style="color:#b23a3a;font-weight:600;">⚠️選幣別後自動帶入的匯率只是概略參考值(製作時間點的大略印象),不是即時匯率——匯率天天在變,像日圓最近幾個月就在0.204~0.231之間大幅波動,請務必出發前自行查詢當下真實匯率再填入</div>
+
+    <div class="formgrid">
+      <div class="field"><label>旅遊天數</label><input type="number" id="tripDays" value="5" min="1" oninput="syncNights()"></div>
+      <div class="field"><label>住宿晚數</label><input type="number" id="tripNights" value="4" min="0"></div>
+      <div class="field"><label>同行人數</label><input type="number" id="tripPeople" value="1" min="1"></div>
+      <div class="field"><label>房間數</label><input type="number" id="tripRooms" value="1" min="1"></div>
+      <div class="field"><label>幣別</label>
+        <select id="currCode" onchange="onCurrencyChange()">
+          <option value="JPY" data-rate="0.21">日幣 JPY</option>
+          <option value="USD" data-rate="31.5">美元 USD</option>
+          <option value="EUR" data-rate="34.2">歐元 EUR</option>
+          <option value="GBP" data-rate="40.1">英鎊 GBP</option>
+          <option value="KRW" data-rate="0.023">韓元 KRW</option>
+          <option value="CNY" data-rate="4.4">人民幣 CNY</option>
+          <option value="HKD" data-rate="4.05">港幣 HKD</option>
+          <option value="THB" data-rate="0.92">泰銖 THB</option>
+          <option value="VND" data-rate="0.00126">越南盾 VND</option>
+          <option value="SGD" data-rate="23.4">新加坡幣 SGD</option>
+          <option value="MYR" data-rate="7.1">馬來西亞令吉 MYR</option>
+          <option value="AUD" data-rate="20.6">澳幣 AUD</option>
+          <option value="CAD" data-rate="22.8">加幣 CAD</option>
+          <option value="CHF" data-rate="36.5">瑞士法郎 CHF</option>
+          <option value="PHP" data-rate="0.54">菲律賓披索 PHP</option>
+          <option value="IDR" data-rate="0.00195">印尼盾 IDR</option>
+          <option value="TRY" data-rate="0.92">土耳其里拉 TRY</option>
+          <option value="CUSTOM">其他(自行輸入幣別名稱)</option>
+        </select>
+      </div>
+      <div class="field" id="customCurrWrap" style="display:none;"><label>自訂幣別名稱</label><input type="text" id="customCurrName" placeholder="例如 印度盧比" maxlength="10"></div>
+      <div class="field"><label>換算匯率(1當地幣 = ? 台幣) <span style="color:#b23a3a;">請自行核對更新</span></label><input type="number" id="exRate" value="0.21" step="0.0001"></div>
+    </div>
+
+    <div class="formgrid">
+      <div class="field"><label>住宿/晚(當地幣,每房)</label><input type="number" id="costHotel" value="3000"></div>
+      <div class="field"><label>餐飲/天(當地幣,每人)</label><input type="number" id="costFood" value="1500"></div>
+      <div class="field"><label>交通/天(當地幣,每人)</label><input type="number" id="costTransport" value="1000"></div>
+      <div class="field"><label>門票娛樂/天(當地幣,每人)</label><input type="number" id="costActivity" value="1000"></div>
+      <div class="field"><label>購物預算(當地幣,總額)</label><input type="number" id="costShopping" value="5000"></div>
+      <div class="field"><label>機動預備金比例(%)</label><input type="number" id="costBuffer" value="10"></div>
+    </div>
+    <div class="hint" style="margin-bottom:6px;">在台灣先付的費用(台幣):</div>
+    <div class="formgrid">
+      <div class="field"><label>機票(台幣,每人,含稅)</label><input type="number" id="twFlight" value="0" min="0"></div>
+      <div class="field"><label>保險(台幣,每人)</label><input type="number" id="twIns" value="0" min="0"></div>
+      <div class="field"><label>簽證/電子旅行許可(台幣,每人)</label><input type="number" id="twVisa" value="0" min="0"></div>
+      <div class="field"><label>網卡/eSIM/漫遊(台幣,每人)</label><input type="number" id="twSim" value="0" min="0"></div>
+      <div class="field"><label>台灣往返機場交通/停車(台幣,總額)</label><input type="number" id="twAirport" value="0" min="0"></div>
+      <div class="field"><label>海外刷卡手續費(%)</label><input type="number" id="twFxFee" value="1.5" min="0" step="0.1"></div>
+    </div>
+
+    <button class="primary" onclick="calcBudget()">計算總花費</button>
+    <div id="budget-result" style="margin-top:18px;"></div>
+
+    <div class="divider"></div>
+    <h4 style="font-family:'Fraunces',serif;margin:0 0 6px;">📒 旅途中每日花費紀錄</h4>
+    <div class="hint" style="margin-bottom:8px;">邊玩邊記,會跟上面算出來的當地花費預算比較;資料只存在這台電腦/手機的瀏覽器</div>
+    <div class="formgrid">
+      <div class="field"><label>日期</label><input type="date" id="exDate"></div>
+      <div class="field"><label>項目</label><input type="text" id="exItem" maxlength="30" placeholder="例如 午餐"></div>
+      <div class="field"><label>金額(當地幣)</label><input type="number" id="exAmt" min="0" step="0.01"></div>
+      <div class="field"><label>付款方式</label><select id="exPay"><option>現金</option><option>信用卡</option><option>行動支付</option><option>交通卡</option></select></div>
+    </div>
+    <button class="ghost" onclick="addExpense()">記一筆</button>
+    <button class="ghost" onclick="clearExpenses()" style="font-size:12.5px;">清空紀錄</button>
+    <div id="expense-list" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="card" id="packing">
+    <div class="section-title">🎒 打包行李清單產生器</div>
+    <div class="section-sub">依天數與行程類型自動產生建議清單,勾選項目方便您邊看邊打包</div>
+    <div class="formgrid">
+      <div class="field"><label>旅遊天數</label><input type="number" id="packDays" value="5" min="1"></div>
+      <div class="field"><label>氣候類型</label>
+        <select id="packClimate">
+          <option value="hot">炎熱/夏季</option>
+          <option value="cold">寒冷/冬季</option>
+          <option value="mild">溫和/春秋</option>
+          <option value="mixed">早晚溫差大</option>
+        </select>
+      </div>
+      <div class="field"><label>行程類型</label>
+        <select id="packType">
+          <option value="leisure">觀光休閒</option>
+          <option value="business">商務出差</option>
+          <option value="adventure">戶外/健行</option>
+          <option value="beach">海島/海邊</option>
+          <option value="ski">滑雪</option>
+          <option value="drive">自駕</option>
+        </select>
+      </div>
+    </div>
+    <div class="hint">同行/特殊需求(可複選,會多加對應的物品):</div>
+    <div class="chkrow" id="packTags">
+      <label><input type="checkbox" value="baby">嬰幼兒</label>
+      <label><input type="checkbox" value="kid">小孩</label>
+      <label><input type="checkbox" value="elder">長輩</label>
+      <label><input type="checkbox" value="mobility">行動不便</label>
+      <label><input type="checkbox" value="diet">特殊飲食</label>
+      <label><input type="checkbox" value="tour">跟團</label>
+    </div>
+    <button class="primary" onclick="genPackingList()">產生打包清單</button>
+    <div id="packing-result" style="margin-top:18px;"></div>
+  </div>
+
+  <div class="card" id="booking">
+    <div class="section-title">✅ 訂機票 / 訂房前檢查清單</div>
+    <div class="section-sub">下訂前先過一次這份清單,能避開多數常見的踩雷情況</div>
+    <h4 style="font-family:'Fraunces',serif;margin-bottom:6px;">訂機票</h4>
+    <div id="flight-progress"></div>
+    <ul class="checklist" id="flight-checklist"></ul>
+    <button class="ghost" style="margin-top:10px;font-size:12.5px;" onclick="resetChecklist('#flight-checklist','travelplan-fc-','flight-progress')">清空機票清單勾選</button>
+    <div class="divider"></div>
+    <h4 style="font-family:'Fraunces',serif;margin-bottom:6px;">訂住宿</h4>
+    <div id="hotel-progress"></div>
+    <ul class="checklist" id="hotel-checklist"></ul>
+    <button class="ghost" style="margin-top:10px;font-size:12.5px;" onclick="resetChecklist('#hotel-checklist','travelplan-hc-','hotel-progress')">清空住宿清單勾選</button>
+  </div>
+
+  <div class="card" id="prep">
+    <div class="section-title">🧾 保險健康・機場交通・付款換匯・網路數位</div>
+    <div class="section-sub">四份出發前檢查清單,勾選會自動記住</div>
+    <div class="twocol">
+      <div><h4 style="font-family:'Fraunces',serif;margin:0 0 6px;">🩺 保險與健康</h4><div id="ins-progress"></div><ul class="checklist" id="ins-checklist"></ul></div>
+      <div><h4 style="font-family:'Fraunces',serif;margin:0 0 6px;">🚆 機場與當地交通</h4><div id="trn-progress"></div><ul class="checklist" id="trn-checklist"></ul></div>
+      <div><h4 style="font-family:'Fraunces',serif;margin:0 0 6px;">💳 付款與換匯</h4><div id="pay-progress"></div><ul class="checklist" id="pay-checklist"></ul></div>
+      <div><h4 style="font-family:'Fraunces',serif;margin:0 0 6px;">📶 網路與數位備份</h4><div id="net-progress"></div><ul class="checklist" id="net-checklist"></ul></div>
+    </div>
+    <button class="ghost" style="margin-top:10px;font-size:12.5px;" onclick="resetPrep()">清空這四份清單的勾選</button>
+    <div class="disc">保險保障額度、信用卡海外手續費、網卡方案都依各家公司條款為準;不確定的地方把保單或方案內容貼給我,我可以幫您逐條看。</div>
+  </div>
+
+  <div class="card" id="plugs">
+    <div class="section-title">🔌 世界插座與電壓速查</div>
+    <div class="section-sub">國際上用英文字母 A~O 標示插座類型;下表先列旅客最常遇到的類型,其他類型列在最後一行。同一個國家常混用多種插座,實際仍以目的地住宿為準</div>
+    <table class="rules">
+      <tr><th>類型</th><th>常見地區</th><th>電壓</th></tr>
+      <tr><td><b>A/B型</b>(雙平腳/三腳)</td><td>美國、加拿大、日本、部分中南美洲</td><td><span class="chip warn">110~120V</span></td></tr>
+      <tr><td><b>C/F型</b>(雙圓腳)</td><td>歐洲大部分國家、南美洲、亞洲多國(含中國、韓國)</td><td><span class="chip danger">220~230V</span></td></tr>
+      <tr><td><b>G型</b>(三方腳)</td><td>英國、愛爾蘭、香港、新加坡、馬來西亞</td><td><span class="chip danger">230V</span></td></tr>
+      <tr><td><b>I型</b></td><td>澳洲、紐西蘭、中國、阿根廷</td><td><span class="chip danger">220~240V</span></td></tr>
+      <tr><td><b>D型</b></td><td>印度、尼泊爾、斯里蘭卡</td><td><span class="chip danger">220~240V</span></td></tr>
+      <tr><td><b>O型</b></td><td>泰國(常與A/C型混用)</td><td><span class="chip danger">220V</span></td></tr>
+      <tr><td><b>其他類型</b></td><td>E型:法國、比利時;H型:以色列;J型:瑞士;K型:丹麥;L型:義大利;M型:南非;N型:巴西</td><td><span class="chip danger">多為220~240V</span>(巴西依地區127V或220V)</td></tr>
+    </table>
+    <div class="hint" style="margin-top:6px;">台灣是 A/B 型、110V。</div>
+    <div class="disc"><b style="color:#b23a3a;">重要提醒</b>:轉接頭只負責「轉孔」,不會「變電壓」——若電器本身不支援當地電壓(多數手機/筆電支援100~240V寬電壓,但吹風機、電棒捲等高功率電器常常不支援),插了轉接頭一樣可能燒毀電器或跳電,務必先確認電器背後標示的輸入電壓範圍。</div>
+  </div>
+
+  <div class="card" id="jetlag">
+    <div class="section-title">🕐 時差速算器</div>
+    <div class="section-sub">選城市會自動算時差,包含夏令時間(依您選的日期判斷);清單沒有的城市選「自行輸入時差」</div>
+    <div class="formgrid">
+      <div class="field"><label>目的地城市</label>
+        <select id="tzCity" onchange="document.getElementById('tzOffsetWrap').style.display=this.value==='CUSTOM'?'block':'none'">
+          <option value="Asia/Tokyo">東京/大阪(日本)</option><option value="Asia/Seoul">首爾/釜山(韓國)</option>
+          <option value="Asia/Hong_Kong">香港/澳門</option><option value="Asia/Shanghai">上海/北京</option>
+          <option value="Asia/Bangkok">曼谷(泰國)</option><option value="Asia/Ho_Chi_Minh">胡志明市/河內(越南)</option>
+          <option value="Asia/Singapore">新加坡</option><option value="Asia/Kuala_Lumpur">吉隆坡(馬來西亞)</option>
+          <option value="Asia/Manila">馬尼拉(菲律賓)</option><option value="Asia/Jakarta">雅加達(印尼西部)</option>
+          <option value="Asia/Makassar">峇里島(印尼中部)</option><option value="Asia/Kolkata">新德里(印度)</option>
+          <option value="Asia/Kathmandu">加德滿都(尼泊爾)</option><option value="Asia/Dubai">杜拜</option>
+          <option value="Europe/Istanbul">伊斯坦堡(土耳其)</option><option value="Europe/London">倫敦(英國)</option>
+          <option value="Europe/Paris">巴黎/柏林/羅馬/馬德里</option><option value="Europe/Zurich">蘇黎世(瑞士)</option>
+          <option value="Europe/Prague">布拉格/維也納/布達佩斯</option><option value="Europe/Helsinki">赫爾辛基(芬蘭)</option>
+          <option value="America/New_York">紐約/多倫多(美東)</option><option value="America/Chicago">芝加哥(美中)</option>
+          <option value="America/Denver">丹佛(美山區)</option><option value="America/Los_Angeles">洛杉磯/舊金山/溫哥華(美西)</option>
+          <option value="Pacific/Honolulu">夏威夷</option><option value="Pacific/Guam">關島/塞班</option>
+          <option value="Australia/Sydney">雪梨/墨爾本</option><option value="Australia/Brisbane">布里斯本</option>
+          <option value="Australia/Perth">伯斯</option><option value="Pacific/Auckland">奧克蘭(紐西蘭)</option>
+          <option value="CUSTOM">自行輸入時差</option>
+        </select></div>
+      <div class="field" id="tzOffsetWrap" style="display:none;"><label>目的地比台灣快幾小時(慢就填負數,例如 -7)</label><input type="number" id="tzOffset" value="0" step="0.25"></div>
+      <div class="field"><label>台灣日期</label><input type="date" id="twDate"></div>
+      <div class="field"><label>台灣時間</label><input type="time" id="twTime"></div>
+    </div>
+    <button class="ghost" onclick="calcJetlag()">換算目的地時間</button>
+    <div id="jetlag-result" style="margin-top:14px;"></div>
+    <div class="disc">選城市時用的是瀏覽器內建的世界時區資料,會自動處理夏令時間;選「自行輸入時差」時,請自己確認目的地當時有沒有實施夏令時間。</div>
+  </div>
+
+  <div class="card" id="scams">
+    <div class="section-title">🚨 常見旅遊詐騙提醒</div>
+    <div class="section-sub">整理自下方列出的 2026 年資安公司與旅遊媒體報導(最後核對:2026/12/08),含AI時代的新型態手法</div>
+    <div class="sev-box sev-mid"><b class="sev-tag">調查數據</b>McAfee 2026 年旅遊調查:曾被騙的人當中,最常見的是假優惠促銷(15%)、假訂位確認/行程異動通知(15%)、被竄改的住宿刊登或照片(15%)、要求在官方平台以外付款(11%)、假度假租屋(10%)、假航空/飯店網站(9%)、假冒客服(9%)。</div>
+    <div class="sev-box sev-high"><b class="sev-tag">高風險</b>訂房網站上的「假房源」——詐騙者複製真實房源的照片與介紹重新刊登,對話中若要求電匯、禮品卡、或引導您離開原平台改用其他方式付款,務必提高警覺,一律透過原訂房平台溝通與付款。</div>
+    <div class="sev-box sev-high"><b class="sev-tag">高風險</b>「Quishing」QR Code釣魚——詐騙者會在停車繳費機、菜單等合法QR Code上覆蓋假貼紙,掃描前先檢查QR Code有沒有被覆蓋痕跡,掃描後務必檢查網址是否為官方網域。</div>
+    <div class="sev-box sev-mid"><b class="sev-tag">中風險</b>誇大到不合理的優惠廣告——五星飯店汽車旅館價、頭等艙超低價,常搭配倒數計時製造搶購壓力,看到明顯低於市場行情的優惠,先回官網比對再決定。</div>
+    <div class="sev-box sev-mid"><b class="sev-tag">中風險</b>假冒客服電話——上網搜尋到的客服電話可能是付費廣告置頂的詐騙號碼,建議直接從航空公司/飯店官方App或官網取得客服聯絡方式。</div>
+    <div class="sev-box sev-mid"><b class="sev-tag">中風險</b>假訂位異動通知——出發前夕收到「付款失敗」「班機異動」「訂房取消」等簡訊或郵件,先別點連結,直接登入官方App或官網查詢確認。</div>
+    <div class="sev-box sev-low"><b class="sev-tag">街頭常見</b>熱情搭訕/強迫消費——熱門景點常見主動搭訕、事後強索高額費用的手法(如街頭擦鞋、街頭合照),婉拒陌生人的主動熱情通常是上策。</div>
+    <div class="sev-box sev-low"><b class="sev-tag">街頭常見</b>換錢/找零混淆——部分國家貨幣面額多、零多容易眼花,換錢或付款時建議清楚點算、確認找零金額再收好。</div>
+    <div class="src">來源:
+      <a href="https://www.mcafee.com/blogs/internet-security/travel-booking-vacation-scams-how-to-spot/" target="_blank" rel="noopener">McAfee〈1 in 3 Targeted by Travel Scams〉2026/05/19</a>(各類詐騙比例、AI假網站);
+      <a href="https://thepointsguy.com/news/common-travel-scams-beware/" target="_blank" rel="noopener">The Points Guy〈Common travel scams〉2026/05/21</a>(假客服電話、QR Code、假租屋);
+      <a href="https://www.bitdefender.com/en-us/blog/hotforsecurity/summer-travel-scams-2026" target="_blank" rel="noopener">Bitdefender〈Summer travel scams 2026〉2026/06/30</a>(假住宿、假QR Code、要求轉帳或加密貨幣付款)。
+      在台灣遇到疑似詐騙,可撥 <b>165</b> 反詐騙諮詢專線。街頭搭訕、找零混淆兩項為長期常見手法,不是出自上述報告。</div>
+  </div>
+
+  <div class="card" id="tipping">
+    <div class="section-title">💵 小費文化速查</div>
+    <div class="section-sub">依地區類型概略區分,實際習慣仍會因場合(餐廳/計程車/飯店)略有不同</div>
+    <table class="rules">
+      <tr><th>地區</th><th>常見習慣</th></tr>
+      <tr><td>北美(美國/加拿大)</td><td><span class="chip danger">習慣給小費</span> 餐廳常見15~20%,計程車/飯店房務也普遍給小費</td></tr>
+      <tr><td>歐洲多數國家</td><td><span class="chip warn">彈性給予</span> 帳單常已含服務費,額外給5~10%表示滿意即可</td></tr>
+      <tr><td>日本</td><td><span class="chip safe">不需要小費</span> 主動給小費有時反而會造成店家困擾</td></tr>
+      <tr><td>台灣/中國/韓國</td><td><span class="chip safe">通常不需要</span> 服務費多半已內含在帳單中</td></tr>
+      <tr><td>東南亞(泰國/越南等)</td><td><span class="chip warn">視情況給予</span> 非強制,但小額小費常被視為友善的心意</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="emergency">
+    <div class="section-title">🆘 緊急資訊卡(可列印隨身帶)</div>
+    <div class="section-sub noprint">出發前把空格填好、按「只列印緊急資訊卡」印一張放錢包,手機也拍一張;資料只存在這台電腦的瀏覽器</div>
+    <div class="sev-box sev-high noprint"><b class="sev-tag">注意</b>這裡不要填信用卡卡號、護照號碼、密碼——只填「電話」和「地址」。卡號遺失時銀行用身分證就能幫您掛失。</div>
+    <table class="rules emg-table">
+      <tr><th style="width:38%">項目</th><th>內容</th></tr>
+      <tr><td>外交部緊急聯絡中心(24小時)</td><td>海外撥打(付費):<b>+886-800-085-095</b><br>台灣親友撥打(免付費):<b>0800-085-095</b></td></tr>
+      <tr><td>旅外國人急難救助全球免付費專線</td><td><b>800-0885-0885</b>(只開放日、韓、美、加、澳、英、法、德等22個國家或地區,要先撥當地國際冠碼,例如日本先撥 001 再撥 010-800-0885-0885)</td></tr>
+      <tr><td>當地報警電話</td><td><input id="em-police" placeholder="出發前查好,例如日本 110"></td></tr>
+      <tr><td>當地救護車/消防電話</td><td><input id="em-ambulance" placeholder="例如日本 119"></td></tr>
+      <tr><td>我國駐當地館處 電話/地址</td><td><input id="em-embassy" placeholder="到領事事務局網站查「駐外館處」"></td></tr>
+      <tr><td>住宿名稱、地址、電話(當地文字)</td><td><input id="em-hotel" placeholder="給計程車司機看用"></td></tr>
+      <tr><td>旅平險/海外急難救援 24小時電話</td><td><input id="em-insurer" placeholder="保險公司名稱+救援電話"></td></tr>
+      <tr><td>信用卡發卡銀行 海外掛失電話</td><td><input id="em-card" placeholder="只填銀行名稱+電話,不要填卡號"></td></tr>
+      <tr><td>手機門號電信公司 掛失電話</td><td><input id="em-telco" placeholder="例如 中華電信 海外撥打電話"></td></tr>
+      <tr><td>台灣緊急聯絡人 姓名/電話</td><td><input id="em-contact"></td></tr>
+      <tr><td>同行者 姓名/電話</td><td><input id="em-companion"></td></tr>
+      <tr><td>就醫要告訴醫生的事(選填)</td><td><input id="em-medical" placeholder="例如 過敏藥物、長期用藥名稱"></td></tr>
+    </table>
+    <div class="noprint" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="primary" onclick="printEmergency()">🖨️ 只列印緊急資訊卡</button>
+      <button class="ghost" onclick="clearEmergency()">清空這張卡</button>
+    </div>
+    <div class="divider"></div>
+    <h4 style="font-family:'Fraunces',serif;margin:0 0 8px;">出事了怎麼辦</h4>
+    <div class="sev-box sev-high"><b class="sev-tag">護照遺失</b>①向當地警察報案,拿報案證明 → ②聯絡我國駐當地館處,申請補發護照或「入國證明書」(可先回台) → ③準備證件影本、2吋照片。出發前先把護照資料頁拍照存雲端,補辦會快很多。</div>
+    <div class="sev-box sev-high"><b class="sev-tag">信用卡遺失/被盜刷</b>①立刻打發卡銀行海外掛失電話停卡 → ②記下掛失時間 → ③被盜刷的交易請銀行協助爭議處理,必要時報警留存證明。</div>
+    <div class="sev-box sev-mid"><b class="sev-tag">手機遺失/被偷</b>①用另一台裝置遠端定位、鎖定或清除手機 → ②打電信公司掛失門號(防止被收驗證碼) → ③改掉重要帳號密碼(網銀、信箱、LINE)。</div>
+    <div class="sev-box sev-mid"><b class="sev-tag">生病受傷</b>①嚴重就直接打當地救護電話 → ②打保險公司24小時救援電話,問可去哪家醫院、能否直接付款 → ③收據、診斷書、病歷要拿齊,回台申請理賠用。</div>
+    <div class="sev-box sev-low"><b class="sev-tag">行李遺失/延誤</b>①離開機場前到航空公司櫃台辦理行李異常報告(PIR) → ②留下報告編號 → ③必要用品的收據留著,向航空公司和不便險申請。</div>
+    <div class="src">外交部緊急聯絡中心電話來源:<a href="https://www.boca.gov.tw/cp-53-378-353fb-1.html" target="_blank" rel="noopener">外交部領事事務局</a>。各國報警/救護電話與駐外館處資料請出發前自行查好填入。</div>
+  </div>
+
+  <div class="card" id="onsite">
+    <div class="section-title">🔍 目的地確定後,這樣問我最有效率</div>
+    <div class="section-sub">以下這些內容,交給我用即時搜尋幫您查,會比任何內建資料庫都準確即時——尤其是簽證、海關、入境規定這類會因國家而異、又會隨時間調整的法規類資訊,離線工具沒辦法內建一份隨時更新的全世界法規資料庫,直接問我查證會準確得多</div>
+
+    <div class="formgrid" style="max-width:500px;">
+      <div class="field"><label>目的地城市</label><input type="text" id="destCity" placeholder="例如 大阪"></div>
+      <div class="field"><label>目的地國家</label><input type="text" id="destCountry" placeholder="例如 日本"></div>
+      <div class="field"><label>飲食限制(選填)</label><input type="text" id="destDiet" placeholder="例如 素食/不吃海鮮"></div>
+    </div>
+    <button class="primary" onclick="genDestPrompts()">產生專屬問句</button>
+    <div id="dest-prompts-result" style="margin-top:16px;"></div>
+
+    <div class="divider"></div>
+    <div class="section-sub" style="margin-top:0;">通用問句範本(尚未填目的地時可參考這份):</div>
+    <ul class="checklist">
+      <li>「幫我排[城市][幾天幾夜]的行程,含[飲食限制,如素食/不吃海鮮]的餐廳推薦」</li>
+      <li>「[城市]機場到市區,有哪些交通方式跟大概票價」</li>
+      <li>「[城市][季節]去,有哪些必去景點跟在地人才知道的私房景點」</li>
+      <li>「[國家]現在對台灣護照的簽證規定是什麼」</li>
+      <li>「[城市]這幾天天氣預報,行李該怎麼準備」</li>
+      <li>「[國家]當地有什麼文化禁忌或小費習慣要注意」</li>
+      <li>「[國家]海關對於攜帶[物品,如肉製品/藥品/現金]有什麼申報規定」</li>
+    </ul>
+    <div class="disc">飲食限制、餐廳推薦、當地交通、景點、簽證、海關規定這幾項都會隨季節/店家營業狀況/即時新聞/官方政策而變動,離線工具做不到,但這正是我能即時查證、給您當下最準確答案的部分。</div>
+  </div>
+
+  <footer>景淵旅遊行前規劃室 ・ 台股工具箱附屬功能 ・ 通用型行前準備工具,不含特定城市資料 ・ 版本 2026-12-08-A</footer>
+</div>
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂部">↑</button>
+
+<script>
+window.addEventListener('scroll', ()=>{
+  const btn = document.getElementById('back-to-top');
+  if(window.scrollY > 400) btn.classList.add('show');
+  else btn.classList.remove('show');
+});
+
+/* ---------- 時差速算器 ---------- */
+function tzParts(utcMs, tz){
+  const f = new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+  const p = {}; f.formatToParts(new Date(utcMs)).forEach(x=>{ p[x.type]=x.value; });
+  return {y:+p.year, mo:+p.month, d:+p.day, h:(+p.hour)%24, mi:+p.minute};
+}
+function calcJetlag(){
+  const out = document.getElementById('jetlag-result');
+  const twTimeStr = document.getElementById('twTime').value;
+  let twDateStr = document.getElementById('twDate').value;
+  if(!twTimeStr){ out.innerHTML = '<p style="color:#b23a3a;">請先輸入台灣時間</p>'; return; }
+  if(!twDateStr){ const n = new Date(); twDateStr = `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`; }
+  const [y,mo,d] = twDateStr.split('-').map(Number);
+  const [h,m] = twTimeStr.split(':').map(Number);
+  const utcMs = Date.UTC(y, mo-1, d, h, m) - 8*3600000; // 台灣固定 UTC+8,沒有夏令時間
+  const tz = document.getElementById('tzCity').value;
+  let dest, offsetH, note = '';
+  if(tz === 'CUSTOM'){
+    offsetH = parseFloat(document.getElementById('tzOffset').value) || 0;
+    const dd = new Date(utcMs + (8+offsetH)*3600000);
+    dest = {y:dd.getUTCFullYear(), mo:dd.getUTCMonth()+1, d:dd.getUTCDate(), h:dd.getUTCHours(), mi:dd.getUTCMinutes()};
+    note = '自行輸入的時差,沒有自動處理夏令時間';
+  } else {
+    try { dest = tzParts(utcMs, tz); } catch(e){ out.innerHTML = '<p style="color:#b23a3a;">這個瀏覽器不支援時區換算,請改選「自行輸入時差」</p>'; return; }
+    const destAsUtc = Date.UTC(dest.y, dest.mo-1, dest.d, dest.h, dest.mi);
+    offsetH = (destAsUtc - (utcMs + 8*3600000)) / 3600000;
+    const jan = tzParts(Date.UTC(y,0,15,4), tz), jul = tzParts(Date.UTC(y,6,15,4), tz);
+    const oJan = (Date.UTC(jan.y,jan.mo-1,jan.d,jan.h,jan.mi) - Date.UTC(y,0,15,4))/3600000;
+    const oJul = (Date.UTC(jul.y,jul.mo-1,jul.d,jul.h,jul.mi) - Date.UTC(y,6,15,4))/3600000;
+    if(oJan !== oJul){
+      const curUtcOff = offsetH + 8;
+      note = (curUtcOff === Math.max(oJan,oJul)) ? '這個日期目的地正在實施夏令時間' : '這個日期目的地沒有實施夏令時間(夏季時差會差1小時)';
+    } else note = '目的地沒有夏令時間';
+  }
+  const dayDiff = Math.round((Date.UTC(dest.y,dest.mo-1,dest.d) - Date.UTC(y,mo-1,d))/86400000);
+  const dayShift = dayDiff > 0 ? '(隔天)' : dayDiff < 0 ? '(前一天)' : '';
+  const sign = offsetH > 0 ? '快' : offsetH < 0 ? '慢' : '';
+  const absH = Math.abs(offsetH);
+  const offText = offsetH === 0 ? '跟台灣同一時間' : `比台灣${sign} ${Math.floor(absH)} 小時${absH%1 ? ' ' + Math.round((absH%1)*60) + ' 分' : ''}`;
+  out.innerHTML = `
+    <div class="result-grid">
+      <div class="stat"><div class="k">台灣時間</div><div class="v">${String(mo).padStart(2,'0')}/${String(d).padStart(2,'0')} ${twTimeStr}</div></div>
+      <div class="stat"><div class="k">目的地時間</div><div class="v">${String(dest.mo).padStart(2,'0')}/${String(dest.d).padStart(2,'0')} ${String(dest.h).padStart(2,'0')}:${String(dest.mi).padStart(2,'0')} ${dayShift}</div></div>
+      <div class="stat"><div class="k">時差</div><div class="v" style="font-size:15px;">${offText}</div></div>
+    </div>
+    <div class="hint" style="margin-top:6px;">${note}</div>`;
+}
+
+/* ---------- 行前時間軸 ---------- */
+const TIMELINE_ITEMS = [
+  {when:'出發前3~6個月', daysBefore:180, title:'確認護照效期', sub:'多數國家要求入境時效期需在6個月以上,效期不足要提前換發新護照', sev:'high'},
+  {when:'出發前1~3個月', daysBefore:90, title:'確認簽證/電子簽證需求', sub:'不同國家規定差異大,務必查該國最新規定,部分國家可能需要提早申請面談', sev:'high'},
+  {when:'出發前1~2個月', daysBefore:60, title:'訂機票與訂房', sub:'早訂通常價格較有彈性,同時確認轉機時間、退改政策', sev:'mid'},
+  {when:'出發前1個月', daysBefore:30, title:'投保旅遊平安險/不便險', sub:'留意保單是否涵蓋醫療後送、行李延誤/遺失、班機延誤', sev:'mid'},
+  {when:'出發前2~3週', daysBefore:21, title:'確認當地電壓與插座規格', sub:'需要的話準備轉接頭,部分國家電壓不同也需注意變壓器', sev:'low'},
+  {when:'出發前2週', daysBefore:14, title:'確認信用卡/現金/換匯規劃', sub:'部分地區信用卡不普及,建議先了解當地支付習慣', sev:'low'},
+  {when:'出發前1週', daysBefore:7, title:'列印/下載重要文件', sub:'機票、訂房確認信、保險單、簽證資料,建議雲端與紙本都留一份', sev:'mid'},
+  {when:'出發前1週', daysBefore:7, title:'申請國際漫遊或當地網卡/eSIM', sub:'比較漫遊方案與當地SIM卡/eSIM的費率與涵蓋範圍', sev:'low'},
+  {when:'出發前3天', daysBefore:3, title:'開始打包行李', sub:'參考下方打包清單產生器,分裝隨身與託運', sev:'low'},
+  {when:'出發前1天', daysBefore:1, title:'網路報到/選位', sub:'多數航空開放24小時前線上報到,可提前選位、列印或下載電子登機證', sev:'mid'},
+  {when:'出發當天', daysBefore:0, title:'預留充足交通與安檢時間', sub:'國際線建議提前2.5~3小時抵達機場,確認航廈與登機門', sev:'high'}
+];
+function renderTimeline(){
+  const list = document.getElementById('timeline-list');
+  const sevLabel = {high:'重要', mid:'需留意', low:'一般'};
+  const departStr = document.getElementById('departDate') ? document.getElementById('departDate').value : '';
+  // 【2026-12-08-A】出發日期跟「旅遊基本資料」同步
+  const departDate = departStr ? new Date(departStr + 'T00:00:00') : null;
+
+  const countdownBox = document.getElementById('countdown-box');
+  if(departDate){
+    const today = new Date(); today.setHours(0,0,0,0);
+    const diffDays = Math.round((departDate - today) / 86400000);
+    let countText = '';
+    if(diffDays > 0) countText = `距離出發還有 <b style="color:var(--terracotta);font-size:18px;">${diffDays}</b> 天`;
+    else if(diffDays === 0) countText = `<b style="color:var(--terracotta);">就是今天出發!祝旅途順利 ✈️</b>`;
+    else countText = `出發日期已過 ${Math.abs(diffDays)} 天`;
+    countdownBox.innerHTML = `<div class="stat" style="max-width:280px;margin-bottom:16px;"><div class="k">倒數計時</div><div class="v" style="font-size:15px;">${countText}</div></div>`;
+  } else {
+    countdownBox.innerHTML = '';
+  }
+
+  list.innerHTML = TIMELINE_ITEMS.map((item,i)=>{
+    let dateNote = '';
+    if(departDate){
+      const target = new Date(departDate);
+      target.setDate(target.getDate() - item.daysBefore);
+      const dStr = `${target.getFullYear()}/${String(target.getMonth()+1).padStart(2,'0')}/${String(target.getDate()).padStart(2,'0')}`;
+      dateNote = `<div class="sub" style="color:var(--terracotta);font-weight:600;">建議日期:約 ${dStr}</div>`;
+    }
+    return `
+    <li class="sev-${item.sev}" style="padding-left:14px;">
+      <div class="when"><span class="sev-tag">${sevLabel[item.sev]}</span><br>${item.when}</div>
+      <div class="what">
+        <label><input type="checkbox" id="tl-${i}"><span>${item.title}<div class="sub">${item.sub}</div>${dateNote}</span></label>
+      </div>
+    </li>
+  `;
+  }).join('');
+  bindCheckboxPersistence('#timeline-list', 'travelplan-tl-', 'timeline-progress');
+}
+renderTimeline();
+
+/* ---------- 幣別選單邏輯 ---------- */
+function onCurrencyChange(){
+  const sel = document.getElementById('currCode');
+  const customWrap = document.getElementById('customCurrWrap');
+  if(sel.value === 'CUSTOM'){
+    customWrap.style.display = 'block';
+  } else {
+    customWrap.style.display = 'none';
+    const rate = sel.options[sel.selectedIndex].getAttribute('data-rate');
+    if(rate) document.getElementById('exRate').value = rate;
+  }
+}
+function getCurrencyLabel(){
+  const sel = document.getElementById('currCode');
+  if(sel.value === 'CUSTOM'){
+    return document.getElementById('customCurrName').value.trim() || '當地幣';
+  }
+  return sel.options[sel.selectedIndex].textContent;
+}
+
+/* ---------- 花費試算 ---------- */
+function calcBudget(){
+  const days = parseInt(document.getElementById('tripDays').value)||1;
+  const nightsRaw = parseInt(document.getElementById('tripNights').value);
+  const nights = isNaN(nightsRaw) ? Math.max(days-1,0) : Math.max(nightsRaw,0);
+  const rooms = parseInt(document.getElementById('tripRooms').value)||1;
+  const people = parseInt(document.getElementById('tripPeople').value)||1;
+  const code = escHtml(getCurrencyLabel());
+  const rate = parseFloat(document.getElementById('exRate').value)||1;
+  const hotel = parseFloat(document.getElementById('costHotel').value)||0;
+  const food = parseFloat(document.getElementById('costFood').value)||0;
+  const transport = parseFloat(document.getElementById('costTransport').value)||0;
+  const activity = parseFloat(document.getElementById('costActivity').value)||0;
+  const shopping = parseFloat(document.getElementById('costShopping').value)||0;
+  const bufferPct = parseFloat(document.getElementById('costBuffer').value)||0;
+
+  const hotelTotal = hotel * nights * rooms; // 【2026-12-08-A】改成 晚數 × 房間數(舊版用天數會多算一晚)
+  const foodTotal = food * days * people;
+  const transportTotal = transport * days * people;
+  const activityTotal = activity * days * people;
+  const shoppingTotal = shopping; // 總額,不乘天數
+  const subtotal = hotelTotal + foodTotal + transportTotal + activityTotal + shoppingTotal;
+  const buffer = subtotal * (bufferPct/100);
+  const total = subtotal + buffer;
+  const fxFee = (parseFloat(document.getElementById('twFxFee').value)||0) / 100;
+  const localTWD = total * rate;
+  const feeTWD = localTWD * fxFee; // 粗估:全部用信用卡付時的海外手續費上限
+  const twPer = ['twFlight','twIns','twVisa','twSim'].reduce((s,id)=>s + (parseFloat(document.getElementById(id).value)||0), 0);
+  const twAirport = parseFloat(document.getElementById('twAirport').value)||0;
+  const twTotal = twPer * people + twAirport;
+  const totalTWD = localTWD + feeTWD + twTotal;
+  window.__localBudget = total;
+  const tripBudget = parseFloat((document.getElementById('tpBudget')||{}).value)||0;
+
+  document.getElementById('budget-result').innerHTML = `
+    <div class="result-grid">
+      <div class="stat"><div class="k">住宿小計(${nights}晚×${rooms}間)</div><div class="v">${hotelTotal.toLocaleString()} ${code}</div></div>
+      <div class="stat"><div class="k">餐飲小計</div><div class="v">${foodTotal.toLocaleString()} ${code}</div></div>
+      <div class="stat"><div class="k">交通小計</div><div class="v">${transportTotal.toLocaleString()} ${code}</div></div>
+      <div class="stat"><div class="k">門票娛樂小計</div><div class="v">${activityTotal.toLocaleString()} ${code}</div></div>
+      <div class="stat"><div class="k">購物預算</div><div class="v">${shoppingTotal.toLocaleString()} ${code}</div></div>
+      <div class="stat"><div class="k">機動預備金</div><div class="v">${buffer.toLocaleString(undefined,{maximumFractionDigits:0})} ${code}</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="result-grid">
+      <div class="stat"><div class="k">當地花費(當地幣)</div><div class="v">${total.toLocaleString(undefined,{maximumFractionDigits:0})} ${code}</div></div>
+      <div class="stat"><div class="k">當地花費約合台幣</div><div class="v">NT$ ${Math.round(localTWD).toLocaleString()}</div></div>
+      <div class="stat"><div class="k">海外刷卡手續費(全刷卡估)</div><div class="v">NT$ ${Math.round(feeTWD).toLocaleString()}</div></div>
+      <div class="stat"><div class="k">台灣先付(機票保險簽證網卡交通)</div><div class="v">NT$ ${Math.round(twTotal).toLocaleString()}</div></div>
+    </div>
+    <div class="result-grid" style="margin-top:14px;">
+      <div class="stat" style="background:var(--terracotta-dim);"><div class="k">整趟總花費(台幣)</div><div class="v">NT$ ${Math.round(totalTWD).toLocaleString()}</div></div>
+      <div class="stat" style="background:var(--terracotta-dim);"><div class="k">平均每人</div><div class="v">NT$ ${Math.round(totalTWD/people).toLocaleString()}</div></div>
+      ${tripBudget>0 ? `<div class="stat" style="background:${totalTWD>tripBudget?'#fadbdb':'#dcedd9'};"><div class="k">對照總預算 NT$ ${tripBudget.toLocaleString()}</div><div class="v" style="font-size:16px;">${totalTWD>tripBudget?'超出':'還剩'} NT$ ${Math.round(Math.abs(tripBudget-totalTWD)).toLocaleString()}</div></div>` : ''}
+    </div>
+    <div class="disc">
+      快速心算參考:100 ${code} ≈ NT$ ${(100*rate).toLocaleString(undefined,{maximumFractionDigits:1})},現場消費時可以此概算換算,不用每次拿出手機算。<br>
+      匯率為您自行輸入的數字,請在出發前用最新即時匯率重新試算;此為粗估數字,實際花費會因個人消費習慣、季節與匯率波動而有落差。<br>
+      住宿用「晚數 × 房間數」計算(5天4夜就是4晚);海外刷卡手續費依發卡銀行而定,常見約1.5%,用現金付的部分不會有這筆。
+    </div>
+  `;
+}
+
+function syncNights(){
+  const d = parseInt(document.getElementById('tripDays').value)||1;
+  document.getElementById('tripNights').value = Math.max(d-1,0);
+}
+function localDateStr(){ const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`; }
+function escHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function lsGet(k, def){ try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch(e){ return def; } }
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+/* ---------- 每日花費紀錄 ---------- */
+function renderExpenses(){
+  const list = lsGet('travelplan-expenses', []);
+  const box = document.getElementById('expense-list');
+  box.textContent = '';
+  if(!list.length){ const p = document.createElement('div'); p.className='hint'; p.textContent='還沒有紀錄'; box.appendChild(p); return; }
+  const tbl = document.createElement('table'); tbl.className = 'rules';
+  const head = tbl.insertRow(); ['日期','項目','金額','付款',''].forEach(h=>{ const th=document.createElement('th'); th.textContent=h; head.appendChild(th); });
+  const byDay = {};
+  list.forEach((e,i)=>{
+    const tr = tbl.insertRow();
+    [e.date, e.item, Number(e.amt).toLocaleString(), e.pay].forEach(v=>{ tr.insertCell().textContent = v; });
+    const btn = document.createElement('button'); btn.className='small'; btn.textContent='刪除';
+    btn.addEventListener('click', ()=>{ const l = lsGet('travelplan-expenses', []); l.splice(i,1); lsSet('travelplan-expenses', l); renderExpenses(); });
+    tr.insertCell().appendChild(btn);
+    byDay[e.date] = (byDay[e.date]||0) + Number(e.amt);
+  });
+  box.appendChild(tbl);
+  const sum = list.reduce((s,e)=>s+Number(e.amt),0);
+  const info = document.createElement('div'); info.className = 'trip-sum';
+  const bud = window.__localBudget;
+  info.textContent = `已花 ${sum.toLocaleString()}(當地幣)・共 ${Object.keys(byDay).length} 天有紀錄` + (bud ? `・上面試算的當地花費預算 ${Math.round(bud).toLocaleString()},${sum>bud?'已超出 '+Math.round(sum-bud).toLocaleString():'還剩 '+Math.round(bud-sum).toLocaleString()}` : '・按上面「計算總花費」後會顯示還剩多少預算');
+  box.appendChild(info);
+}
+function addExpense(){
+  const date = document.getElementById('exDate').value || localDateStr();
+  const item = document.getElementById('exItem').value.trim() || '未命名';
+  const amt = parseFloat(document.getElementById('exAmt').value);
+  if(!(amt > 0)){ alert('請輸入金額'); return; }
+  const l = lsGet('travelplan-expenses', []);
+  l.push({date, item, amt, pay: document.getElementById('exPay').value});
+  l.sort((a,b)=> a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  lsSet('travelplan-expenses', l);
+  document.getElementById('exItem').value=''; document.getElementById('exAmt').value='';
+  renderExpenses();
+}
+function clearExpenses(){ if(!confirm('確定要清空全部花費紀錄嗎?')) return; lsSet('travelplan-expenses', []); renderExpenses(); }
+
+/* ---------- 打包清單產生器 ---------- */
+const PACK_BASE = ['護照(正本+影本)','手機、充電線、行動電源','錢包、少量現金、信用卡','個人藥品(含慢性病用藥、常備成藥)','盥洗用品(可分裝成100ml以下)','眼鏡/隱形眼鏡備品','轉接頭(依目的地電壓規格)'];
+const PACK_CLIMATE = {
+  hot:['輕薄透氣衣物','短袖×多件','防曬乳、太陽眼鏡、遮陽帽','拖鞋或涼鞋'],
+  cold:['保暖大衣/羽絨外套','發熱衣、圍巾、手套、毛帽','護唇膏、乳液(乾冷氣候易乾燥)','防滑靴/雪靴(視降雪狀況)'],
+  mild:['薄外套(早晚溫差)','長短袖各準備幾件','輕便雨具'],
+  mixed:['洋蔥式穿搭多層次衣物','保暖外套+短袖打底','摺疊雨傘']
+};
+const PACK_TYPE = {
+  leisure:['舒適好走的鞋子','隨身小包(逛街用)','記憶卡/備用儲存空間(拍照用)'],
+  business:['正式服裝、領帶/絲巾','筆電及變壓器','名片、隨身筆記本'],
+  adventure:['防水外套、排汗衣','登山鞋、護膝','頭燈或手電筒','行動糧、水袋'],
+  beach:['泳衣、海灘巾','防水袋(手機/相機防水)','拖鞋、曬後修復乳'],
+  ski:['防水雪衣雪褲','雪鏡、安全帽(可現場租)','保暖手套×2(一雙會濕)','暖暖包、護唇膏','確認保險有沒有包含滑雪'],
+  drive:['國際駕照+台灣駕照正本','手機車架、車充','離線地圖/導航App','零錢或過路費卡(依當地)']
+};
+const PACK_TAGS = {
+  baby:['尿布、濕紙巾(依天數多帶)','奶粉、奶瓶、保溫瓶','嬰兒常備藥(先問小兒科)','推車或背巾','換洗衣物多帶2套'],
+  kid:['兒童常備藥、退燒藥(先問醫生)','小零食、水壺','安撫玩具/平板(長途飛行)','走失聯絡卡(寫父母電話)'],
+  elder:['長期用藥(多帶幾天份,放隨身)','好走防滑的鞋','折疊拐杖/隨身座椅','保暖外套(冷氣房)'],
+  mobility:['預先向航空公司申請輪椅協助','確認住宿有無障礙房與電梯','輪椅電池規定先問航空公司'],
+  diet:['飲食限制的當地語言說明卡','備用零食(找不到能吃的時候)'],
+  tour:['旅行社行程表與緊急聯絡電話','領隊電話','小費預算(依旅行社說明)']
+};
+function genPackingList(){
+  const days = parseInt(document.getElementById('packDays').value)||1;
+  const climate = document.getElementById('packClimate').value;
+  const type = document.getElementById('packType').value;
+  const tags = [...document.querySelectorAll('#packTags input:checked')].map(x=>x.value);
+  const tagLabel = {baby:'嬰幼兒',kid:'小孩',elder:'長輩',mobility:'行動不便',diet:'特殊飲食',tour:'跟團'};
+  const clothesQty = days<=3 ? days : Math.ceil(days*0.7);
+
+  const catsHtml = [
+    {title:'基本必備', items:PACK_BASE},
+    {title:'依氣候準備', items:PACK_CLIMATE[climate]},
+    {title:'依行程類型準備', items:PACK_TYPE[type]},
+    {title:'衣物估算', items:[`上衣約${clothesQty}件(可換洗天數少於總天數)`,`內著/襪子 ${days}套`,'睡衣1套','備用鞋1雙']},
+    ...tags.map(k=>({title:tagLabel[k], items:PACK_TAGS[k]}))
+  ].map(cat=>`
+    <div class="pack-cat">
+      <h4>${cat.title}</h4>
+      <ul>${cat.items.map((it,i)=>`<li><input type="checkbox" id="pk-${cat.title}-${i}"><span>${it}</span></li>`).join('')}</ul>
+    </div>
+  `).join('');
+
+  document.getElementById('packing-result').innerHTML = `
+    <div id="packing-progress"></div>
+    <div class="pack-cats">${catsHtml}</div>
+    <div class="disc">此清單為通用型建議,實際還需依目的地天氣預報、活動性質(如是否需要正式服裝出席場合)自行增減。</div>
+    <button class="ghost" style="margin-top:10px;font-size:12.5px;" onclick="resetChecklist('#packing-result','travelplan-pk-','packing-progress')">清空打包清單勾選</button>
+  `;
+  bindCheckboxPersistence('#packing-result', 'travelplan-pk-', 'packing-progress');
+}
+
+/* ---------- 訂票訂房檢查清單 ---------- */
+const FLIGHT_CHECK = [
+  '轉機時間是否足夠(國際轉國際建議至少90分鐘以上,需重新過海關則抓更長)',
+  '確認是否含託運行李額度,或需要另外加購',
+  '確認退改票政策與手續費',
+  '確認訂位姓名與護照英文姓名完全一致',
+  '留意深夜/凌晨抵達班機的後續交通銜接',
+  '比較直飛與轉機的總時間+票價,有時轉機省下的錢不如想像中划算',
+  '確認是否需要落地簽或轉機簽證(過境轉機也可能需要)'
+];
+const HOTEL_CHECK = [
+  '確認實際地址與地圖位置,而非只看飯店名稱',
+  '確認到最近車站/機場的實際交通方式與時間',
+  '確認退房時間與是否可寄放行李',
+  '確認是否含早餐、是否有附加清潔費/城市稅未列在房價內',
+  '看近期評論,留意「照片與實際落差」「隔音」「維修中」等關鍵字',
+  '確認訂房是否可免費取消,以及取消期限',
+  '確認入住需要的證件與最低入住年齡限制'
+];
+/* ---------- 目的地專屬問句產生器:填了城市/國家後,自動把通用問句範本替換成
+   具體可以直接複製貼給AI助手的完整問句,省去使用者自己手動替換[城市][國家]的麻煩 ---------- */
+function genDestPrompts(){
+  const city = document.getElementById('destCity').value.trim();
+  const country = document.getElementById('destCountry').value.trim();
+  const diet = document.getElementById('destDiet').value.trim();
+  const box = document.getElementById('dest-prompts-result');
+  box.textContent = '';
+  if(!city && !country){
+    const p = document.createElement('p'); p.style.color = '#b23a3a'; p.textContent = '請至少填寫城市或國家其中一項'; box.appendChild(p);
+    return;
+  }
+  const trip = lsGet('travelplan-trip', {});
+  const days = tripDaysNights(trip);
+  const dur = days ? `${days.days}天${days.nights}夜` : '(幾天幾夜)';
+  const when = trip.start ? `${trip.start.slice(5).replace('-','/')}出發、` : '';
+  const who = tripWhoText(trip);
+  const dietText = diet || '無特殊飲食限制';
+  const passport = (trip.passport || '台灣護照');
+  const prompts = [
+    `幫我排${city || '這個城市'}${dur}的行程(${when}${who}),含${dietText}的餐廳推薦`,
+    `${city || '這個城市'}機場到市區,有哪些交通方式跟大概票價${trip.lateArrive ? ',我會深夜抵達' : ''}`,
+    `${city || '這個城市'}${trip.start ? trip.start.slice(5,7)+'月' : '最近'}去,有哪些必去景點跟在地人才知道的私房景點`,
+    `${country || '這個國家'}現在對${passport}的簽證、電子旅行許可、入境申報規定是什麼`,
+    `${city || '這個城市'}${trip.start ? trip.start.slice(5).replace('-','/') + '前後' : '這幾天'}天氣預報,行李該怎麼準備`,
+    `${country || '這個國家'}當地有什麼文化禁忌或小費習慣要注意`,
+    `${country || '這個國家'}海關對於攜帶物品(肉製品/藥品/現金)有什麼申報規定`,
+    `${country || '這個國家'}的報警、救護車電話,以及我國駐當地館處的電話地址`
+  ];
+  const tip = document.createElement('div'); tip.style.cssText = 'font-size:13px;color:var(--muted);margin-bottom:10px;';
+  tip.textContent = '已產生下列問句,點「複製」可以直接貼給我使用:'; box.appendChild(tip);
+  prompts.forEach(p=>{
+    const row = document.createElement('div'); row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);';
+    const sp = document.createElement('span'); sp.style.cssText = 'flex:1;font-size:14px;'; sp.textContent = p;
+    const btn = document.createElement('button'); btn.className = 'small'; btn.textContent = '複製';
+    btn.addEventListener('click', ()=>copyPrompt(btn, p));
+    row.appendChild(sp); row.appendChild(btn); box.appendChild(row);
+  });
+}
+function copyPrompt(btn, text){
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig = btn.textContent;
+    btn.textContent = '已複製!';
+    setTimeout(()=>{ btn.textContent = orig; }, 1500);
+  }).catch(()=>{
+    window.prompt('複製失敗,請手動選取下面文字複製:', text);
+  });
+}
+
+const ENTRY_CHECK = [
+  '護照效期:很多國家要求入境時還有6個月以上效期(依目的地規定)',
+  '護照空白頁:確認還有足夠空白簽證頁(多數國家要求1~2頁)',
+  '簽證或電子旅行許可:查目的地對台灣護照是免簽、落地簽、電子簽還是要事先申請(例如美國ESTA、加拿大eTA、英國ETA、韓國K-ETA,依當下規定)',
+  '轉機國家是否需要過境簽證或電子許可(就算不出機場也可能要)',
+  '入境申報:確認要不要事先上網填入境卡/海關申報(例如日本可用 Visit Japan Web),填好的QR碼截圖存手機',
+  '準備好回程(或離境)機票證明、住宿證明,入境時可能被要求出示',
+  '藥品:處方藥放原包裝,帶醫院開的英文處方箋或診斷書;有些成分(如部分感冒藥、安眠藥)在某些國家管制,出發前查',
+  '肉類、蛋、水果、植物、種子:多數國家禁止或嚴格限制入境,不確定就不要帶;回台灣時違規攜帶肉製品罰款很重',
+  '現金與有價證券:出入境超過申報門檻要主動申報(台灣出入境規定請查關務署網站,各國門檻不同)',
+  '未成年人單獨或只跟父母其中一方出國:部分國家要求同意書,出發前查',
+  '登錄外交部「出國登錄」,萬一當地發生天災或動亂,外交部能聯絡到您'
+];
+const INS_CHECK = [
+  '旅平險的「海外醫療」額度是否足夠(歐美醫療費用很高,住院可能數十萬到上百萬台幣)',
+  '有沒有「海外急難救援」:24小時救援電話、緊急醫療轉送(後送)回台',
+  '旅遊不便險:班機延誤、行李延誤/遺失、旅程取消或縮短各賠多少,需要什麼證明',
+  '信用卡附贈的保險:通常要用該卡付全額機票或團費才有,先看條款',
+  '高風險活動(滑雪、潛水、登山、自駕)是否被保單排除',
+  '慢性病、懷孕等既有狀況是否不賠,先問清楚',
+  '到疾管署或旅遊醫學門診查目的地有沒有建議的疫苗、傳染病提醒',
+  '長期用藥多帶幾天份,分放隨身行李'
+];
+const TRN_CHECK = [
+  '確認出發航廈與報到截止時間(國際線通常建議起飛前2.5~3小時到機場)',
+  '安排去台灣機場的交通(機捷、客運、計程車或停車),預留塞車時間',
+  '目的地機場到住宿怎麼去:機場快線、巴士、計程車,大概時間與票價',
+  '深夜或清晨抵達:確認大眾運輸是否還有班次,沒有就先訂接送或機場附近住宿',
+  '當地交通卡、地鐵一日券或旅遊通票是否划算,能不能用手機感應',
+  '自駕:國際駕照+台灣駕照正本都要帶;查當地靠左/靠右、停車與收費道路規定',
+  '回程:查好從住宿到機場要多久,退房後行李怎麼處理'
+];
+const PAY_CHECK = [
+  '規劃現金與刷卡比例:當地是否普遍收信用卡或行動支付',
+  '查信用卡海外交易手續費(常見約1.5%)與有沒有海外消費回饋',
+  '帶兩張不同發卡組織的信用卡(例如一張Visa、一張Mastercard),分開放',
+  '要在海外ATM領錢:先開通跨國提款、設定好密碼,問清楚手續費',
+  '刷卡時選「當地貨幣」結帳,不要選台幣(動態貨幣轉換通常比較貴)',
+  '確認當地常用的行動支付或交通卡,出發前能不能先綁定',
+  '把信用卡海外掛失電話抄到下面的緊急資訊卡'
+];
+const NET_CHECK = [
+  '比較eSIM、實體網卡、電信漫遊:天數、流量、價格、能不能熱點分享',
+  '確認手機有沒有支援eSIM、有沒有鎖卡,網卡支援的頻段手機是否可用',
+  '下載目的地離線地圖',
+  '翻譯App下載離線語言包(相機翻譯菜單很好用)',
+  '電子機票、訂房確認、保單、護照資料頁:雲端存一份+手機離線存一份+紙本一份',
+  '設定手機遠端定位/鎖定功能,確認自己記得帳號密碼',
+  '台灣家人知道行程、住宿與緊急聯絡方式'
+];
+function fillChecklist(id, arr, prefix){
+  const ul = document.getElementById(id);
+  ul.textContent = '';
+  arr.forEach((txt,i)=>{
+    const li = document.createElement('li');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = prefix + i;
+    const sp = document.createElement('span'); sp.textContent = txt;
+    li.appendChild(cb); li.appendChild(sp); ul.appendChild(li);
+  });
+}
+const PREP_LISTS = [['ins-checklist',INS_CHECK,'ins-','travelplan-ins-','ins-progress'],['trn-checklist',TRN_CHECK,'trn-','travelplan-trn-','trn-progress'],['pay-checklist',PAY_CHECK,'pay-','travelplan-pay-','pay-progress'],['net-checklist',NET_CHECK,'net-','travelplan-net-','net-progress']];
+function resetPrep(){
+  if(!confirm('確定要清空這四份清單的勾選紀錄嗎?')) return;
+  PREP_LISTS.forEach(([id,,,sp,pg])=>{
+    document.querySelectorAll('#'+id+' input[type=checkbox]').forEach(cb=>{ cb.checked=false; try{ localStorage.removeItem(sp+cb.id); }catch(e){} });
+    updateProgress('#'+id, pg);
+  });
+}
+
+/* ---------- 緊急資訊卡 ---------- */
+const EMG_FIELDS = ['em-police','em-ambulance','em-embassy','em-hotel','em-insurer','em-card','em-telco','em-contact','em-companion','em-medical'];
+function initEmergency(){
+  const saved = lsGet('travelplan-emg', {});
+  EMG_FIELDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(saved[id]) el.value = saved[id];
+    el.addEventListener('input', ()=>{ const s = lsGet('travelplan-emg', {}); s[id] = el.value; lsSet('travelplan-emg', s); });
+  });
+}
+function clearEmergency(){
+  if(!confirm('確定要清空緊急資訊卡嗎?')) return;
+  EMG_FIELDS.forEach(id=>{ document.getElementById(id).value=''; });
+  lsSet('travelplan-emg', {});
+}
+function printEmergency(){
+  document.body.classList.add('print-emg');
+  const done = ()=>{ document.body.classList.remove('print-emg'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+  setTimeout(done, 1500);
+}
+
+/* ---------- 旅遊基本資料中心 ---------- */
+const TRIP_FIELDS = {from:'tpFrom',country:'tpCountry',city:'tpCity',start:'tpStart',end:'tpEnd',passport:'tpPassport',adults:'tpAdults',kids:'tpKids',rooms:'tpRooms',style:'tpStyle',climate:'tpClimate',budget:'tpBudget',diet:'tpDiet'};
+function tripDaysNights(trip){
+  if(!trip.start || !trip.end) return null;
+  const a = new Date(trip.start+'T00:00:00'), b = new Date(trip.end+'T00:00:00');
+  const n = Math.round((b-a)/86400000);
+  if(isNaN(n) || n < 0) return null;
+  return {days:n+1, nights:n};
+}
+function tripWhoText(trip){
+  const ad = parseInt(trip.adults)||1, kd = parseInt(trip.kids)||0;
+  const tagNames = {baby:'帶嬰幼兒',kid:'帶小孩',elder:'帶長輩',mobility:'有行動不便的同行者',hike:'要健行',ski:'要滑雪',beach:'要玩水'};
+  const style = {free:'自由行',tour:'跟團',drive:'自駕',business:'商務出差'}[trip.style] || '自由行';
+  const tags = (trip.tags||[]).map(k=>tagNames[k]).filter(Boolean);
+  return [`${ad}位大人${kd?`、${kd}位小孩`:''}`, style, ...tags].join('、');
+}
+function readTrip(){
+  const trip = {};
+  Object.entries(TRIP_FIELDS).forEach(([k,id])=>{ trip[k] = document.getElementById(id).value.trim(); });
+  trip.tags = [...document.querySelectorAll('#tpTags input:checked')].map(x=>x.value);
+  return trip;
+}
+function loadTrip(){
+  const trip = lsGet('travelplan-trip', null);
+  if(!trip) return;
+  Object.entries(TRIP_FIELDS).forEach(([k,id])=>{ if(trip[k] !== undefined && trip[k] !== '') document.getElementById(id).value = trip[k]; });
+  document.querySelectorAll('#tpTags input').forEach(cb=>{ cb.checked = (trip.tags||[]).includes(cb.value); });
+}
+function applyTrip(manual){
+  const trip = readTrip();
+  const box = document.getElementById('trip-summary');
+  box.textContent = '';
+  const dn = tripDaysNights(trip);
+  if(trip.start && trip.end && !dn){
+    const p = document.createElement('div'); p.className='trip-sum'; p.style.background='#fadbdb'; p.textContent='回程日期比出發日期早,請檢查'; box.appendChild(p);
+    return;
+  }
+  lsSet('travelplan-trip', trip);
+  const ad = Math.max(parseInt(trip.adults)||1,1), kd = Math.max(parseInt(trip.kids)||0,0);
+  const set = (id,v)=>{ const el=document.getElementById(id); if(el && v!==undefined && v!==null && v!=='') el.value = v; };
+  // 時間軸
+  set('departDate', trip.start); renderTimeline();
+  // 花費
+  if(dn){ set('tripDays', dn.days); set('tripNights', dn.nights); set('packDays', dn.days); }
+  set('tripPeople', ad+kd); set('tripRooms', trip.rooms);
+  // 打包
+  set('packClimate', trip.climate);
+  const typeMap = {business:'business', drive:'drive'};
+  let ptype = typeMap[trip.style] || 'leisure';
+  if((trip.tags||[]).includes('ski')) ptype='ski'; else if((trip.tags||[]).includes('hike')) ptype='adventure'; else if((trip.tags||[]).includes('beach')) ptype='beach';
+  set('packType', ptype);
+  const want = new Set(trip.tags||[]); if(trip.style==='tour') want.add('tour'); if((parseInt(trip.kids)||0)>0 && !want.has('baby')) want.add('kid'); if(trip.diet) want.add('diet');
+  document.querySelectorAll('#packTags input').forEach(cb=>{ cb.checked = want.has(cb.value); });
+  // 問句
+  set('destCity', trip.city); set('destCountry', trip.country); set('destDiet', trip.diet);
+  // 時差日期
+  set('twDate', trip.start);
+  const lines = [];
+  if(trip.country || trip.city) lines.push(`目的地:${[trip.country, trip.city].filter(Boolean).join(' ')}`);
+  if(dn) lines.push(`${trip.start.replace(/-/g,'/')} ~ ${trip.end.replace(/-/g,'/')},共 ${dn.days} 天 ${dn.nights} 夜`);
+  lines.push(`同行:${tripWhoText(trip)};${trip.rooms||1} 間房;從${trip.from}出發`);
+  if(trip.start){
+    const today = new Date(); today.setHours(0,0,0,0);
+    const diff = Math.round((new Date(trip.start+'T00:00:00') - today)/86400000);
+    if(diff > 0) lines.push(`距離出發還有 ${diff} 天`);
+  }
+  const p = document.createElement('div'); p.className = 'trip-sum';
+  lines.forEach((l,i)=>{ if(i) p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode(l)); });
+  if(manual){ p.appendChild(document.createElement('br')); const s=document.createElement('b'); s.textContent='✅ 已套用到下面各區(花費請再按一次「計算總花費」)'; p.appendChild(s); }
+  box.appendChild(p);
+}
+
+function renderChecklists(){
+  fillChecklist('entry-checklist', ENTRY_CHECK, 'en-');
+  PREP_LISTS.forEach(([id,arr,prefix])=>fillChecklist(id, arr, prefix));
+  document.getElementById('flight-checklist').innerHTML = FLIGHT_CHECK.map((t,i)=>`<li><input type="checkbox" id="fc-${i}"><span>${t}</span></li>`).join('');
+  document.getElementById('hotel-checklist').innerHTML = HOTEL_CHECK.map((t,i)=>`<li><input type="checkbox" id="hc-${i}"><span>${t}</span></li>`).join('');
+}
+/* ---------- 勾選進度統計 ---------- */
+function updateProgress(containerSelector, progressElId){
+  const boxes = document.querySelectorAll(containerSelector + ' input[type=checkbox]');
+  const total = boxes.length;
+  const checked = document.querySelectorAll(containerSelector + ' input[type=checkbox]:checked').length;
+  const el = document.getElementById(progressElId);
+  if(!el || total===0) return;
+  const pct = Math.round((checked/total)*100);
+  el.innerHTML = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+    <div style="flex:1;height:8px;background:var(--sky);border-radius:4px;overflow:hidden;border:1px solid var(--line);">
+      <div style="height:100%;width:${pct}%;background:${pct===100?'#3f7d3a':'var(--terracotta)'};transition:width .3s;"></div>
+    </div>
+    <span style="font-size:12.5px;color:var(--muted);white-space:nowrap;">${checked}/${total} 已完成${pct===100?' 🎉':''}</span>
+  </div>`;
+}
+function resetChecklist(containerSelector, storagePrefix, progressElId){
+  if(!confirm('確定要清空這份清單的勾選紀錄嗎?')) return;
+  document.querySelectorAll(containerSelector + ' input[type=checkbox]').forEach(cb=>{
+    cb.checked = false;
+    try { localStorage.removeItem(storagePrefix + cb.id); } catch(e){}
+  });
+  updateProgress(containerSelector, progressElId);
+}
+
+/* ---------- 勾選狀態自動儲存(存在瀏覽器本機localStorage,關閉頁面再打開仍保留;
+   純本機儲存不會上傳到任何地方,只有這台電腦這個瀏覽器看得到) ---------- */
+function bindCheckboxPersistence(containerSelector, storagePrefix, progressElId){
+  document.querySelectorAll(containerSelector + ' input[type=checkbox]').forEach(cb=>{
+    if(!cb.id) return;
+    try {
+      const saved = localStorage.getItem(storagePrefix + cb.id);
+      if(saved === '1') cb.checked = true;
+    } catch(e){}
+    cb.addEventListener('change', ()=>{
+      try { localStorage.setItem(storagePrefix + cb.id, cb.checked ? '1' : '0'); } catch(e){}
+      if(progressElId) updateProgress(containerSelector, progressElId);
+    });
+  });
+  if(progressElId) updateProgress(containerSelector, progressElId);
+}
+function initPersistence(){
+  bindCheckboxPersistence('#flight-checklist', 'travelplan-fc-', 'flight-progress');
+  bindCheckboxPersistence('#hotel-checklist', 'travelplan-hc-', 'hotel-progress');
+  bindCheckboxPersistence('#entry-checklist', 'travelplan-en-', 'entry-progress');
+  PREP_LISTS.forEach(([id,,,sp,pg])=>bindCheckboxPersistence('#'+id, sp, pg));
+}
+
+renderChecklists();
+initPersistence();
+initEmergency();
+loadTrip();
+if(lsGet('travelplan-trip', null)) applyTrip(false);
+document.getElementById('exDate').value = localDateStr();
+renderExpenses();
+</script>
+<button type="button" onclick="twShare()" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;border:0;padding:10px 14px;border-radius:20px;font:15px sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)">📤 分享</button>
+<script>function twShare(){var u=location.href.split('#')[0].split('?')[0];var t=document.title||'景淵報表';
+if(navigator.share){navigator.share({title:t,text:t+'',url:u}).catch(function(){});return;}
+var ok=function(){alert('已複製連結,可以貼到 LINE 傳給朋友');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('長按複製這個連結',u);});}else{window.prompt('長按複製這個連結',u);}}</script><a href="index.html" onclick="location.href='index.html?v='+Date.now();return false;" style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;padding:10px 14px;border-radius:20px;font:15px sans-serif;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回目錄</a></body>
+</html>
+
