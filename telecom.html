@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電信費率比較表</title>
+<meta name="claude:search" content="台灣三大電信(中華電信、遠傳、台灣大哥大)單門號費率比較工具:依月租排成對照表,可依新申辦、攜碼、續約、4G、5G 篩選,勾選最多 6 個方案並排比較月租、上網量、降速、通話與贈品,可填自己的電信、月租、合約剩餘月數、補貼款和專屬續約價,自動列出最省的方案並試算提早換約划不划算。全繁體中文,白底與深色兩種外觀。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1520);--ink:light-dark(#14202e,#e8eef5);--mut:light-dark(#54616f,#9aa8b8);--line:light-dark(#d9dfe6,#26323f);--soft:light-dark(#f3f6f9,#14202d);--cht:light-dark(#0067b1,#63b3f0);--fet:light-dark(#cf1126,#ff7b88);--twm:light-dark(#c85200,#ff9d4d);--ok:light-dark(#0b6b4b,#5fd6a5);--okbg:light-dark(#dff5ea,#12382b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cht);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding:0 16px}
+h2{font-size:26px;line-height:1.2;margin:40px 0 6px;font-weight:900}
+.n{color:var(--mut);font-size:14px;margin:0 0 14px;max-width:75ch}
+.scroll{overflow-x:auto}a{color:var(--cht)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:#0b2f52;color:#fff;padding:30px 0 28px}
+.top h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;font-weight:900}
+.top p{margin:0;max-width:62ch;color:#d5e4f2}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin-top:24px}
+.key div{border-top:2px solid #5f8fb8;padding-top:10px}
+.key b{display:block;font-size:30px;line-height:1.15;font-weight:900;font-variant-numeric:tabular-nums}
+.key span{font-size:14px;color:#d5e4f2}
+#old{background:#ffe08a;color:#3b2a00;padding:10px 0;font-weight:500}
+</style>
+<div id="old" hidden><div class="in">部分優惠的活動期限已過,月租和贈品可能變了,申辦前請先到官網確認。</div></div>
+<header class="top"><div class="in">
+<h1 id="h1">手機費率怎麼選比較省</h1>
+<p id="sub"></p>
+<div class="key" id="key"></div>
+</div></header>
+
+<style>
+.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 14px;margin:0 0 8px;align-items:end}
+.f label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.f input,.f select{width:100%;min-height:44px;font-size:17px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.f :disabled{opacity:.5}
+details.own{border-top:1px solid var(--line);margin-top:12px}
+details.own summary{cursor:pointer;padding:11px 0;font-weight:700}
+.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.t3{background:var(--soft);border-radius:10px;padding:14px}
+.t3 b{display:block;font-size:18px}.t3 .m{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25}
+.t3 small{display:block;color:var(--mut);font-size:14px}
+.ex{color:var(--fet);font-weight:700}
+</style>
+<div class="in" id="mine"><h2>先填你的狀況</h2><p class="n">填好前三格就會開始計算,只存在這台裝置。補貼款不知道就留空。</p>
+<div class="f">
+<label for="me">現在的電信<select id="me"><option value="">請選擇</option><option value="cht">中華電信</option><option value="fet">遠傳電信</option><option value="twm">台灣大哥大</option></select></label>
+<label for="cf">現在月租(元)<input id="cf" type="number" inputmode="numeric" min="0" max="9999" placeholder="例如 599"></label>
+<label for="cm">合約剩幾個月(到期填 0)<input id="cm" type="number" inputmode="numeric" min="0" max="60" placeholder="0 到 60"></label>
+<label for="pen">提前解約補貼款(元)<input id="pen" type="number" inputmode="numeric" min="0" max="99999" placeholder="不知道就留空"></label>
+<label for="need">上網至少要<select id="need"><option value="21">吃到飽,最慢 21 Mbps</option><option value="full">吃到飽,完全不降速</option><option value="unl">吃到飽,慢一點也可以</option><option value="g20">每月 20GB 以上</option><option value="any">都可以,越省越好</option></select></label>
+<label for="ng">網路<select id="ng"><option value="all">4G、5G 都可以</option><option value="5">一定要 5G</option></select></label>
+<label for="gv">點數贈品怎麼算<select id="gv"><option value="1">算全額(1 點 = 1 元)</option><option value="0.5">算半價</option><option value="0">不算</option></select></label>
+</div>
+<details class="own" id="own"><summary>我有問到專屬續約價</summary>
+<p class="n">登入網路門市或問客服拿到的價格填在這裡,會一起比較。</p>
+<div class="f">
+<label for="of">續約月租(元)<input id="of" type="number" inputmode="numeric" min="1" max="9999"></label>
+<label for="om">合約幾個月<input id="om" type="number" inputmode="numeric" min="1" max="60"></label>
+<label for="os">上網<select id="os"><option value="full">吃到飽,不降速</option><option value="21">吃到飽,限速 21 Mbps</option><option value="unk">其他或不確定</option></select></label>
+<label for="od">現金或帳單折抵總額(元)<input id="od" type="number" inputmode="numeric" min="0" max="99999" placeholder="沒有就留空"></label>
+</div></details>
+<h2>最省的方案</h2><p class="n" id="tn"></p><div class="top3" id="top3"></div></div>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{min-height:44px;padding:4px 14px;border:1px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#0b2f52;color:#fff;border-color:#0b2f52}
+.bar select{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 10px}
+@media(max-width:700px){.bar{position:static}}
+.hd,.lv{display:grid;grid-template-columns:86px repeat(3,minmax(0,1fr));gap:0 14px}
+.hd{font-weight:900;font-size:18px;padding:16px 0 8px}
+.lv{border-top:1px solid var(--line);padding:12px 0}
+.fee{font-size:26px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.p{background:var(--soft);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.p.on{box-shadow:0 0 0 2px var(--ink)}
+.p b{display:block;font-size:17px;line-height:1.35}
+.p small{display:block;font-size:13px;color:var(--mut);line-height:1.5}
+.p .who{display:none;font-weight:700;font-size:14px}
+.tm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tm label{display:flex;align-items:center;gap:7px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px;line-height:1.3}
+.tm input{width:20px;height:20px;accent-color:#0b6b4b;flex:none;margin:0}
+.none{color:var(--mut);font-size:14px;padding:10px 0}
+.warn{background:var(--soft);border-radius:10px;padding:12px 14px;margin:14px 0 0;font-size:15px}
+#go{position:sticky;bottom:66px;z-index:4;display:block;width:max-content;margin:0 auto;background:#0b6b4b;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:11px 24px;box-shadow:0 2px 10px #0005}#go[hidden]{display:none}
+.cht{color:var(--cht)}.fet{color:var(--fet)}.twm{color:var(--twm)}
+@media(max-width:760px){.hd{display:none}.lv{grid-template-columns:1fr}.fee{margin-bottom:8px}.p .who{display:block}.none{display:none}}
+</style>
+<div class="in"><h2>選方案</h2><p class="n">依月租由低到高。勾選「合約月數」就會加入下方比較,最多 6 個。只列單門號,不含搭手機的專案。</p></div>
+<div><div class="bar"><div class="in row">
+<div class="seg" id="fs" role="group" aria-label="申辦身分"></div>
+<div class="seg" id="fg" role="group" aria-label="網路"></div>
+<select id="fd" aria-label="上網量"><option value="all">上網量不限</option><option value="unl">只看吃到飽(含降速後吃到飽)</option><option value="21">吃到飽,且最慢也有 21 Mbps</option><option value="full">完全不降速吃到飽</option></select>
+</div></div>
+<div class="in"><div id="rn"></div>
+<div class="hd"><span>月租</span><span class="cht">中華電信</span><span class="fet">遠傳電信</span><span class="twm">台灣大哥大</span></div>
+<div id="list"></div></div>
+<a id="go" href="#compare"></a></div>
+
+<style>
+#cw{border-top:3px solid var(--ink)}
+#cmp{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+#cmp th,#cmp td{padding:10px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);min-width:158px}
+#cmp .name{position:sticky;inset-inline-start:0;background:var(--bg);min-width:104px;width:104px;font-weight:500;color:var(--mut);z-index:1}
+#cmp thead th{font-size:16px;line-height:1.35}
+#cmp td.best{background:var(--okbg);color:var(--ok);font-weight:700}
+#cmp .big{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.rm{display:block;min-height:44px;padding:4px 12px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px;font-weight:400}
+.btn{min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+@media(max-width:600px){#cmp th,#cmp td{min-width:136px;padding:9px}#cmp .name{min-width:84px;width:84px;font-size:13px}}
+</style>
+<div class="in" id="compare"><h2>並排比較</h2>
+<p class="n">綠色是該列最好的。點數贈品只能在指定通路使用,不是現金,怎麼折算可以在最上面改。</p>
+<div class="row" style="margin-bottom:12px"><button class="btn" id="pre1">4G 499</button><button class="btn" id="pre2">4G 完全不降速</button><button class="btn" id="pre3">5G 599</button><button class="btn" id="pre4">5G 完全不降速</button><button class="btn" id="clr">全部取消</button></div>
+<div class="scroll" id="cw"><table id="cmp"></table></div></div>
+
+<style>
+.r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:6px 20px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.r b{font-size:17px}.r small{color:var(--mut);display:block}
+.v{font-weight:700;font-size:18px}
+@media(max-width:600px){.r{grid-template-columns:1fr}}
+</style>
+<div class="in"><h2>現在換,划不划算</h2>
+<p class="n">算的是上面勾選的方案。「剩餘合約期間」只看你現在合約剩下的月數;「新約整個期間」算到新合約結束,並假設你不換的話,到期後月租不變。結論看兩者中比較長的那一段。中華電信的補貼款可以打 0800-080-123 問。</p>
+<div id="calc"></div></div>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 40px}
+.two h3{font-size:19px;margin:14px 0 4px}.two ul{margin:0;padding-inline-start:20px}.two li{margin:6px 0}
+footer{padding:26px 0 50px;color:var(--mut);font-size:14px}
+</style>
+<div class="in"><h2>三家續約的差別</h2><div class="two">
+<div><h3 class="cht">中華電信</h3><ul><li>5G 贈點方案新申辦、攜碼、續約條件相同。</li><li>499 限速吃到飽的活動頁只寫新申請和攜碼。現有 499 客戶到期後能不能再用 499 續約:不知道,要問客服。</li><li>4G 699 不限速續約,通訊行折 1,000 元、不用預繳。</li></ul></div>
+<div><h3 class="fet">遠傳電信</h3><ul><li>續約方案要登入網路門市才看得到,所以表中沒有列。</li><li>剩下的約期會併入新約,例如剩 2 個月再簽 24 個月,變成 26 個月。</li><li>12 月網路門市續約可抽 999 遠傳幣,共 10 名。</li></ul></div>
+<div><h3 class="twm">台灣大哥大</h3><ul><li>4G 續約也有 199 到 599 元五種,上網量和新申辦一樣。</li><li>4G 用戶續約升級 5G,加碼比較多:599 送 500、799 送 1,200、999 和 1,199 送 1,500、1,399 以上送 2,000 mo幣。</li><li>個人專屬續約方案要登入才看得到。</li></ul></div>
+</div>
+<h2>還不知道的事</h2><div class="two"><ul>
+<li>提前解約補貼款每個人不同,要問自己的電信客服。較早辦的 499 有沒有限速 21 Mbps 也要問(現在新辦的 499 有限速)。</li>
+<li>中華電信 499 以下的 4G 低月租方案細節,這次官網沒讀到。</li>
+<li>遠傳 5G 1,199 元目前有沒有單門號優惠,12 月的活動頁沒列。</li></ul><ul>
+<li>通訊行、企業員工、學生、銀髮族的專屬價沒有列入,這些常比官網便宜,但有身分限制。</li>
+<li>台灣大另有搭 Netflix、Disney+、電動車充電的 5G 方案,這裡只列回饋 mo幣的基本款。</li>
+<li>收訊好不好和你住的地方有關,換家前先借朋友的門號在家測。</li></ul></div>
+<h2>資料來源</h2><p class="n">2026/12/25 整理。優惠每月會變,申辦前以官網和合約為準。</p><ul id="src"></ul></div>
+<footer class="in">這張表是一次性整理,不會自動更新。你填的內容只存在這台裝置的瀏覽器。</footer>
+
+<script>{
+const S={
+c1:['中華電信 4G 499 活動頁','https://www.cht.com.tw/home/campaign/4g499'],
+c2:['中華電信 精采5G贈點條款(PDF)','https://www.cht.com.tw/home/cht/-/media/web/pdf/messages/2026/2026q4_mobile/43.pdf?sc_lang=zh-tw'],
+c3:['中華電信 快速續約專區','https://www.cht.com.tw/home/campaign/mobilerenew'],
+c4:['地標網通 4G 吃到飽比較(2026/12/07,通訊行)','https://www.landtop.com.tw/reviews/137'],
+f1:['遠傳 4G 單門號','https://www.fetnet.net/estore/exclusive/499.html'],
+f2:['遠傳 5G 單門號','https://www.fetnet.net/estore/exclusive/5g.html'],
+f3:['遠傳 單門號續約說明','https://www.fetnet.net/content/cbu/estore/retention/simalone.html'],
+t1:['台灣大哥大 單辦門號','https://www.myfone.com.tw/mfo/estore/singlenumber'],
+b1:['數位時代 三大電信 5G 比較(2026/02/24)','https://www.bnext.com.tw/article/90129/5g-cht-taiwanmobile-fetnet']};
+const C={cht:'中華電信',fet:'遠傳電信',twm:'台灣大哥大'},ST={new:'新申辦',port:'攜碼',renew:'續約'},U='不知道',NP=['new','port'],ALL=['new','port','renew'],F='免費';
+/* gb:null=吃到飽;slow:超量後 Mbps(0=不降速,null=不知道);cap:全程限速 Mbps;t:[[月數,贈品值|{依身分},說明]] */
+const P=[];const add=o=>P.push(o);
+add({id:'c499',c:'cht',g:4,fee:499,st:NP,gb:null,cap:21,hot:U,in:'每通前 5 分鐘免費',off:25,land:10,t:[[24,0,'無']],end:'2027-01-03',s:['c1']});
+add({id:'c699',c:'cht',g:4,fee:699,st:ALL,gb:null,slow:0,hot:U,in:'每通前 10 分鐘免費,另送 45 分',off:40,land:15,t:[[30,{new:1000,port:2000,renew:1000},'通訊行折扣']],note:'通訊行價格;新申辦、攜碼要先預繳 3,500 元,續約不用',s:['c4']});
+[[599,24,12,30,40,1000,2000],[799,36,21,45,60,2000,4000],[999,60,50,60,75,4800,7200],[1199,100,50,80,100,7000,12000],[1399,null,0,110,140,9000,14000],[1599,null,0,150,190,9000,14000],[1799,null,0,200,250,9000,14000],[2699,null,0,480,600,9000,14000]].forEach(([f,gb,sl,o,l,a,b])=>add({id:'c5'+f,c:'cht',g:5,fee:f,st:ALL,gb,slow:sl,hot:gb?'與上網量併計':({1399:'50GB',1599:'70GB',1799:'90GB',2699:'200GB'})[f]+',超過降到 10 Mbps',in:f==599?'每通前 5 分鐘免費':f==799?'每通前 10 分鐘免費':F,off:o,land:l,t:[[24,a,'Hami Point'],[36,b,'Hami Point']],end:'2027-01-03',note:'贈點方案,提前解約要按比例繳回點數等值的補貼款',s:['c2','c3','b1']}));
+const fe='2026-12-31';
+add({id:'f149',c:'fet',g:4,fee:149,st:NP,gb:2,slow:1,hot:U,in:'20 分鐘',off:10,land:0,t:[[24,0,'無']],end:fe,s:['f1']});
+add({id:'f199',c:'fet',g:4,fee:199,st:NP,gb:6.2,slow:null,hot:U,in:'每通前 5 分鐘免費',off:30,land:0,t:[[12,0,'無']],end:fe,note:'也可簽 24、30、36 個月',s:['f1']});
+add({id:'f199s',c:'fet',g:4,fee:199,nm:'輕速',st:NP,gb:null,cap:3,hot:U,in:'30 分鐘',off:10,land:0,t:[[12,0,'無']],end:fe,note:'也可簽到 36 個月',s:['f1']});
+add({id:'f299',c:'fet',g:4,fee:299,st:NP,gb:12.3,slow:null,hot:U,in:F,off:60,land:60,t:[[12,0,'無']],end:fe,note:'也可簽 24、30、36 個月',s:['f1']});
+add({id:'f299s',c:'fet',g:4,fee:299,nm:'輕速',st:NP,gb:null,cap:6,hot:U,in:'每通前 3 分鐘免費',off:20,land:0,t:[[0,0,'無']],end:fe,s:['f1']});
+add({id:'f399',c:'fet',g:4,fee:399,st:NP,gb:21.3,slow:null,hot:U,in:F,off:60,land:0,t:[[12,0,'無']],end:fe,note:'每月送 50 則簡訊;也可簽 24、30、36 個月',s:['f1']});
+add({id:'f399s',c:'fet',g:4,fee:399,nm:'輕速',st:NP,gb:null,cap:12,hot:U,in:'每通前 3 分鐘免費',off:30,land:0,t:[[0,0,'無']],end:fe,s:['f1']});
+add({id:'f499',c:'fet',g:4,fee:499,st:NP,gb:null,cap:21,hot:U,in:F,off:110,land:0,offx:{12:30},t:[[12,600,'遠傳幣'],[24,1200,'遠傳幣']],end:fe,note:'贈品可改選購物金或家人帳單折抵',s:['f1']});
+add({id:'f599',c:'fet',g:4,fee:599,st:NP,gb:null,slow:0,hot:U,in:F,off:30,land:0,t:[[12,600,'遠傳幣'],[24,2400,'遠傳幣']],end:fe,note:'24 個月約另送每月 100 元通話金;贈品可改選購物金',s:['f1']});
+add({id:'f699',c:'fet',g:4,fee:699,st:NP,gb:null,slow:0,hot:U,in:F,off:200,land:0,t:[[24,4000,'遠傳幣']],end:fe,s:['f1']});
+add({id:'f5588',c:'fet',g:5,fee:588,st:NP,gb:32,slow:null,hot:U,in:F,off:60,land:null,t:[[12,null,'OPENPOINT 4,000 點']],end:fe,note:'合約 12 個月起;另有一次性 500GB(30 個月內用完)。點數值多少元不確定,沒有折算',s:['f2']});
+add({id:'f5599',c:'fet',g:5,fee:599,st:NP,gb:24,plus:8,slow:12,hot:U,in:F,off:60,land:0,t:[[24,4000,'遠傳幣']],end:fe,note:'首月 1,000+每月 100+加碼 600;也可改選影音訂閱',s:['f2']});
+add({id:'f5666',c:'fet',g:5,fee:666,st:NP,gb:30,slow:17,hot:'與上網量併計,超過降到 10 Mbps',in:F,off:75,land:15,t:[[30,null,'Netflix 30 個月']],end:fe,note:'Netflix 每月最高折 290 元,沒有折算進贈品',s:['f2']});
+[[799,36,21,90,[700,1500,2500],150],[999,60,50,120,[1500,3000,3500],200],[1399,null,0,220,[2000,4000,4500],300]].forEach(([f,gb,sl,o,q,m])=>add({id:'f5'+f,c:'fet',g:5,fee:f,st:NP,gb,plus:gb?8:0,slow:sl,hot:gb?U:'50GB,超過降到 10 Mbps',in:F,off:o,land:0,t:[12,24,30].map((k,i)=>[k,q[i]+m*k,'遠傳幣']),end:fe,note:'首月贈幣加上每月 '+m+' 遠傳幣',s:gb?['f2']:['f2','b1']}));
+const tw={end:fe,s:['t1']};
+[[199,6,20,0],[299,12,60,100],[399,21,60,100]].forEach(([f,gb,o,q])=>add({...tw,id:'t'+f,c:'twm',g:4,fee:f,st:NP,gb,slow:null,hot:U,in:F,off:o,land:null,t:[[24,q,q?'mo幣':'無']]}));
+add({...tw,id:'t499',c:'twm',g:4,fee:499,st:NP,gb:null,cap:21,hot:U,in:F,off:25,land:null,t:[[24,1200,'mo幣']],note:'另送網外通話金 499 元'});
+add({...tw,id:'t599',c:'twm',g:4,fee:599,st:NP,gb:null,slow:0,hot:U,in:F,off:30,land:null,t:[[24,2400,'mo幣']],note:'另送每月 100 元國內通話金'});
+[[199,6,null],[299,12,null],[399,21,null],[499,null,21],[599,null,0]].forEach(([f,gb,x])=>add({...tw,id:'tr'+f,c:'twm',g:4,fee:f,nm:'續約',st:['renew'],gb,cap:x||undefined,slow:gb?null:x?undefined:0,hot:U,in:U,off:null,land:null,t:[[f==599?24:0,null,'依登入後的個人方案']],note:'續約的通話分鐘數和贈品官網沒列清楚'}));
+add({...tw,id:'tr699',c:'twm',g:4,fee:699,nm:'續約影音',st:['renew'],gb:null,slow:0,hot:U,in:U,off:200,land:null,t:[[24,null,'Netflix 基本方案、MyVideo']],note:'影音價值沒有折算進贈品'});
+[[599,24,12,60,2400,500],[799,36,21,90,3600,700],[999,60,50,120,4800,1000],[1199,100,50,160,7200,1000],[1399,null,0,220,9600,1500],[1599,null,0,300,13200,1500]].forEach(([f,gb,sl,o,a,b])=>add({...tw,id:'t5'+f,c:'twm',g:5,fee:f,st:ALL,gb,slow:sl,hot:gb?U:f==1399?'50GB':'70GB(指定專案吃到飽)',in:F,off:o,land:0,t:[[24,a+b,'mo幣']],note:'每月回饋合計 '+a.toLocaleString()+',加網路門市加碼 '+b.toLocaleString(),s:['t1','b1']}));
+const $=i=>document.getElementById(i),nf=n=>Math.round(n).toLocaleString('zh-TW');
+let o={st:'all',g:'all',d:'all',sel:[],cf:'',cm:'',me:'',pen:'',need:'21',ng:'all',gv:'1',of:'',om:'',os:'full',od:''};
+try{const v=JSON.parse(localStorage.getItem('telcmp2'));if(v)o={...o,...v}}catch{}
+const sv=()=>{try{localStorage.setItem('telcmp2',JSON.stringify(o))}catch{}};
+const rdy=()=>!!o.me&&o.cf!==''&&o.cm!=='';
+const ASK='先在最上面填好現在的電信、月租和合約剩幾個月,這裡就會算出來。';
+const by=k=>{const[i,m]=k.split('|'),p=P.find(x=>x.id==i),t=p&&p.t.find(x=>x[0]==m);return t&&{p,t,k}};
+const CASH=['通訊行折扣','折抵'];
+function own(){const i=P.findIndex(p=>p.id=='own');if(i>=0)P.splice(i,1);const f=+o.of,m=+o.om;if(o.me&&f>0&&m>0)P.push({id:'own',c:o.me,g:'',fee:f,nm:'專屬續約價',st:['renew'],gb:null,cap:o.os=='21'?21:undefined,slow:o.os=='full'?0:undefined,unk:o.os=='unk',hot:U,in:U,off:null,land:null,t:[[m,+o.od||0,+o.od?'折抵':'無']],note:'你自己填的價格',s:[]});o.sel=o.sel.filter(by)}
+own();
+/* 沒選身分時:同一家算續約,別家算攜碼 */
+const role=p=>{const w=o.st!='all'?o.st:p.c==o.me?'renew':'port';return p.st.includes(w)?w:p.st[0]};
+const can=p=>p.c==o.me?p.st.includes('renew'):p.st.includes('port');
+const raw=(p,t)=>t[1]&&typeof t[1]=='object'?t[1][role(p)]:t[1];
+const gift=(p,t)=>{const g=raw(p,t);return g==null?null:CASH.includes(t[2])?g:g*o.gv};
+const avg=(p,t)=>{const g=gift(p,t);return g==null?null:t[0]?p.fee-g/t[0]:p.fee};
+const flo=p=>p.unk?0:p.gb==null?(p.cap||(p.slow===0?9999:0)):(p.slow||0);
+const data=p=>p.unk?'上網量'+U:p.gb==null?'吃到飽'+(p.cap?`,限速 ${p.cap} Mbps`:',不降速'):`${p.gb}GB`+(p.plus?` +每月加 ${p.plus}GB`:'');
+const aft=p=>p.unk?U:p.gb==null?'不適用(吃到飽)':p.slow==null?U:p.slow+' Mbps 吃到飽';
+const mon=m=>m?m+' 個月':'月數'+U,gtx=(p,t,sp)=>{if(sp&&o.st=='all'&&t[1]&&typeof t[1]=='object'){const m={};p.st.forEach(k=>(m[t[1][k]]??=[]).push(ST[k]));return Object.entries(m).map(([v,k])=>k.join('、')+' '+nf(+v)).join('<br>')+'<br>'+t[2]}const g=raw(p,t);return g==null?t[2]:g?nf(g)+' '+t[2]:'無贈品'};
+const con=m=>m?m+' 個月合約':'合約月數'+U;
+const NOW=new Date(),TD=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()),left=p=>{if(!p.end)return null;const[y,m,d]=p.end.split('-');return Math.round((new Date(y,m-1,d)-TD)/864e5)};
+const stat=p=>{if(p.id=='own')return '你自己填的';const n=left(p);return '查證 2026/12/25,'+(n==null?'優惠期限'+U:n<0?'<span class="ex">優惠已過期,價格要重查</span>':n==0?'<span class="ex">優惠今天到期</span>':`優惠剩 ${n} 天`)};
+const nmo=p=>`${C[p.c]} ${p.g?p.g+'G ':''}${nf(p.fee)}${p.nm?' '+p.nm:''}`;
+/* 換約成本:h 個月月租 − 贈品(合約比 h 長就按比例算) */
+const cost=(p,t,h)=>{const g=gift(p,t)||0;return p.fee*h-(t[0]?g*Math.min(1,h/t[0]):g)};
+const hor=t=>Math.max(o.cm,t[0]||0)||12,penv=()=>o.cm==0?0:o.pen===''?null:+o.pen;
+const pass=p=>(o.st=='all'||p.st.includes(o.st))&&(o.g=='all'||p.g==o.g)&&(o.d=='all'||(o.d=='unl'?p.gb==null||p.slow>0:o.d=='21'?flo(p)>=21:flo(p)==9999));
+function seg(id,key,a){$(id).innerHTML=a.map(([v,t])=>`<button data-v="${v}" aria-pressed="${o[key]==v}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){o[key]=b.dataset.v;all()}}}
+function list(){
+ seg('fs','st',[['all','全部身分'],['new','新申辦'],['port','攜碼'],['renew','續約']]);seg('fg','g',[['all','4G+5G'],['4','4G'],['5','5G']]);$('fd').value=o.d;
+ $('rn').innerHTML=o.st=='renew'?'<p class="warn">遠傳的續約方案要登入網路門市才看得到,所以這裡沒有遠傳。三家都可能另外給你專屬續約價。</p>':'';
+ const q=P.filter(pass),fs=[...new Set(q.map(p=>p.fee))].sort((a,b)=>a-b);
+ $('list').innerHTML=fs.map(f=>`<div class="lv"><div class="fee">$${nf(f)}</div>${Object.keys(C).map(c=>{const a=q.filter(p=>p.fee==f&&p.c==c);return `<div>${a.map(p=>`<div class="p ${p.t.some(t=>o.sel.includes(p.id+'|'+t[0]))?'on':''}"><span class="who ${c}">${C[c]}</span><b>${p.g?p.g+'G':''}${p.nm?' '+p.nm:''} ${data(p)}</b><small>${p.gb!=null?'用完後'+(p.slow==null?'降速,速度'+U:' '+p.slow+' Mbps 吃到飽')+'。':''}網外 ${p.off==null?U:p.off+' 分'}。${p.st.length==3?'新申辦、攜碼、續約':p.st.map(s=>ST[s]).join('、')}<br>${stat(p)}</small><div class="tm">${p.t.map(t=>{const k=p.id+'|'+t[0];return `<label><input type="checkbox" id="k-${p.id}-${t[0]}" data-k="${k}" ${o.sel.includes(k)?'checked':''}><span>${mon(t[0])}<br>${gtx(p,t,1)}</span></label>`}).join('')}</div></div>`).join('')||'<div class="none">這次沒查到這個月租的方案</div>'}</div>`}).join('')}</div>`).join('')||'<p class="warn">沒有符合條件的方案,請放寬篩選。</p>'}
+$('list').onchange=e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked){if(o.sel.length>=6){e.target.checked=false;$('rn').innerHTML='<p class="warn" role="status">最多比較 6 個,請先取消一個。</p>';$('rn').scrollIntoView({block:'center'});return}o.sel.push(k)}else o.sel=o.sel.filter(x=>x!=k);const id=e.target.id;all();$(id)?.focus({preventScroll:true})};
+function cmp(){
+ const a=o.sel.map(by);if(!a.length){$('cmp').innerHTML='<tbody><tr><td>還沒有勾選方案。請在上面勾選,或按一個快速組合。</td></tr></tbody>';return}
+ const offm=x=>x.p.offx?.[x.t[0]]??x.p.off;
+ const R=[['月租',x=>`<span class="big">$${nf(x.p.fee)}</span>`,x=>-x.p.fee],['合約',x=>mon(x.t[0])],
+ ['扣贈品後每月',x=>{const v=avg(x.p,x.t);return v==null?'無法折算':`<span class="big">$${nf(v)}</span>`},x=>{const v=avg(x.p,x.t);return v==null?null:-Math.round(v)}],
+ ['和你現在比',x=>{if(o.cf==='')return '先填現在月租';const d=x.p.fee-o.cf;return d?`每月${d>0?'多':'少'} ${nf(Math.abs(d))} 元`:'月租一樣'}],
+ ['贈品',x=>gtx(x.p,x.t)+(x.t[1]&&typeof x.t[1]=='object'?`(以${ST[role(x.p)]}計)`:'')],['高速上網量',x=>data(x.p),x=>x.p.gb==null?(x.p.cap?x.p.cap/1000:9999):x.p.gb+(x.p.plus||0)],['用完後',x=>aft(x.p)],['最慢速度',x=>{const v=flo(x.p);return v==9999?'不降速':v?v+' Mbps':U},x=>flo(x.p)||null],['熱點分享',x=>x.p.hot],
+ ['網內通話',x=>x.p.in],['網外通話',x=>{const v=offm(x);return v==null?U:v+' 分鐘/月'},offm],['市話',x=>x.p.land==null?U:x.p.land?x.p.land+' 分鐘/月':'沒有送,另計費',x=>x.p.land],
+ ['誰能辦',x=>x.p.st.map(s=>ST[s]).join('、')],['查證與期限',x=>stat(x.p)+(x.p.end?'<br>到 '+x.p.end.replace(/-/g,'/'):'')],['注意',x=>x.p.note||'無'],['來源',x=>!x.p.s.length?'自己填的':x.p.s.map(s=>`<a href="${S[s][1]}">${S[s][0]}</a>`).join('<br>')]];
+ $('cmp').innerHTML=`<thead><tr><th class="name">方案</th>${a.map(x=>`<th scope="col"><span class="${x.p.c}">${C[x.p.c]}</span><br>${x.p.g?x.p.g+'G ':''}${x.p.fee}${x.p.nm?' '+x.p.nm:''}<button class="rm" data-k="${x.k}">移除</button></th>`).join('')}</tr></thead><tbody>`+R.map(([n,f,s])=>{const v=s?a.map(s):[],w=v.filter(z=>z!=null),mx=Math.max(...w),hi=w.length>1&&w.some(z=>z!=mx);return `<tr><th scope="row" class="name">${n}</th>${a.map((x,i)=>`<td class="${hi&&v[i]===mx?'best':''}">${f(x)}</td>`).join('')}</tr>`}).join('')+'</tbody>'}
+$('cmp').onclick=e=>{const b=e.target.closest('.rm');if(b){o.sel=o.sel.filter(x=>x!=b.dataset.k);all()}};
+function calc(){
+ if(!rdy()){$('calc').innerHTML=`<p class="n">${ASK}</p>`;return}
+ const a=o.sel.map(by),pn=penv();
+ $('calc').innerHTML=a.map(x=>{const{p,t}=x,h=hor(t),d=o.cf*h-cost(p,t,h),net=pn==null?null:d-pn,ok=can(p);
+  const line=(n,m)=>m?`${n} ${m} 個月:不換 $${nf(o.cf*m)},換 $${nf(cost(p,t,m)+(pn||0))}<br>`:'';
+  const v=!ok?(p.c==o.me?`你是${C[p.c]}現有客戶,這個方案只給新申辦或攜碼`:`這個方案只給${C[p.c]}現有客戶續約`):net!=null?(net>0?`換了可省 ${nf(net)} 元`:net<0?`換了多花 ${nf(-net)} 元`:'花費一樣,不用換'):d>0?`補貼款低於 ${nf(d)} 元才划算`:d<0?`不划算,免補貼款也多花 ${nf(-d)} 元`:'花費一樣,付任何補貼款都是虧';
+  return `<div class="r"><div><b class="${p.c}">${nmo(p)}</b><small>${con(t[0])}${gift(p,t)==null?',贈品沒有折算':''}${p.id!='own'&&left(p)<0&&left(p)!=null?',<span class="ex">優惠已過期</span>':''}</small></div><div><div class="v">${v}</div><small>${!ok?'':line('剩餘合約期間',o.cm)}${!ok?'':t[0]?(t[0]!=o.cm?line('新約整個期間',t[0]):''):'新約月數'+U+'<br>'}${!ok?'':pn?`換的金額已含補貼款 ${nf(pn)} 元。`:pn==null?'換的金額還沒加補貼款。':''}${p.c==o.me&&ok&&o.cm>0?'同一家換方案要不要付補貼款,請先問客服。':''}</small></div></div>`}).join('')||'<p class="n">還沒有勾選方案。</p>'}
+const meet=p=>(o.ng=='all'||p.g==5||p.id=='own')&&(o.need=='any'||(o.need=='21'?flo(p)>=21:o.need=='full'?flo(p)==9999:o.need=='unl'?!p.unk&&(p.gb==null||p.slow>0):!p.unk&&(p.gb==null||p.gb>=20)));
+function best(){
+ if(!rdy()){$('h1').textContent='手機費率怎麼選比較省';$('sub').textContent='填好現在的電信、月租和合約剩幾個月,就會算出換不換比較省。也可以直接往下看三家方案。';$('tn').textContent='';$('top3').innerHTML=`<p class="n">${ASK}</p>`;return}
+ const pn=penv(),q=P.filter(p=>can(p)&&meet(p)).flatMap(p=>p.t.map(t=>{const h=hor(t);return{p,t,h,a:cost(p,t,h)/h,d:o.cf*h-cost(p,t,h)}}));
+ const one={};q.sort((x,y)=>x.a-y.a||x.t[0]-y.t[0]).forEach(x=>one[x.p.id]??=x);
+ const a=Object.values(one).sort((x,y)=>x.a-y.a),b=a[0];
+ $('tn').textContent=`只列你能辦的:${C[o.me]}算續約,另外兩家算攜碼。每月平均已扣贈品,還沒加補貼款。`+(o.me=='fet'?'遠傳續約價要登入才看得到,請填上面的專屬續約價。':'');
+ $('top3').innerHTML=a.slice(0,3).map(x=>`<div class="t3"><b class="${x.p.c}">${nmo(x.p)}</b><div class="m">$${nf(x.a)}<span style="font-size:15px;font-weight:400"> /月平均</span></div><small>${data(x.p)}${x.p.gb!=null?',用完後 '+(x.p.slow==null?'速度'+U:x.p.slow+' Mbps'):''}<br>${con(x.t[0])},${gtx(x.p,x.t)}<br>${stat(x.p)}</small><button class="btn" data-add="${x.p.id}|${x.t[0]}" style="margin-top:10px">加入比較</button></div>`).join('')||'<p class="warn">沒有符合條件又能辦的方案,請放寬條件或填專屬續約價。</p>';
+ let h,t;const cur=`你的 ${nf(o.cf)}`,who=`你是${C[o.me]} ${nf(o.cf)} 元,`+(o.cm?`合約還有 ${o.cm} 個月。`:'合約已到期。');
+ if(!b){h='沒有符合條件的方案';t=who+'請放寬條件,或填入專屬續約價。'}
+ else{const n=nmo(b.p),net=pn==null?null:b.d-pn;
+  if(Math.round(b.d)<=0){h=cur+' 先不用換';t=who+`符合條件的方案裡,最省的是${n},扣掉贈品後也沒有比較便宜。`}
+  else if(net==null&&b.p.c==o.me){h='續約可能比較省,先問補貼款';t=who+`最省的是${n},${b.h} 個月可省 ${nf(b.d)} 元。同一家換方案要不要付補貼款,請先問客服;要付的話,低於這個數才值得換。`}
+  else if(net==null){h=cur+' 先不用換';t=who+`最省的是${n},${b.h} 個月最多只省 ${nf(b.d)} 元。補貼款低於這個數才值得換,先打客服問你的金額。`}
+  else if(net>0){h=o.cm?`現在換可省 ${nf(net)} 元`:`可以換了,每月約省 ${nf(o.cf-b.a)} 元`;t=who+`最省的是${n},${b.h} 個月合計省 ${nf(net)} 元${pn?`,已扣補貼款 ${nf(pn)} 元`:''}。`+(b.p.id=='own'?'':`申辦前先問${C[o.me]}有沒有更低的專屬續約價。`)}
+  else{h=cur+' 等到期再換';t=who+`最省的是${n},但要付補貼款 ${nf(pn)} 元,現在換會多花 ${nf(-net)} 元。`}
+  if(Math.round(b.d)>0&&b.p.fee>=o.cf)t+='月租沒有變低,省下的都是贈品點數,不是現金。';
+  if(b.p.id!='own'&&left(b.p)<0&&left(b.p)!=null)t+='這個優惠已過期,價格要重查。'}
+ $('h1').textContent=h;$('sub').textContent=t}
+$('top3').onclick=e=>{const k=e.target.dataset.add;if(!k)return;if(!o.sel.includes(k)){if(o.sel.length>=6){e.target.textContent='已滿 6 個,請先取消一個';return}o.sel.push(k)}all();$('compare').scrollIntoView()};
+for(const k of['me','need','ng','gv','os']){$(k).value=o[k];$(k).onchange=e=>{o[k]=e.target.value;own();all()}}
+for(const[k,lo,hi,em]of[['cf',0,9999,1],['cm',0,60,1],['pen',0,99999,1],['of',1,9999,1],['om',1,60,1],['od',0,99999,1]]){$(k).value=o[k];$(k).oninput=e=>{const w=e.target.value,v=+w;if(w===''?em:v>=lo&&v<=hi){const had=by('own|'+o.om);o[k]=w===''?'':v;const inSel=o.sel.some(x=>x.startsWith('own|'));own();const nk='own|'+o.om;if(by(nk)&&(!had||inSel)&&!o.sel.includes(nk)&&o.sel.length<6)o.sel.push(nk);all()}}}
+$('own').open=!!o.of;
+$('fd').onchange=e=>{o.d=e.target.value;all()};
+const pre={pre1:['c499|24','f499|24','t499|24'],pre2:['c699|30','f599|24','f699|24','t599|24'],pre3:['c5599|24','f5599|24','t5599|24'],pre4:['c51399|24','f51399|24','t51399|24'],clr:[]};
+for(const k in pre)$(k).onclick=()=>{o.sel=[...pre[k]];all()};
+function all(){$('go').hidden=!o.sel.length;$('go').textContent=`看比較(已選 ${o.sel.length} 個)`;sv();list();cmp();const f=o.st;o.st='all';best();calc();o.st=f}
+const low=(f)=>P.filter(p=>p.st.includes('port')&&f(p)).sort((a,b)=>a.fee-b.fee),nm=a=>[...new Set(a.filter(p=>p.fee==a[0].fee).map(p=>C[p.c].replace('電信','').replace('中華','中華電信').replace('哥大','')))].join('、');
+$('key').innerHTML=[['4G 吃到飽,限速 21 Mbps',p=>p.g==4&&p.gb==null&&p.cap==21],['4G 吃到飽,不降速',p=>p.g==4&&flo(p)==9999],['5G,用完降速仍吃到飽',p=>p.g==5&&p.gb!=null&&p.slow],['5G 吃到飽,不降速',p=>p.g==5&&flo(p)==9999]].map(([t,f])=>{const a=low(f);return `<div><span>${t},最低</span><b>$${nf(a[0].fee)}</b><span>${nm(a)}</span></div>`}).join('');
+$('src').innerHTML=Object.values(S).map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+const n=new Date(),td=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;const ex=P.filter(p=>p.end&&p.end<td).length;$('old').hidden=!ex;$('old').firstElementChild.textContent=`有 ${ex} 個方案的優惠已過期,方案上有標示。月租和贈品可能變了,申辦前請先到官網確認。`;
+all();
+}</script><button type="button" onclick="twShare()" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;border:0;padding:10px 14px;border-radius:20px;font:15px sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)">📤 分享</button>
+<script>function twShare(){var u=location.href.split('#')[0].split('?')[0];var t=document.title||'景淵報表';
+if(navigator.share){navigator.share({title:t,text:t+'',url:u}).catch(function(){});return;}
+var ok=function(){alert('已複製連結,可以貼到 LINE 傳給朋友');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('長按複製這個連結',u);});}else{window.prompt('長按複製這個連結',u);}}</script><a href="index.html" onclick="location.href='index.html?v='+Date.now();return false;" style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;padding:10px 14px;border-radius:20px;font:15px sans-serif;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回目錄</a></body></html>

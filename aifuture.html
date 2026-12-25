@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 未來影響推演</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#16211d;--mut:#55625c;--line:#d5dbd6;--deep:#123c36;--up:#1f6fb2;--dn:#b9551a;--fact:#1c6b45;--gs:#7a4a00;--soft:#e9efeb}
+@media(prefers-color-scheme:dark){:root{--bg:#101614;--card:#18211e;--ink:#e8eeea;--mut:#a5b2ab;--line:#33403b;--deep:#0d2f2a;--up:#6db3ec;--dn:#f0935a;--fact:#74cf9f;--gs:#f0bd6b;--soft:#202c28}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding-bottom:90px}
+.in{max-width:1060px;margin:auto;padding:0 18px}header{background:var(--deep);color:#fff;padding:34px 0 28px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.3;margin:0 0 10px;font-weight:900;text-wrap:balance}header p{margin:0;max-width:46em;color:#dbe8e3}
+h2{font-size:26px;line-height:1.35;margin:52px 0 6px;font-weight:900}h3{font-size:19px;margin:20px 0 4px}p{margin:8px 0;max-width:46em}.n{color:var(--mut);font-size:15px}
+a{color:var(--up)}ul{padding-inline-start:22px;margin:6px 0}li{margin:5px 0}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0;display:grid;gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;padding:0;margin-bottom:5px;font-size:16px}
+.sg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.sg button{flex:1;min-height:44px;border:0;border-right:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;padding:4px}.sg button:last-child{border:0}.sg button[aria-pressed=true]{background:var(--deep);color:#fff;font-weight:700}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--up);outline-offset:2px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 28px;margin:14px 0;border-top:2px solid var(--ink);padding-top:10px}.big b{display:block;font-size:32px;line-height:1.25;font-weight:900;font-variant-numeric:tabular-nums}.big span{color:var(--mut);font-size:15px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 96px;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;padding:7px 4px;min-height:46px;cursor:pointer}.row:hover{background:var(--soft)}
+.row .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.row small{display:block;color:var(--mut);font-size:13px;font-weight:400;line-height:1.3}
+.bar{position:relative;height:18px;background:var(--soft);border-radius:3px}.bar i{position:absolute;top:0;bottom:0;border-radius:3px}.bar u{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mut)}
+.det{background:var(--card);border:1px solid var(--line);border-radius:0 0 10px 10px;border-top:0;padding:12px 16px;margin-bottom:8px}.det dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 24px;margin:0}.det dt{font-weight:700;font-size:15px}.det dd{margin:0;font-size:16px}
+.f{color:var(--fact);font-weight:700}.g{color:var(--gs);font-weight:700}
+.foc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}.foc h3{font-size:22px;margin:0}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 32px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{font-size:15px}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.end{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 24px}.end h3{margin:0}.end.on{background:var(--soft);padding-inline:14px;border-radius:10px}
+input[type=range]{width:100%;height:44px;accent-color:var(--up)}svg{width:100%;height:auto;display:block}svg text{fill:var(--ink);font-size:14px;font-family:inherit}
+details summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+.gA,.gB,.gC{display:inline-block;min-width:22px;text-align:center;border-radius:4px;font-size:13px;font-weight:700;line-height:20px;padding:0 5px;margin-inline-end:5px;vertical-align:2px;color:#fff}.gA{background:#1c6b45}.gB{background:#1f5f99}.gC{background:#8a5200}
+.sg.wrap{flex-wrap:wrap}.tk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:0 18px;margin:10px 0}.tk label{display:flex;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}.tk input{width:20px;height:20px;accent-color:var(--up);flex:none}
+.up{color:var(--up);font-weight:700}.dn{color:var(--dn);font-weight:700}.tor{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) 92px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.tor .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+#ctl details{grid-column:1/-1}#ctl .in2{display:grid;gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.stk td:first-child{white-space:nowrap;position:sticky;left:0;background:var(--bg)}#cmp3 td{white-space:nowrap}td .f,td .g{white-space:nowrap}@media(max-width:620px){th,td{padding:8px 6px}#cmp3 td{font-size:15px;padding-inline:3px}.tor{grid-template-columns:1fr 84px;gap:2px 10px}.tor .bar{grid-row:2;grid-column:1/-1;height:12px}#jobs td:first-child{min-width:84px}}.yr{display:grid;grid-template-columns:56px 104px 104px minmax(0,1fr);gap:2px 14px;border-top:1px solid var(--line);padding:9px 0}.yr small{display:block;color:var(--mut);font-size:13px}#metr td{padding-inline:6px}#metr td:first-child{min-width:84px}@media(max-width:620px){.yr{grid-template-columns:52px 1fr 1fr}.yr>:last-child{grid-column:1/-1}.big{grid-template-columns:1fr 1fr}.big b{font-size:25px}#jobs td:nth-child(3),#jobs td:nth-child(2){min-width:120px}.row{grid-template-columns:104px minmax(0,1fr) 76px;gap:8px;font-size:15px}.end{grid-template-columns:1fr}h2{font-size:23px}}
+</style></head><body>
+<header><div class="in"><h1 id="h1"></h1><p id="sub"></p></div></header>
+<main class="in">
+<p class="n" style="margin-top:16px">數字分三級:<span class="gA" title="官方統計或原始研究">A</span>官方統計或原始研究,<span class="gB" title="機構估計、調查或媒體轉述">B</span>機構估計、調查或媒體轉述,<span class="gC" title="假設推演">C</span>我的假設推演,不是預測。上面的大標題和模擬結果都是 C 級。</p>
+<section class="ctl" id="ctl" aria-label="調整假設"></section>
+<div class="big" id="big" aria-live="polite"></div>
+
+<h2>三種 AI 速度放在一起看</h2>
+<p>每一格是「需要的人」減「能上班的人」。上班比例用你在上面選的那一種。</p>
+<div class="scroll"><table><thead><tr><th style="white-space:nowrap">AI</th><th class="r">2030</th><th class="r">2035</th><th class="r">2040</th><th class="r">2045</th></tr></thead><tbody id="cmp3"></tbody></table></div>
+
+<h2>人手夠不夠,關鍵是多少人在上班</h2>
+<p id="gapt"></p><div id="chart"></div>
+<p><span class="gA" title="官方統計或原始研究">A</span>2025 年台灣 15 到 64 歲有 71.1% 在工作,日本 80.0%。65 歲以上台灣 10.1%,日本 26.0%,南韓 39.5%。台灣的比例正在上升,今年 8 月 45 到 64 歲、65 歲以上的勞動參與率都是歷年同月最高。</p>
+<p class="n"><span class="gA" title="官方統計或原始研究">A</span>15 到 64 歲人口:今年 1,576 萬,2035 年 1,416 萬,2040 年 1,309 萬,2045 年 1,156 萬(國發會 2026 年 8 月推估)。<span class="gC" title="假設推演">C</span>2030 年人口、2040 年老年人口是用前後年份推算,國發會逐年表這次沒讀到。</p>
+
+<h2>哪個假設最容易翻盤</h2>
+<p>把每個假設各加減 10%,看你選的那一年,人手差距會移動多少。越長的,越值得懷疑。</p><div id="sens"></div>
+
+<h2>缺工和失業會同時發生</h2>
+<p><span class="gC" title="假設推演">C</span>總人數打平,不代表大家都有工作。假設每一行能找到的人,跟全台上班人數同步增減,會變成這樣:</p>
+<div class="cols" id="both"></div>
+<p><b>難的是換跑道。</b>人太多的多半是門市和辦公桌工作,缺人的多半要體力、證照或輪班。薪水、體力、受訓時間都不同,所以會出現「公司找不到人、人也找不到工作」。</p>
+
+<h2>各行各業會怎麼變</h2>
+<p>長條是「需要的人數」和今年比。點一下行業,會拆成三個數字:工作內容自動化、公司少請多少人、新工作補回多少,也有現在的薪資和職缺。</p>
+<div id="ind"></div>
+<p class="n"><span class="gA" title="官方統計或原始研究">A</span>人數統一用主計總處 2026 年 1 月就業人數。變化包含人口減少和老化,不全是 AI 造成。</p>
+
+<h2>現在的薪資和職缺,配上 AI 壓力</h2>
+<p>想挑「還會在、薪水也不錯」的方向,從這張表開始看。未來薪資:不知道,所以沒有列。</p>
+<label for="so">排序 <select id="so" style="min-height:44px;font-size:16px;padding:4px 10px"><option value="w">月薪高到低</option><option value="g">薪資漲幅</option><option value="v">職缺率</option><option value="s">AI 壓力小到大</option><option value="n">需要的人變化</option></select></label>
+<div class="scroll"><table><thead><tr><th>行業</th><th class="r">經常性月薪</th><th class="r">年增</th><th class="r">職缺數</th><th class="r">職缺率</th><th class="r">AI 多做掉</th><th class="r">需要的人</th></tr></thead><tbody id="pay" class="stk"></tbody></table></div>
+<p class="n"><span class="gA" title="官方統計或原始研究">A</span>薪資:2026 年 1 到 7 月平均,不含獎金加班費(初步統計)。職缺:2026 年 6 月底。教育業的薪資和職缺不含小學以上學校。農業和公務機關不在這兩項調查裡。<span class="gC" title="假設推演">C</span>最後兩欄是你選的條件算出來的。</p>
+
+<h2>你指定的三個行業</h2>
+<div id="foc"></div>
+
+<h2>AI 模型越來越強,最後會怎樣</h2>
+<p><span class="gB" title="機構估計、調查或媒體轉述">B</span>評測機構 METR 用「專業人員要花多久」來量 AI 能做多大的工作。2026 年 11 月,最強的公開模型約 40 小時(成功率一半),大約每 3.6 個月翻一倍;但誤差很大,範圍從十幾小時到上千小時,而且多半是寫程式類的工作,判斷力仍輸專家。</p>
+<p><span class="gC" title="假設推演">C</span>如果照不同速度一直翻倍,AI 一次能做完的工作,相當於專業人員做多久(每月 160 小時):</p>
+<div class="scroll"><table><thead><tr><th>翻倍速度</th><th class="r">2027 年底</th><th class="r">2028 年底</th><th class="r">2030 年底</th></tr></thead><tbody id="metr"></tbody></table></div>
+<p>第一列到 2030 年會得到不合理的大數字,這正說明一件事:照直線畫下去一定會錯,一定有東西先卡住,可能是電力、資料、成本,也可能是人不敢放手。國際 AI 安全報告(100 多位專家)的說法也是:到 2030 年,停滯、照舊、突然加速三種都有可能。</p><p><b>「做得到」不等於「能取代人」。</b>中間還有三關:會不會出錯、出錯誰負責、算起來有沒有比請人便宜。一次能做完幾十小時的工作,也只是成功一半,離每次都放心交給它還很遠。</p>
+<h3>四種可能的結局</h3><p class="n">標色的是最接近你目前設定的那一種。各自的機率:不知道。</p><div id="ends"></div>
+
+<h2>AI 影片越來越多,會發生什麼事</h2>
+<p><span class="gA" title="官方統計或原始研究">A</span>2026 年 9 月的研究測試人物說話的影片:AI 影片只有 52.6% 被看出來,接近丟銅板;真影片有 76.0% 被認對。較舊的換臉影片,同一研究中有 74.5% 被看出來。<span class="gB" title="機構估計、調查或媒體轉述">B</span>另一項測試中,全新 TikTok 帳號的前 500 支影片,約 59% 是 AI 做的;YouTube Shorts 約 21%。</p>
+<fieldset style="max-width:460px;margin:12px 0"><legend>大家看得出來的程度</legend><div class="sg" id="vd"><button data-v="0">悲觀</button><button data-v="1">中間</button><button data-v="2">樂觀</button></div></fieldset><p class="n" id="vdn"></p><label for="vs"><b>如果你滑到的影片有 <span id="vp"></span>% 是 AI 做的</b></label><input type="range" id="vs" min="5" max="95" step="1" value="59">
+<div class="big" id="vid" aria-live="polite"></div>
+<p class="n">「有多少是 AI 做的」和「你看錯多少」是兩件事,所以分開調。平台、畫質、影片類型不同,結果都會不一樣。</p>
+<p id="vidt"></p>
+<h3><span class="gC" title="假設推演">C</span>一步一步會變成這樣</h3>
+<ol><li><b>做影片幾乎不用錢</b>,數量爆增,一般創作者的曝光被稀釋。</li><li><b>「有影片為證」不再有用。</b>假的有人信,真的也可以被說成是 AI 做的,後者更麻煩。</li><li><b>大家改看「誰發的」</b>,不看「像不像」。有信用的媒體、本人現場、實體活動變值錢。</li><li><b>影片開始要附身分證明</b>,像食品標示一樣標明來源;沒標的先當成娛樂。</li><li><b>兩種結局:</b>驗證制度跟得上,影片分成「可查證」和「純娛樂」兩邊;跟不上,大家乾脆什麼都不信,選舉、法院、投資都更難達成共識。</li></ol>
+
+<h2>可能出現的新職業</h2>
+<div class="scroll"><table><thead><tr><th>職業</th><th>做什麼</th><th>誰比較容易轉過去</th><th>狀態</th></tr></thead><tbody id="jobs"></tbody></table></div>
+<p class="n"><span class="gB" title="機構估計、調查或媒體轉述">B</span>世界經濟論壇 2025 年估計,到 2030 年全球新增 1.7 億個、消失 9,200 萬個工作,淨增 7,800 萬;成因包含科技、人口、綠能,不只 AI。成長的不只科技業,也有外送司機、照護、教育和農業。</p>
+
+<h2>勾選你平常做的事</h2><p>勾完會分成三類。<span class="gC" title="假設推演">C</span>這是依工作性質的判斷,不是算命,也不打分數。</p><div class="tk" id="tk"></div><div id="tko" aria-live="polite"></div>
+
+<h2>一般人可以怎麼準備</h2><div class="cols" id="prep"></div>
+
+<h2>看這些訊號,就知道走到哪一步</h2>
+<div class="scroll"><table><thead><tr><th>訊號</th><th>現在</th><th>代表 AI 影響加大的變化</th></tr></thead><tbody>
+<tr><td>年輕人的入門工作</td><td>美國 22 到 25 歲、AI 影響大的職業,就業比同齡其他職業少約 19%;有經驗的人沒有明顯差距</td><td>差距擴大到 30 歲以上,或台灣也出現</td></tr>
+<tr><td>整體就業</td><td>美國目前沒有全面失業的證據;台灣 11 月失業率 3.31%</td><td>職缺減少,失業率同時上升</td></tr>
+<tr><td>金融業用 AI</td><td>金融業 43%、保險業 53%、壽險公司 65%;用 AI 的業者過半還沒讓系統自己做決定</td><td>理賠、核保改成 AI 自己決定</td></tr>
+<tr><td>無人外送</td><td>嘉義無人機試運行 14 個月約 1,200 件,送到智取櫃</td><td>市區開放,送到家門口</td></tr>
+<tr><td>工廠缺工</td><td>6 月底製造業職缺 11.1 萬個,年增 27.2%</td><td>產量增加,但職缺減少</td></tr></tbody></table></div>
+
+<h2>這個模擬怎麼算,哪裡可能錯</h2>
+<ul><li><b>① 工作內容自動化</b> = 企業採用率 ×(文書判斷類比例 × AI 會做的程度 + 重複體力類比例 × 機器人會做的程度)。AI 和機器人都有上限,不會一直漲。</li>
+<li><b>② 公司少請的人</b> = ① × 省下時間拿去少請人的比例。其餘是同一批人做更多、做更好。</li>
+<li><b>③ 新工作補回</b> = ② × 新工作吸收比例。</li>
+<li><b>需要的人</b> = 今年人數 × 人口變化帶來的需求 ×(1 − ② + ③)。<b>能上班的人</b> = 兩個年齡層的人口 × 各自的就業率。兩邊分開算。</li>
+<li><b>最大的弱點:</b>①②③ 用到的比例都是我設的假設,台灣沒查到官方數字。可以在最上面「自己細調」和下面修改。</li>
+<li>沒有算進戰爭、金融危機、移工政策,也沒有算工時長短。</li></ul>
+<h3>留底,一年後對答案</h3><p>這一版(2026/12/25)用「中間」情境、上班比例不變算出的差距:<span id="snap"></span>。到 2027 年 12 月,就能用實際的就業人數和職缺來比。</p>
+<details><summary>改各行業的假設</summary><div class="ctl"><label>行業<select id="es" style="width:100%;min-height:44px;font-size:16px"></select></label><label>文書判斷類工作 <b id="ecv"></b>%<input type="range" id="ec" min="0" max="100"></label><label>重複體力類工作 <b id="epv"></b>%<input type="range" id="ep" min="0" max="100"></label></div><button id="rs" style="min-height:44px;padding:6px 16px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer">全部恢復原本的假設</button></details>
+<h2>資料來源</h2><p class="n">2026/12/25 整理,之後不會自動更新。每一筆前面是可信度分級。</p><ul id="src"></ul>
+</main>
+<script>{
+const $=i=>document.getElementById(i),nf=(n,d=0)=>n.toLocaleString('zh-TW',{maximumFractionDigits:d,minimumFractionDigits:d});
+// id,名稱,千人,文書,體力,法規敏感,轉新工作倍率,人口需求權重,先變,難取代,新工作
+const D=[
+['mfg','製造業',2982,.30,.50,.2,1,0,'品檢、排程、包裝、作業員','設備維修、模具、製程師傅','機器人維護員、產線 AI 教練'],
+['ret','批發零售',1818,.45,.25,.2,.7,1,'收銀、訂貨、網路客服','需要試用和信任的銷售','AI 選品與庫存管理員'],
+['con','營建工程',931,.20,.25,.3,1,1,'估價、繪圖、工地文書','水電、泥作、現場管理','工地機器人操作員'],
+['hos','住宿餐飲',925,.20,.40,.2,.9,1,'點餐、結帳、訂房、備料','廚師、現場接待','中央廚房設備管理員'],
+['edu','教育',643,.45,.05,.7,1.2,1.5,'出題、批改、行政','帶班、輔導、幼教','AI 學習教練'],
+['med','醫療照護',566,.30,.15,.8,1.3,9,'病歷、掛號、影像初判','護理、照服、手術','AI 照護協調員'],
+['oth','其他服務業',572,.20,.20,.2,1,1,'預約、記帳','美髮、維修、美容','家用機器人維修員'],
+['tra','運輸倉儲',513,.25,.60,.7,.8,.8,'撿貨、調度、長途駕駛','搬運上樓、突發狀況','無人車隊監控員'],
+['agr','農林漁牧',479,.10,.45,.2,.7,.5,'噴藥、巡田、分級','精細採收、判斷天候','農用無人機飛手'],
+['fin','金融保險',437,.75,.02,.7,.7,1,'資料建檔、客服、初步審核','複雜規劃、談判、負責簽名','AI 決策稽核員'],
+['pro','專業科技服務',419,.70,.05,.3,1.1,.5,'初稿、查資料、記帳、繪圖','出庭、簽證、與客戶溝通','AI 專案經理'],
+['gov','公共行政',379,.60,.10,.8,.8,1,'公文、審件、查詢','稽查、協調、決策','政府 AI 監理人員'],
+['sup','支援服務',336,.35,.35,.3,.7,1,'電話客服、監看、清潔','應變、特殊清潔','遠端機器人操作員'],
+['ict','資通訊出版',288,.80,.02,.1,1.2,.3,'基礎程式、翻譯、剪輯、美編','系統設計、選題、負責把關','AI 代理管理員'],
+['art','藝術娛樂休閒',131,.40,.15,.2,1,1,'素材、配樂、修圖','現場表演、教練','真人內容認證員'],
+['uti','水電礦業',129,.30,.35,.6,.9,1,'抄表、監控','搶修、高空與地下作業','電網 AI 調度員'],
+['rea','不動產',101,.45,.05,.4,.8,1,'刊登、比價、文件','帶看、議價','房屋資料查核員']];
+const X=[
+['ins','保險業',128,.65,.02,.8,.7,1],['food','食品製造',149,.20,.60,.3,.8,.8],['del','外送',150,.05,.85,.8,.7,1]];
+const O=JSON.parse(JSON.stringify([...D,...X])),ALL=[...D,...X];
+// 月薪, 年增%, 職缺, 職缺率
+const M={mfg:[46977,2.93,110677,3.7],ret:[48914,3.58,47513,2.7],con:[45425,2.31,17944,3.4],hos:[34858,-.37,26580,4.5],edu:[32372,3.24,3469,2.1],med:[57364,3.2,19164,3.5],oth:[37391,2.17,4279,3.6],tra:[52458,3.01,9390,3.1],fin:[74694,5.58,12999,3],pro:[59675,2.7,10227,2.9],sup:[38297,2.59,15549,3.3],ict:[71121,2.46,8702,3.2],art:[41207,1.81,3464,4.1],rea:[45383,2.25,3079,2.3]};
+const POP={2026:[2319.1,1575.6,485.8],2035:[2197.2,1415.9,629.9],2040:[2104,1309,670],2045:[1997.6,1156.2,738.3]};
+const pop=y=>{const k=[2026,2035,2040,2045];let i=0;while(i<2&&y>k[i+1])i++;const f=(y-k[i])/(k[i+1]-k[i]);return POP[k[i]].map((v,j)=>v+(POP[k[i+1]][j]-v)*f)};
+let s={y:2035,ai:1,ad:1,rg:1,ct:1,nw:1,wk:0},op=null,V=1;const K={};const kk=n=>K[n]||1;
+const L=(c0,cap,g,t)=>cap/(1+(cap/c0-1)*Math.exp(-g*t));
+function calc(r,y,q=s){const t=y-2026,[p,,o]=pop(y),c=L(.25,Math.min(.99,[.6,.8,.95][q.ai]*kk('cap')),[.06,.15,.35][q.ai],t),b=L(.05,[.3,.5,.85][q.ai]*kk('cap'),[.08,.16,.3][q.ai],t);
+ const g=[.1,.2,.4][q.ad]*kk('spd')*(1+([.6,1,1.3][q.rg]-1)*r[5]/.7*.9),a=L(.15,Math.min(.99,.9*kk('adp')),g,t),e=r[3]*kk('desk'),f=r[4]*kk('phy'),sh=Math.max(0,a*(e*c+f*b)-.15*(e*.25+f*.05));
+ const cut=sh*Math.min(1,[.4,.65,.9][q.ct]*kk('cut')),ab=cut*Math.min(.9,[.1,.3,.55][q.nw]*kk('ab')*r[6]),dem=r[7]==9?Math.pow(o/485.8,.7):Math.pow(p/2319.1,r[7]*kk('dem'));
+ return{sh,cut,ab,n:dem*(1-cut+ab),ai:ab-cut,dem:dem-1}}
+const T0=D.reduce((q,r)=>q+r[2],0)/10,need=(y,q=s)=>D.reduce((z,r)=>z+r[2]*calc(r,y,q).n,0)/10;
+const sup=(y,q=s)=>{const[,w,o]=pop(y),m=[0,.5,1][q.wk]*(y-2026)/19,b=T0/(1575.6*.711+485.8*.101);return b*kk('emp')*(w*(.711+(.8-.711)*m)+o*(.101+(.26-.101)*m))};
+const PR=[['慢',{ai:0,ad:0,rg:0,ct:1,nw:1}],['中間',{ai:1,ad:1,rg:1,ct:1,nw:1}],['快',{ai:2,ad:2,rg:2,ct:1,nw:1}]];
+const gt=g=>Math.abs(g)<10?'大致打平':(g>0?'缺 ':'多 ')+nf(Math.abs(g))+' 萬';
+const CT=[['ai','AI 進步速度',[[0,'慢'],[1,'中'],[2,'快']]],['ad','企業採用速度',[[0,'慢'],[1,'中'],[2,'快']]],['rg','法規鬆緊',[[0,'嚴格'],[1,'中間'],[2,'寬鬆']]],['ct','省下的時間拿去少請人',[[0,'四成'],[1,'六成五'],[2,'九成']]],['nw','新工作補回多少',[[0,'一成'],[1,'三成'],[2,'五成五']]]];
+const fs=([k,t,a])=>`<fieldset><legend>${t}</legend><div class="sg">${a.map(([v,n])=>`<button data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div></fieldset>`;
+$('ctl').innerHTML=fs(['y','看哪一年',[[2030,'2030'],[2035,'2035'],[2040,'2040'],[2045,'2045']]])+fs(['pr','AI 情境',[[0,'慢'],[1,'中間'],[2,'快']]])+fs(['wk','多少人在上班',[[0,'維持現在'],[1,'慢慢提高'],[2,'追上日本']]])+`<details><summary>自己細調</summary><div class="in2">${CT.map(fs).join('')}</div></details>`;
+$('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=+b.dataset.v;if(k=='pr')Object.assign(s,PR[v][1]);else s[k]=v;all()};
+const prn=()=>PR.findIndex(p=>Object.keys(p[1]).every(k=>p[1][k]==s[k]));
+const pc=v=>{const r=Math.round(v*100);return r>0?'+'+r+'%':r<0?'−'+(-r)+'%':'持平'};
+let MX=.3;function bar(v){const w=Math.min(50,Math.abs(v)*50/MX);return `<div class="bar"><i style="${v<0?`right:50%;background:var(--dn)`:`left:50%;background:var(--up)`};width:${w}%"></i><u style="left:50%"></u></div>`}
+function chart(){const nr=innerWidth<620,W=nr?400:720,H=300,R=nr?290:610,x=y=>50+(y-2026)/19*(R-50),Y=v=>20+(1250-v)/750*240,ys=[...Array(20)].map((_,i)=>2026+i),ln=f=>ys.map((y,i)=>(i?'L':'M')+x(y).toFixed(1)+' '+Y(Math.max(500,f(y))).toFixed(1)).join('');
+ const a=need(2045),b=sup(2045);let ya=Y(Math.max(500,a)),yb=Y(b);if(Math.abs(ya-yb)<34){const m=(ya+yb)/2,d=a>b?-17:17;ya=m+d;yb=m-d}
+ $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2026 到 2045 年需要的人與能上班的人">${[600,800,1000,1200].map(v=>`<line x1="50" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="44" y="${Y(v)+5}" text-anchor="end">${nf(v)}</text>`).join('')}<text x="0" y="12">萬人</text>${(nr?[2026,2035,2045]:[2026,2030,2035,2040,2045]).map(y=>`<text x="${x(y)}" y="${H-12}" text-anchor="middle">${y}</text>`).join('')}<line x1="${x(s.y)}" x2="${x(s.y)}" y1="16" y2="262" stroke="var(--mut)" stroke-dasharray="4 4"/><path d="${ln(sup)}" fill="none" stroke="var(--up)" stroke-width="3"/><path d="${ln(need)}" fill="none" stroke="var(--dn)" stroke-width="3"/><text x="${R+8}" y="${ya-2}" style="fill:var(--dn);font-weight:700">需要的人</text><text x="${R+8}" y="${ya+14}">${nf(a)} 萬</text><text x="${R+8}" y="${yb-2}" style="fill:var(--up);font-weight:700">能上班的人</text><text x="${R+8}" y="${yb+14}">${nf(b)} 萬</text></svg>`}
+const E=[['撞牆放緩','AI 停在「很好用但常出錯」。','工作內容改變,職業大多還在。台灣主要的問題還是缺工,不是失業。'],
+['人人有助理','AI 持續進步,但人留下來把關、負責。','同一個人做更多事。入門工作變少,新人要從「檢查 AI」開始學。有經驗的人更吃香。'],
+['工作大洗牌','AI 和機器人能做大部分工作,企業也敢用。','東西更便宜,但薪水不再是多數人分到錢的主要方式。關鍵不是科技,是稅、社會保險和誰擁有這些機器。'],
+['用壞或失控','能力跑得比管理快:詐騙、網路攻擊、系統出錯沒人看得懂。','損失集中在少數大事故,之後各國緊急立法,採用速度被迫倒退。專家對發生機會看法差很多。']];
+function endi(){if(s.ai==2&&s.rg==2)return 3;if(s.ai==2&&s.ad>0)return 2;if(s.ai==0)return 0;return 1}
+const FT={
+ins:['保險與金融',['金融業 43% 已用 AI,保險業 53%、壽險公司 65%;用 AI 的業者過半還沒讓系統自己做決定。','保險業受僱約 12.8 萬人(2024 年)。壽險業務員 2024 年 7 月登錄約 37.3 萬人,含兼職和保經代,最新人數沒查到。'],['建檔、保單比較、客服、小額理賠先交給 AI。','標準保單直接在手機買,靠「幫忙填表」的業務最先受影響。','AI 做初審,人負責例外、申訴和簽名。複雜家庭規劃、理賠協助仍要人。'],['<b>業務:</b>從賣商品轉成幫客戶理賠和整理保單。','<b>內勤:</b>學會檢查 AI 的審核結果,懂法規的人更有價值。']],
+food:['食品製造與工廠',['11 月製造業 296.4 萬人,比去年少 2.2 萬;同時 6 月底職缺 11.1 萬個。人變少,不等於不缺人。','食品及飼品製造受僱約 14.9 萬人(2024 年),是移工最多的製造業之一。'],['先用在排程、食安追溯、設備預警、外觀檢查。','包裝、搬運、夜班先自動化。形狀不固定的食材(魚、菜、麵團)最慢。','大廠接近少人工廠;小廠靠租用機器人,或做手工特色。'],['<b>作業員:</b>爭取學設備操作、簡單故障排除。','<b>師傅:</b>把經驗整理成標準,你會是教機器的人。','<b>小廠:</b>先把產量、溫度、不良品記成數位資料,沒有資料就用不了 AI。']],
+del:['外送',['約 15 萬名外送員。外送專法 7 月 21 日上路,每單最低 45 元。','嘉義無人機試運行 14 個月約 1,200 件,只送到智取櫃。全台一年約 4.27 億筆訂單,目前影響幾乎是零。'],['AI 主要影響派單和路線,不是取代騎士。單價和單量受法規、平台影響更大。','園區、校園、郊區先用機器人或無人機。電梯、騎樓、雨天、找門牌仍要人。','市區可能分成兩段:機器跑長程,人送最後 50 公尺。這一行受機器人進步速度影響最大。'],['<b>現在:</b>記錄每小時實際收入,扣掉油錢和修車,再決定跑哪個時段。','<b>三到五年內:</b>準備第二專長,例如機車維修、設備維護、照護、水電。','<b>最大風險仍是車禍</b>,不是 AI。先確認平台的保險有生效。']]};
+function foc(){$('foc').innerHTML=X.map(r=>{const f=FT[r[0]],q=[2030,2035,2045].map(y=>calc(r,y));return `<div class="foc"><h3>${f[0]}</h3><div class="cols"><div><p><b>現況</b> <span class="gB" title="機構估計、調查或媒體轉述">B</span></p><ul>${f[1].map(t=>`<li>${t}</li>`).join('')}</ul></div><div><p><b>怎麼準備</b></p><ul>${f[3].map(t=>`<li>${t}</li>`).join('')}</ul></div></div><p style="margin-top:12px"><b>可能的走向</b> <span class="gC" title="假設推演">C</span></p>${[2030,2035,2045].map((y,i)=>`<div class="yr"><b>${y}</b><span><small>AI 多做掉</small><b>${nf(q[i].sh*100)}%</b></span><span><small>需要的人</small><b>${pc(q[i].n-1)}</b></span><span>${f[2][i]}</span></div>`).join('')}</div>`}).join('')}
+function ind(){const a=D.map(r=>[r,calc(r,s.y)]).sort((x,y)=>x[1].n-y[1].n);
+ MX=Math.max(.2,...a.map(x=>Math.abs(x[1].n-1)));$('ind').innerHTML=a.map(([r,c])=>`<button class="row" data-i="${r[0]}" id="r-${r[0]}" aria-expanded="${op==r[0]}"><span>${r[1]}<small>${nf(r[2]/10,1)} 萬人</small></span>${bar(c.n-1)}<span class="v">${pc(c.n-1)}</span></button>${op==r[0]?`<div class="det"><p>① 工作內容自動化 <b>${nf(c.sh*100)}%</b>,② 公司少請 <b>${nf(c.cut*100)}%</b>,③ 新工作補回 <b>${nf(c.ab*100)}%</b>。再加上人口變化 ${pc(c.dem)},需要的人變成 ${pc(c.n-1)}。</p>${M[r[0]]?`<p>現在:經常性月薪 ${nf(M[r[0]][0])} 元(年增 ${M[r[0]][1]}%),職缺 ${nf(M[r[0]][2])} 個。</p>`:''}<dl><div><dt>先變的工作</dt><dd>${r[8]}</dd></div><div><dt>比較難取代</dt><dd>${r[9]}</dd></div><div><dt>可能的新工作</dt><dd>${r[10]}</dd></div></dl></div>`:''}`).join('')}
+$('ind').onclick=e=>{const b=e.target.closest('.row');if(b){op=op==b.dataset.i?null:b.dataset.i;ind();$('r-'+b.dataset.i).focus({preventScroll:true})}};
+function all(){
+ const pi=prn();document.querySelectorAll('#ctl button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k=='pr'?pi:s[b.dataset.k])==+b.dataset.v));
+ const y=s.y,N=need(y),S=sup(y),g=N-S,ag=Math.abs(g),w0=D.reduce((q,r)=>q+r[2],0),av=k=>D.reduce((q,r)=>q+r[2]*calc(r,y)[k],0)/w0,near=ag<S*.015;
+ const G=D.map(r=>[r[1],r[2]/10*(calc(r,y).n-S/T0)]).sort((a,b)=>b[1]-a[1]),lack=G.filter(x=>x[1]>.5).slice(0,5),many=G.filter(x=>x[1]<-.5).slice(-5).reverse();
+ $('h1').textContent=near?`${y} 年:總人數打平,但會分配不均`:g>0?`${y} 年:人手不夠,約缺 ${nf(ag)} 萬人`:`${y} 年:工作不夠分,約多出 ${nf(ag)} 萬人`;
+ $('sub').textContent=`在你選的條件下,AI 多做掉約 ${nf(av('sh')*100)}% 的工作內容。`+(lack[0]?`最缺人的是${lack[0][0]}`:'')+(many[0]?`,人最多餘的是${many[0][0]}。`:'。')+'改一下條件,結論可能就反過來。';
+ $('big').innerHTML=`<div><b>${nf(av('sh')*100)}%</b><span>① 工作內容自動化</span></div><div><b>${nf(av('cut')*100)}%</b><span>② 公司因此少請的人</span></div><div><b>${nf(av('ab')*100)}%</b><span>③ 新工作補回來</span></div><div><b>${gt(g)}</b><span>需要的人和能上班的人,差距</span></div>`;
+ $('cmp3').innerHTML=PR.map(([n,q],i)=>`<tr><td><b>${n}</b></td>${[2030,2035,2040,2045].map(z=>{const q2={...s,...q},d=need(z,q2)-sup(z,q2);return `<td class="r ${Math.abs(d)<10?'':d>0?'up':'dn'}">${gt(d)}</td>`}).join('')}</tr>`).join('');
+ const g45=[0,1,2].map(k=>{const q={...s,wk:k};return gt(need(2045,q)-sup(2045,q))});
+ $('gapt').textContent=`其他條件不變,2045 年的結果會隨上班比例改變:維持現在,${g45[0]};慢慢提高(追到日本的一半),${g45[1]};追上日本,${g45[2]}。`;
+ const base=g,F=[['emp','上班的人占多少'],['adp','企業最後採用到多少'],['cut','省下時間拿去少請人'],['ab','新工作補回多少'],['desk','文書類工作占多少'],['phy','體力類工作占多少'],['cap','AI 和機器人的上限'],['spd','企業採用速度'],['dem','人口減少對需求的影響']].map(([k,t])=>{const v=[.9,1.1].map(m=>{K[k]=m;const d=need(y)-sup(y)-base;delete K[k];return d});return[t,Math.max(...v.map(Math.abs))]}).sort((a,b)=>b[1]-a[1]);
+ $('sens').innerHTML=F.map(([t,v])=>`<div class="tor"><span>${t}</span><div class="bar"><i style="left:0;background:var(--dn);width:${v/F[0][1]*100}%"></i></div><span class="v">±${nf(v,v<10?1:0)} 萬</span></div>`).join('');
+ const li=(a,f)=>a.length?`<ul>${a.map(x=>`<li>${x[0]}:約${f} ${nf(Math.abs(x[1]),Math.abs(x[1])<10?1:0)} 萬人</li>`).join('')}</ul>`:'<p>這組條件下沒有明顯的行業。</p>';
+ $('both').innerHTML=`<div><h3 class="up">人不夠的行業</h3>${li(lack,'缺')}</div><div><h3 class="dn">人太多的行業</h3>${li(many,'多')}</div>`;
+ pay();chart();ind();foc();const k=endi();$('ends').innerHTML=E.map((e,i)=>`<div class="end ${i==k?'on':''}"><h3>${e[0]}${i==k?' ◀ 你的設定':''}</h3><div><b>${e[1]}</b><br>${e[2]}</div></div>`).join('')}
+function pay(){const k=$('so').value,a=D.map(r=>({r,c:calc(r,s.y),m:M[r[0]]})),f={w:x=>x.m?-x.m[0]:1,g:x=>x.m?-x.m[1]:99,v:x=>x.m?-x.m[3]:99,s:x=>x.c.sh,n:x=>-x.c.n}[k];
+ $('pay').innerHTML=a.sort((p,q)=>f(p)-f(q)).map(({r,c,m})=>`<tr><td><b>${r[1]}</b></td>${m?`<td class="r">${nf(m[0])}</td><td class="r">${m[1]}%</td><td class="r">${nf(m[2])}</td><td class="r">${m[3]}%</td>`:r[0]=='uti'?'<td class="r">電力 68,299<br>用水 41,981</td><td class="r">3.8%<br>3.0%</td><td class="r">1,650<br>1,435</td><td class="r">4.2%<br>3.6%</td>':'<td class="r" colspan="4">沒有統計</td>'}<td class="r">${nf(c.sh*100)}%</td><td class="r">${pc(c.n-1)}</td></tr>`).join('')}
+$('so').onchange=pay;
+const wh=h=>{const m=h/160;return h<160?nf(h)+' 小時':m<12?`${nf(m,m>1.1&&m<3?1:0)} 個月`:`${nf(m/12,m<36?1:0)} 年`};
+$('metr').innerHTML=[['照現在,每 3.6 個月',3.6],['慢一半,每 7 個月',7],['大幅放緩,每 24 個月',24]].map(([n,d])=>`<tr><td>${n}</td>${[13.3,25.3,49.3].map(m=>`<td class="r">${wh(40*2**(m/d))}</td>`).join('')}</tr>`).join('');
+const VD=[[.3,.6,'悲觀:AI 影片 30% 被看出來、真影片 60% 認對。這是我假設以後做得更像的情況。'],[.526,.76,'中間:AI 影片 52.6% 被看出來、真影片 76.0% 認對(2026 年 9 月研究)。'],[.745,.76,'樂觀:AI 影片 74.5% 被看出來,套用較舊換臉影片的成績;真影片沿用 76.0%。']];
+function vid(){const a=+$('vs').value,[d,m,t0]=VD[V],f=a*(1-d),t=(100-a)*m,q=t/(t+f)*100;document.querySelectorAll('#vd button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==V));$('vdn').textContent=t0;$('vp').textContent=a;$('vid').innerHTML=`<div><b>${nf(f)} 支</b><span>每看 100 支,被騙過去的 AI 影片</span></div><div><b>${nf((100-a)*(1-m))} 支</b><span>真影片被你當成假的</span></div><div><b>${nf(q)}%</b><span>你「覺得是真的」影片裡,真的是真的</span></div>`;$('vidt').innerHTML=q<50?'<b>到這個程度,「看起來是真的」比丟銅板還不準。</b>看畫面已經沒有意義,只能看來源。':'<b>還能靠眼睛,但會看錯。</b>往右拉,看什麼時候會跌破一半。'}
+$('vs').oninput=vid;$('vd').onclick=e=>{const b=e.target.closest('button');if(b){V=+b.dataset.v;vid()}};vid();
+const TK=[['打資料、建檔',0,'改做抽查和例外處理'],['做表格、寫報告',0,'讓 AI 出初稿,你負責判斷對錯'],['回客服訊息',0,'專心處理抱怨和複雜案件'],['翻譯、寫文案',0,'往企劃、選題、把關走'],['剪影片、修圖',0,'往拍攝現場、導演、品牌走'],['寫基本程式',0,'往系統設計、驗收、資安走'],['審核文件或案件',0,'學會寫審核規則、處理申訴'],['收銀、點餐',0,'往店務管理、現場服務走'],['包裝、分類、上料',1,'學設備操作和簡單維修'],['搬貨、撿貨',1,'學倉儲系統、堆高機證照'],['開車、送貨',1,'學車隊調度,或培養第二專長'],['目視檢查品質',1,'學 AI 檢測設備的設定和複檢'],['打掃、清潔',1,'往特殊清潔、機器管理走'],['備料、煮菜',1,'往開菜單、品管、管理走'],['面對面說服、安撫客戶',2,'讓 AI 幫你準備資料,時間留給人'],['照顧老人、小孩、病人',2,'考證照,累積經驗'],['維修設備、水電',2,'加學機器人和智慧設備'],['現場處理突發狀況',2,'把經驗寫成流程,變成主管能力'],['帶人、教人',2,'教別人怎麼和 AI 一起工作'],['簽名、做最後決定',2,'把判斷理由留紀錄']];
+$('tk').innerHTML=TK.map((t,i)=>`<label><input type="checkbox" value="${i}">${t[0]}</label>`).join('');
+$('tk').onchange=()=>{const c=[...document.querySelectorAll('#tk input:checked')].map(x=>TK[x.value]);$('tko').innerHTML=c.length?['已經在變,AI 軟體就做得到','接下來輪到機器人,多半在 2030 年以後','比較慢才會變,也比較值錢'].map((t,g)=>{const a=c.filter(x=>x[1]==g);return a.length?`<h3>${t}(${a.length} 項)</h3><ul>${a.map(x=>`<li><b>${x[0]}</b>:${x[2]}</li>`).join('')}</ul>`:''}).join('')+(c.every(x=>x[1]<2)?'<p><b>提醒:</b>你勾的都是比較早會變的事。可以先爭取一件第三類的工作,例如帶新人、處理客訴。</p>':''):''};
+$('jobs').innerHTML=[['AI 顧問、AI 專案經理','幫公司找出哪裡能用、管進度和成效','懂本行流程的主管、業務','已有'],['AI 與資料科學家','整理資料、訓練與評估模型','工程、統計背景','已有'],['AI 決策稽核員','抽查 AI 的核保、放款、錄取有沒有出錯或歧視','保險與銀行內勤、稽核、法遵'],['AI 代理管理員','同時指揮多個 AI 做事,驗收成果','行政、助理、企劃'],['機器人維護員','工廠、倉庫、餐廳機器人的安裝和維修','作業員、水電、機車技師'],['遠端操作員','機器人卡住時遠端接手,一人看多台','外送員、司機、遊戲玩家'],['產線 AI 教練','把老師傅的判斷變成機器學得會的資料','資深師傅、品管'],['影像真偽鑑定員','替法院、媒體、保險公司查證影片','剪輯、鑑識、記者'],['真人內容認證員','證明作品或直播由真人完成','創作者、經紀'],['AI 照護協調員','安排機器人、感測器和照服員分工','照服員、護理師'],['數位遺產與分身管理師','處理過世者的 AI 分身和授權','殯葬、法律、社工'],['轉職教練','帶被取代的人換工作,陪練新工具','人資、教師、社工']].map(j=>`<tr><td><b>${j[0]}</b></td><td>${j[1]}</td><td>${j[2]}</td><td>${j[3]?'<span class="f">已有</span>':'<span class="g">推演</span>'}</td></tr>`).join('');
+$('prep').innerHTML=[['辦公室工作',['每週挑一件重複的事交給 AI,自己檢查結果。','往「要負責、要簽名、要面對客戶」的位置移動。']],['現場與體力工作',['短期最不怕 AI,但機器人是下一波。優先學維修和操作設備。','證照和實作紀錄比學歷有用。']],['學生和剛畢業的人',['入門工作變少,作品和實習更重要。','不要只學工具,工具一年換好幾次。學一門本行,再加上 AI。']],['家人與防詐',['跟家人約一個通關密語,接到「求救」影片或電話先問。','掛掉,自己打原本的號碼回去確認,或打 165。11 月全台詐騙損失約 55 億元,假投資占四成多。']],['錢和生活',['留幾個月生活費,轉換工作時才有時間選。','看到「AI 躺著賺」的投資,先當成詐騙查證。']],['心態',['不用追每一個新工具。半年看一次上面的訊號就夠。','健康、信用、人際關係,不會因為模型更新而貶值。']]].map(([t,a])=>`<div><h3>${t}</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('src').innerHTML=[['國發會人口推估新聞稿(2026/8/28)','https://www.ndc.gov.tw/nc_27_40407','A'],['2040 年工作年齡人口(聯合報引國發會)','https://money.udn.com/money/story/10869/9878885','B'],['台灣、日本、南韓各年齡就業率(勞動部,2025 年)','https://www.mol.gov.tw/media/mt3bmuy0/114年民間人口-就業者及就業率.pdf?mediaDL=true','A'],['中高齡勞動參與率(勞動部,2026 年 8 月)','https://www.mol.gov.tw/1607/1632/1633/99470/post','A'],['各行業薪資(主計總處,2026 年 1 到 7 月)','https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236702/%E8%96%AA%E8%B3%87%E5%8F%8A%E7%94%9F%E7%94%A2%E5%8A%9B%E7%B5%B1%E8%A8%88%E6%96%B0%E8%81%9E%E7%A8%BF11507.pdf','A'],['各行業職缺(勞動部,2026 年 6 月底)','https://www.mol.gov.tw/1607/1632/1633/99227/post','A'],['換臉影片辨識率比較','https://aiweekly.co/alerts/df26-benchmark-humans-and-detectors-near-chance-on-ai-video','B'],['主計總處 2026 年 1 月就業統計(各行業人數)','https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/235914/ec8d4bb7-e4ab-415e-a7ec-e33cce309e01.pdf'],['2026 年 11 月就業統計(報導)','https://n.yam.com/Article/20261222632049'],['主計總處薪資與生產力統計年報(食品、保險受僱人數)','https://ws.dgbas.gov.tw/001/Upload/463/ebook/ebook_333588//pdf/full.pdf'],['國發會 2026 年人口推估(報導,含 2035、2045 年)','https://www.storm.mg/article/11160119'],['工作年齡人口 2035、2045 年(報導)','https://technews.tw/2026/09/10/taiwans-population-is-in-freefall-life-will-feel-palpably-desolate-after-2040/'],['金管會 2026 年金融業 AI 調查(報導)','https://tw.news.yahoo.com/%E9%87%91%E8%9E%8D%E6%A5%ADai%E4%BD%BF%E7%94%A8%E7%8E%87%E9%81%9443-%E9%80%BE7%E6%88%90%E5%B7%B2%E5%B0%8E%E5%85%A5%E7%94%9F%E6%88%90%E5%BC%8Fai-231244074.html'],['壽險業務員人數(2024 年報導)','https://www.salespedia.com.tw/readonly/news_article/329959/23375'],['食品製造業移工人數(2024 年)','https://www.kanglin.com.tw/news/%E9%A3%9F%E5%93%81%E8%A3%BD%E9%80%A0%E6%A5%AD%E7%A7%BB%E5%B7%A5%E4%BA%BA%E6%95%B8%E8%B6%85%E8%B6%8A%E6%A9%9F%E6%A2%B0%E7%94%A2%E6%A5%AD%E5%B1%85%E7%AC%AC3/'],['2026 年 6 月底職缺(報導)','https://tw.news.yahoo.com/ai%E5%B8%B6%E5%8B%95%E9%9C%80%E6%B1%82-%E5%B7%A5%E6%A5%AD-%E6%9C%8D%E5%8B%99%E6%A5%AD%E8%81%B7%E7%BC%BA%E9%80%BC%E8%BF%9130%E8%90%AC-%E8%A3%BD%E9%80%A0%E6%A5%AD%E9%81%9411%E8%90%AC%E5%80%8B-224722233.html'],['外送專法與外送員人數','https://www.bnext.com.tw/article/91564/taiwan-delivery-act-restaurant-pricing'],['外送年訂單量(平台協會數據)','https://tw.news.yahoo.com/%E5%A4%96%E9%80%81%E5%B0%88%E6%B3%95%E4%B8%89%E8%AE%80%E9%81%8E%E9%97%9C%E6%81%90%E6%8E%80%E6%BC%B2%E5%83%B9%E6%BD%AE-%E5%B9%B3%E5%8F%B0%E5%8D%94%E6%9C%83-%E4%BC%B05%E8%90%AC%E4%BA%BA%E5%A4%B1%E6%A5%AD-234710731.html'],['嘉義無人機物流','https://www.sdareso.com/life/4680/%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%80%81%E9%A4%90%E4%BE%86%E4%BA%86%EF%BC%8C%E4%BD%86%E4%BD%A0%E5%BE%97%E5%85%88%E8%B5%B0%E4%B8%80%E6%AE%B5%E8%B7%AF%E5%8E%BB%E6%8B%BF%E2%80%94%E2%80%94%E5%98%89%E7%BE%A9%E7%9A%84%E5%A4%96%E9%80%81%E5%AF%A6%E9%A9%97%E8%88%87%E9%82%A3%E4%BA%9B%E6%B2%92%E8%AA%AA%E7%9A%84%E4%BA%8B'],['國發會 AI 人才需求(工商時報)','https://www.ctee.com.tw/news/20260624700137-430104'],['世界經濟論壇 2025 未來工作報告','https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/'],['史丹佛數位經濟實驗室 2026 年 8 月','https://digitaleconomy.stanford.edu/news/canariesaug26/'],['METR 2026 年 11 月更新(整理)','https://thediaryofai.com/research/metr-ai-time-horizons-doubling-update/'],['國際 AI 安全報告 2026','https://arxiv.org/pdf/2602.21012'],['DF26:AI 影片辨識研究','https://arxiv.org/abs/2609.07369'],['TikTok 新帳號 AI 影片比例','https://pexo.ai/blog/ai-video-statistics-7652'],['165 打詐儀錶板 11 月(報導)','https://tw.news.yahoo.com/11%E6%9C%88%E8%A9%90%E9%A8%99%E8%B2%A1%E6%90%8D55%E5%84%84-%E5%81%87%E6%8A%95%E8%B3%87%E5%8D%A04%E6%88%905-170000191.html']].map(([t,u,l])=>[t,u,l||(Object.entries({"主計總處 2026 年 1 月": "A", "2026 年 11 月就業統計(報導)": "B", "主計總處薪資與生產力": "A", "國發會 2026 年人口推估(報導": "B", "工作年齡人口 2035": "B", "金管會": "B", "壽險業務員": "B", "食品製造業移工": "B", "2026 年 6 月底職缺(報導)": "B", "外送專法": "B", "外送年訂單": "B", "嘉義": "B", "國發會 AI": "B", "世界經濟": "B", "史丹佛": "A", "METR": "B", "國際 AI": "B", "DF26": "A", "TikTok": "B", "165": "B"}).find(e=>t.startsWith(e[0]))||[0,'B'])[1]]).sort((a,b)=>a[2]<b[2]?-1:a[2]>b[2]?1:0).map(([t,u,l])=>`<li><span class="g${l}">${l}</span><a href="${u}">${t}</a></li>`).join('');
+const cur=()=>ALL.find(r=>r[0]==$('es').value),se=()=>{const r=cur();$('ec').value=r[3]*100;$('ep').value=r[4]*100;$('ecv').textContent=Math.round(r[3]*100);$('epv').textContent=Math.round(r[4]*100)};
+$('es').innerHTML=[...X,...D].map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('');$('es').onchange=se;
+for(const[i,k,j,m]of[['ec',3,4,'ep'],['ep',4,3,'ec']])$(i).oninput=e=>{const r=cur();r[k]=e.target.value/100;if(r[k]+r[j]>1)r[j]=Math.max(0,1-r[k]);se();all()};
+$('rs').onclick=()=>{ALL.forEach((r,i)=>{r[3]=O[i][3];r[4]=O[i][4]});se();all()};
+se();all();
+{const q={y:2035,ai:1,ad:1,rg:1,ct:1,nw:1,wk:0};$('snap').textContent=[2030,2035,2040,2045].map(y=>`${y} 年${gt(need(y,q)-sup(y,q))}`).join('、');}
+let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth!=ow){ow=innerWidth;chart()}});
+}</script><button type="button" onclick="twShare()" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;border:0;padding:10px 14px;border-radius:20px;font:15px sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)">📤 分享</button>
+<script>function twShare(){var u=location.href.split('#')[0].split('?')[0];var t=document.title||'景淵報表';
+if(navigator.share){navigator.share({title:t,text:t+'',url:u}).catch(function(){});return;}
+var ok=function(){alert('已複製連結,可以貼到 LINE 傳給朋友');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('長按複製這個連結',u);});}else{window.prompt('長按複製這個連結',u);}}</script><a href="index.html" onclick="location.href='index.html?v='+Date.now();return false;" style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;padding:10px 14px;border-radius:20px;font:15px sans-serif;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回目錄</a></body></html>

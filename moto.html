@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>機車效能與CP值報表</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0a0b0d;color:#e4e4e7;font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;margin:0;font-size:14px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+.header{border-bottom:1px solid #1c1d21;padding:24px 0 18px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#00c8ff;font-weight:700;margin-bottom:8px}
+h1{font-size:26px;margin:0}
+h2{font-size:17px;color:#f0d789;margin:26px 0 10px}
+.sub{color:#a1a1aa;font-size:13px;margin-top:8px;line-height:1.7}
+.box{background:#131417;border:1px solid #1f2126;border-radius:12px;padding:14px 16px;margin:12px 0}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.seg{display:flex;gap:4px;background:#131417;border:1px solid #202226;border-radius:10px;padding:4px;flex-wrap:wrap}
+.seg button{padding:6px 12px;border-radius:7px;border:none;cursor:pointer;font-size:13px;font-weight:700;background:transparent;color:#a1a1aa}
+.seg button.on{background:#e4e4e7;color:#0a0b0d}
+select,input[type=text]{background:#131417;border:1px solid #2a2d33;border-radius:9px;padding:7px 10px;color:#e4e4e7;font-size:13px}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 18px}
+.sliders label{display:flex;align-items:center;gap:8px;font-size:13px;color:#c7ccd6}
+.sliders input{flex:1;accent-color:#f0d789}
+.sliders b{width:44px;text-align:right;color:#f0d789}
+.kings{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.king{background:#0f1012;border:1px solid #23252b;border-radius:10px;padding:10px 12px}
+.king .t{font-size:12px;color:#a1a1aa}.king .n{font-weight:800;font-size:15px;margin-top:4px}.king .v{font-size:12px;color:#c7ccd6;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:#f0d789;text-align:left;padding:8px 6px;border-bottom:1px solid #2a2d33;cursor:pointer;white-space:nowrap;position:sticky;top:0;background:#0a0b0d}
+td{padding:8px 6px;border-bottom:1px solid #1c1d21;vertical-align:top}
+tr:hover td{background:#111216}
+.tag{display:inline-block;padding:1px 6px;border-radius:5px;font-size:11px;font-weight:700;margin:1px 3px 1px 0;white-space:nowrap}
+.t-live{background:#76b90022;color:#8bd400}.t-msrp{background:#eab30822;color:#eab308}.t-none{background:#3f3f4622;color:#a1a1aa}
+.t-ed{background:#00c8ff22;color:#5fd7ff}.t-gear{background:#a78bfa22;color:#c4b5fd}.t-inc{background:#ff6b6b22;color:#ff9b9b}
+.t-abs{background:#22c55e22;color:#4ade80}.t-anom{background:#ff6b6b33;color:#ff6b6b}
+.muted{color:#8a93a3;font-size:12px}
+.cp{font-weight:800;color:#f0d789}
+.recGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.rec{background:#0f1012;border:1px solid #23252b;border-radius:10px;padding:12px 14px}
+.rec .rk{font-size:12px;color:#00c8ff;font-weight:700}.rec .rn{font-size:16px;font-weight:800;margin:4px 0}.rec .why{font-size:12.5px;color:#c7ccd6;line-height:1.7}
+.best{color:#3ddc97;font-weight:800}
+.t-gA{background:#0f2a1c;color:#3ddc97;border:1px solid #3ddc9766}.t-gB{background:#10202e;color:#7cc4ff;border:1px solid #7cc4ff55}.t-gC{background:#2a1f0a;color:#f0b35c;border:1px solid #eab30866}
+input[type=number]{background:#0f1012;color:#e8e8ea;border:1px solid #2a2d33;border-radius:6px;padding:4px 6px;margin:0 4px}
+.warn{background:#2a1f0a;border:1px solid #eab30866;color:#f0d789;border-radius:8px;padding:8px 12px;font-size:13px;margin:8px 0;line-height:1.7}
+.info{font-size:13px;line-height:1.9;color:#c7ccd6}
+.cmpbar{position:fixed;left:0;right:0;bottom:0;background:#171a20;border-top:1px solid #2a2e38;padding:8px 14px;display:none;gap:10px;align-items:center;justify-content:center;z-index:20}
+.cmpbar button,.btn{background:#f0d789;color:#1a1408;border:none;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer}
+.btn2{background:#1a1d24;color:#c7ccd6;border:1px solid #2a2e38;border-radius:8px;padding:6px 12px;cursor:pointer}
+#cmpPanel{display:none}
+.spark{vertical-align:middle}
+.tblwrap{overflow-x:auto}
+.footer{border-top:1px solid #1c1d21;margin-top:30px;padding:16px 0 70px;font-size:12px;color:#71717a;line-height:1.8}
+@media (max-width:640px){h1{font-size:21px}.hideM{display:none}td,th{padding:6px 4px;font-size:12px}}
+</style>
+</head><body>
+<div class="header"><div class="wrap">
+<div class="eyebrow">MOTORCYCLE CP RANKING · TAIWAN</div>
+<h1>🛵 台灣市售機車效能與 CP 值報表</h1>
+<div class="sub">110-124cc、125cc、126-150cc、151-250cc(以上為白牌)、251-550cc(黃牌)、550cc以上(紅牌)的速克達,含油電(電驅版)。綜合分數依你設定的比例計算(馬力/油耗/車廂/安全配備),CP 值 = 綜合分數 ÷ 價格(每萬元)。<br>價格優先用 Yahoo購物中心 這次抓到的即時售價,抓不到才用原廠建議售價;規格為內建資料,每款都標示來源。</div>
+<div id="topWarn"></div>
+</div></div>
+<div class="wrap">
+<h2>📅 資料日期與可信度</h2>
+<div class="box info" id="dataInfo"></div>
+
+<h2>⚙️ 篩選與自訂比例</h2>
+<div class="box">
+<div class="ctrl"><span class="muted">級距</span><div class="seg" id="segCls"></div></div>
+<div class="ctrl"><span class="muted">動力</span><div class="seg" id="segType"></div>
+<select id="selBrand"></select><input type="text" id="q" placeholder="搜尋車款…"></div>
+<div class="sliders">
+<label>🐎 馬力 <input type="range" min="0" max="100" value="30" id="wHp"><b id="vHp"></b></label>
+<label>⛽ 油耗 <input type="range" min="0" max="100" value="30" id="wFuel"><b id="vFuel"></b></label>
+<label>📦 車廂 <input type="range" min="0" max="100" value="20" id="wTrunk"><b id="vTrunk"></b></label>
+<label>🛡️ 安全配備 <input type="range" min="0" max="100" value="20" id="wSafe"><b id="vSafe"></b></label>
+</div>
+<div class="ctrl"><button class="btn2" id="btnReset">恢復預設比例(30/30/20/20)</button><span class="muted" id="wNote"></span></div>
+</div>
+
+<h2>👑 各項之王 <span class="muted">(依目前篩選)</span></h2>
+<div class="kings" id="kings"></div>
+
+<h2>🎯 預算+用途推薦前三名</h2>
+<div class="box">
+<div class="ctrl"><span class="muted">預算</span><select id="selBudget">
+<option value="0-999999">不限</option><option value="0-59999">59,999 以下</option><option value="60000-79999">60,000~79,999</option><option value="80000-99999">80,000~99,999</option><option value="100000-119999">100,000~119,999</option><option value="120000-199999">120,000~199,999</option><option value="200000-999999">200,000 以上</option></select>
+<span class="muted">用途</span><select id="selUse"><option value="fuel">⛽ 通勤省油</option><option value="cargo">👨‍👩‍👧 雙載載物</option><option value="easy">🌱 新手輕巧</option><option value="perf">🏁 性能跑山</option><option value="safe">🛡️ 安全優先</option></select>
+<span class="muted">(只推薦這次有即時價的車款;級距跟著上面的篩選)</span></div>
+<div class="recGrid" id="recs"></div>
+</div>
+
+<h2>⛽ 年度油錢計算 <span class="muted">(依目前篩選)</span></h2>
+<div class="box">
+<div class="ctrl"><span class="muted">每月騎</span><input type="number" id="inKm" value="600" min="0" step="50" style="width:90px"><span class="muted">公里,油價</span><input type="number" id="inOil" value="32.7" min="0" step="0.1" style="width:80px"><span class="muted">元/公升(預設是中油 95 無鉛參考價,請改成你加油時的價格)</span></div>
+<div class="muted" id="fuelNote" style="margin:6px 0"></div>
+<div class="kings" id="fuelList"></div>
+<div class="muted" style="margin-top:6px">用能源署測試油耗計算,實際騎乘通常比較耗油;油電車的測試值已含電驅輔助。推薦卡片與並排比較也會顯示年油錢。</div>
+</div>
+
+<h2>📋 全部車款 <span class="muted" id="cnt"></span></h2>
+<div class="muted">點欄位標題可排序;勾選 2~4 款可以並排比較。標「資料不完整」的車款,缺少的項目不算分、其他項目按比例重算。</div>
+<div class="tblwrap"><table><thead><tr>
+<th data-k="rank">#</th><th data-k="m">車款</th><th data-k="cc">級距/cc</th><th data-k="hp">馬力</th><th data-k="tq" class="hideM">扭力</th><th data-k="fuel">油耗</th><th data-k="wt" class="hideM">車重</th><th data-k="seat" class="hideM">座高</th><th data-k="trunk">車廂</th><th data-k="safe">安全</th><th data-k="price">價格</th><th data-k="score">綜合分</th><th data-k="cp">CP值</th><th class="hideM">走勢</th><th>比較</th>
+</tr></thead><tbody id="tb"></tbody></table></div>
+
+<div id="cmpPanel"><h2>🔍 並排比較</h2><div class="box tblwrap" id="cmpBody"></div><button class="btn2" onclick="closeCmp()">關閉比較</button></div>
+
+<h2>📖 怎麼算</h2>
+<div class="box info">
+• <b>綜合分數</b>:馬力、油耗、車廂各自除以<b>同一級距</b>裡的最大值(換成 0~100,避免大羊馬力把小車分數壓得很低;所以不同級距的分數不能直接比),安全配備 ABS 60 分 + TCS 40 分(只有 CBS/UBS 連動煞車算 20 分),再依你設定的比例加權平均。<br>
+• <b>缺資料</b>:某款查不到某一項(例如大羊常查不到油耗),那一項不算,其他項目的比例自動放大,並標「資料不完整」;所以資料不完整的車款分數僅供參考。<br>
+• <b>CP 值</b>:綜合分數 ÷ 價格(萬元)。價格用這次 Yahoo購物中心 的最低售價;抓不到才用建議售價;兩者都沒有就不算 CP。<br>
+• <b>級距</b>:嚴格依實際排氣量(四捨五入到整數)分 110-124cc、125cc(124.6、124.9cc 這類算 125)、126-150cc(例如 RTS R 135、K1 150)、151-250cc(例如勁戰 155、NMAX 155、各款 158,到 250cc 為止都是白牌)。250cc 以上依台灣牌照分:251-550cc 為黃牌一級,超過 550cc 為紅牌一級(AK 550 實際 550.4cc,屬紅牌)。<br>
+• <b>馬力</b>:RTS R 135、G7 的馬力是原廠公布的油電「綜效馬力」;油耗是能源署測試值,實際騎乘通常比較低。<br>
+• <b>推薦規則</b>(不另外打分數):通勤省油=油耗由高到低;雙載載物=車廂 28 公升以上、馬力 9.5 匹以上,依車廂再看馬力;新手輕巧=車重 110 公斤以下、座高 760mm 以下,座高有資料的排前面、查不到的排後面並註明,再依車重由輕到重;性能跑山=要有 ABS,依馬力由高到低;安全優先=依安全分(ABS+TCS 100、只有 ABS 60、只有 TCS 40、只有 CBS 20)由高到低,同分時資料完整的優先,再來價格低的優先。<br>
+• <b>資料可信度</b>:車款名稱下方的「資料A/B/C」:A=原廠規格表或能源署數字;B=車媒報導的當年份台灣版;C=有推估、海外版、舊年份資料或優惠價,滑鼠移上去看原因。C 級的分數與 CP 值僅供參考。<br>
+• <b>價格歷史</b>:走勢欄下方是 Yahoo 即時價的歷史最低價與日期,以及這次比最低價高多少;每天跑都會累積,資料滿兩天才會出現。<br>
+• <b>年油錢</b>:每月公里 × 12 ÷ 油耗 × 油價。
+</div>
+<div class="footer" id="footer"></div>
+</div>
+<div class="cmpbar" id="cmpBar"><span id="cmpMsg"></span><button onclick="openCmp()">並排比較</button><button class="btn2" onclick="clearCmp()">清除</button></div>
+<script>const DATA = [{"b":"SYM","m":"Woo 115","cc":115.6,"cls":"110-124cc","type":"速克達","ed":false,"hp":null,"tq":null,"fuel":58.7,"wt":99,"seat":null,"trunk":21.6,"abs":false,"tcs":false,"cbs":true,"msrp":60000,"live":61000,"liveName":"SYM三陽機車 Woo 115 cbs七期 2026年出廠全新機車","n":1,"anom":null,"src":"地球黃金線 2026 國民車(車重);NOWnews(油耗、車廂 21.6、定價 60,000)","g":"B","gn":"車媒報導","hist":[["2026-12-16",61000],["2026-12-17",61000]]},{"b":"SYM","m":"Fiddle LT 115","cc":115.6,"cls":"110-124cc","type":"速克達","ed":false,"hp":null,"tq":null,"fuel":61.1,"wt":null,"seat":765,"trunk":null,"abs":false,"tcs":false,"cbs":true,"msrp":77000,"live":77000,"liveName":"SYM三陽機車 Fiddle LT 115 cbs碟煞 (油耗升級版) 七期 2026年出廠全新機車","n":1,"anom":null,"src":"地球黃金線(能源署 2024/10 油耗、座高);定價為網購標價","g":"C","gn":"價格是網購標價","hist":[["2026-12-16",77000],["2026-12-17",77000]]},{"b":"SYM","m":"全新迪爵 125(電驅版)","cc":124.9,"cls":"125cc","type":"速克達","ed":true,"hp":9.6,"tq":1.06,"fuel":65.6,"wt":101,"seat":755,"trunk":37.5,"abs":false,"tcs":false,"cbs":true,"msrp":null,"live":66500,"liveName":"SYM三陽 全新迪爵(胖迪爵)125 cbs鼓煞(電驅版)  EnMIS 雙火星塞技術 七期 2026年出廠全新","n":2,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[["2026-12-16",66500],["2026-12-17",66500]]},{"b":"SYM","m":"迪爵 125","cc":124.9,"cls":"125cc","type":"速克達","ed":false,"hp":9.9,"tq":null,"fuel":60.9,"wt":102,"seat":755,"trunk":37.5,"abs":false,"tcs":false,"cbs":true,"msrp":null,"live":67000,"liveName":"SYM三陽機車 升級版迪爵(瘦迪爵) 125 cbs鼓煞 七期 2026年出廠全新機車","n":2,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[["2026-12-16",67000],["2026-12-17",67000]]},{"b":"SYM","m":"活力 Vivo 125","cc":124.9,"cls":"125cc","type":"速克達","ed":false,"hp":9.9,"tq":null,"fuel":59.1,"wt":106,"seat":750,"trunk":null,"abs":false,"tcs":false,"cbs":true,"msrp":null,"live":58500,"liveName":"SYM三陽機車 Vivo活力125 cbs鼓煞 七期 2026年出廠全新機車","n":2,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[["2026-12-16",58500],["2026-12-17",58500]]},{"b":"SYM","m":"CLBCU 125","cc":124.9,"cls":"125cc","type":"速克達","ed":true,"hp":9.6,"tq":1.04,"fuel":62.7,"wt":98,"seat":755,"trunk":22.5,"abs":false,"tcs":false,"cbs":true,"msrp":null,"live":84000,"liveName":"SYM三陽機車 CLBCU CBS(電驅版) 125 碟煞 七期 2026年出廠全新機車","n":1,"anom":null,"src":"地球黃金線 女用機車比較","g":"B","gn":"車媒報導","hist":[["2026-12-16",84000],["2026-12-17",84000]]},{"b":"SYM","m":"Fiddle 125","cc":124.9,"cls":"125cc","type":"速克達","ed":false,"hp":10,"tq":1.07,"fuel":57.7,"wt":116,"seat":770,"trunk":null,"abs":true,"tcs":false,"cbs":false,"msrp":null,"live":84000,"liveName":"SYM三陽機車NEW Fiddle 125 CBS 電驅版 七期 2026年出廠全新機車","n":2,"anom":null,"src":"地球黃金線(Fiddle 125 Keyless ABS 規格)","g":"B","gn":"車媒報導","hist":[["2026-12-16",84000],["2026-12-17",84000]]},{"b":"SYM","m":"4MICA 125","cc":124.9,"cls":"125cc","type":"速克達","ed":true,"hp":null,"tq":null,"fuel":55.4,"wt":null,"seat":null,"trunk":null,"abs":false,"tcs":false,"cbs":true,"msrp":null,"live":86000,"liveName":"SYM三陽機車 4MICA 125 CBS碟煞 電驅版 七期 2026年出廠全新機車","n":2,"anom":null,"src":"地球黃金線 2026/10 改款(油耗)","g":"B","gn":"車媒報導","hist":[["2026-12-16",86000],["2026-12-17",86000]]},{"b":"SYM","m":"JET SL 125","cc":124.6,"cls":"125cc","type":"速克達","ed":true,"hp":13.2,"tq":1.16,"fuel":48.1,"wt":127,"seat":780,"trunk":32,"abs":true,"tcs":true,"cbs":false,"msrp":null,"live":106000,"liveName":"SYM三陽機車 NEW Jet SL 125 七期 2026年出廠全新機車","n":1,"anom":null,"src":"地球黃金線(馬力為 2026 改款 13.2;其他為 TCS 版前一代資料)","g":"C","gn":"除馬力外是前一代 TCS 版資料","hist":[["2026-12-16",106000],["2026-12-17",106000]]},{"b":"KYMCO","m":"K1 特仕版 125","cc":124.6,"cls":"125cc","type":"速克達","ed":false,"hp":10.1,"tq":null,"fuel":60.7,"wt":109,"seat":755,"trunk":33.7,"abs":false,"tcs":false,"cbs":false,"msrp":77800,"live":72800,"liveName":"KYMCO 光陽 K1 125 特仕版-2026年新車","n":1,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理;定價 77,800(工商時報)","g":"B","gn":"車媒報導","hist":[["2026-12-16",72800],["2026-12-17",72800]]},{"b":"KYMCO","m":"大地名流 2.0 125","cc":124.6,"cls":"125cc","type":"速克達","ed":false,"hp":10.1,"tq":1.14,"fuel":61.3,"wt":107,"seat":755,"trunk":33.7,"abs":false,"tcs":false,"cbs":false,"msrp":null,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[]},{"b":"KYMCO","m":"新豪邁 125","cc":124.6,"cls":"125cc","type":"速克達","ed":false,"hp":9.7,"tq":1.04,"fuel":61.3,"wt":108,"seat":745,"trunk":25,"abs":false,"tcs":false,"cbs":false,"msrp":null,"live":62500,"liveName":"KYMCO 光陽 新豪邁 125 鼓煞-2026年新車","n":2,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[["2026-12-16",62500],["2026-12-17",62500]]},{"b":"KYMCO","m":"GP 125","cc":124.6,"cls":"125cc","type":"速克達","ed":false,"hp":9.7,"tq":null,"fuel":50.7,"wt":113,"seat":null,"trunk":25.4,"abs":false,"tcs":false,"cbs":false,"msrp":null,"live":59500,"liveName":"KYMCO 光陽 GP 125 鼓煞-2026年新車","n":2,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[["2026-12-16",59500],["2026-12-17",59500]]},{"b":"KYMCO","m":"優格 Yogurt Slim 125","cc":124.6,"cls":"125cc","type":"速克達","ed":false,"hp":10.07,"tq":1.17,"fuel":60.4,"wt":106,"seat":745,"trunk":26.4,"abs":false,"tcs":false,"cbs":true,"msrp":null,"live":81500,"liveName":"KYMCO 光陽 優格 Yogurt Slim 125-2026年新車","n":1,"anom":null,"src":"地球黃金線 女用機車比較","g":"B","gn":"車媒報導","hist":[["2026-12-16",81500],["2026-12-17",81500]]},{"b":"KYMCO","m":"RTS R 125","cc":124.8,"cls":"125cc","type":"速克達","ed":false,"hp":12.2,"tq":1.16,"fuel":42.9,"wt":121,"seat":795,"trunk":30,"abs":false,"tcs":false,"cbs":false,"msrp":95500,"live":96500,"liveName":"KYMCO 光陽 RTS R 125-2026年新車","n":1,"anom":null,"src":"地球黃金線 2026 小改款規格表;定價為 2024 年 RTS 125 雙碟版","g":"C","gn":"建議售價是 2024 年舊款","hist":[["2026-12-16",96500],["2026-12-17",96500]]},{"b":"YAMAHA","m":"勁豪 AXIS Z 125","cc":125,"cls":"125cc","type":"速克達","ed":false,"hp":8.3,"tq":0.99,"fuel":58.1,"wt":100,"seat":755,"trunk":37.5,"abs":false,"tcs":false,"cbs":true,"msrp":null,"live":70000,"liveName":"YAMAHA山葉機車 勁豪125 UBS-鼓煞 -7期 -2026年新車","n":3,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[["2026-12-16",70000],["2026-12-17",70000]]},{"b":"YAMAHA","m":"JOG 125","cc":125,"cls":"125cc","type":"速克達","ed":false,"hp":8.3,"tq":0.99,"fuel":57.6,"wt":95,"seat":735,"trunk":null,"abs":false,"tcs":false,"cbs":false,"msrp":null,"live":64000,"liveName":"YAMAHA山葉機車 JOG 125-7期鼓煞-UBS版-2026年樣式","n":1,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[["2026-12-16",64000],["2026-12-17",64000]]},{"b":"YAMAHA","m":"Vinoora 125","cc":125,"cls":"125cc","type":"速克達","ed":false,"hp":8.3,"tq":null,"fuel":57.7,"wt":94,"seat":745,"trunk":null,"abs":false,"tcs":false,"cbs":false,"msrp":null,"live":82000,"liveName":"YAMAHA山葉機車 Vinoora 125-碟煞UBS版 -2026年新車","n":3,"anom":null,"src":"地球黃金線 女用機車比較","g":"B","gn":"車媒報導","hist":[["2026-12-16",82000],["2026-12-17",82000]]},{"b":"YAMAHA","m":"勁戰七代 Cygnus X 125","cc":125,"cls":"125cc","type":"速克達","ed":false,"hp":12.2,"tq":1.12,"fuel":null,"wt":126,"seat":785,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":94500,"live":97000,"liveName":"YAMAHA山葉機車 新勁戰 125(7代)-UBS版 -2026年","n":3,"anom":null,"src":"地球黃金線(馬力扭力)、日規官方(車重座高);定價 9.45 萬起(NOWnews)","g":"C","gn":"車重、座高是日規官方資料","hist":[["2026-12-16",97000],["2026-12-17",97000]]},{"b":"SUZUKI","m":"SUI 125","cc":124.6,"cls":"125cc","type":"速克達","ed":false,"hp":8.8,"tq":0.98,"fuel":51.1,"wt":113,"seat":750,"trunk":null,"abs":false,"tcs":false,"cbs":false,"msrp":null,"live":75000,"liveName":"2026年 SUZUKI 台鈴機車 SUI 125 碟煞 新色上市 水 125 台鈴 suzuki sui 豪禮任選","n":2,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[["2026-12-16",75000],["2026-12-17",75000]]},{"b":"SUZUKI","m":"Swish 125","cc":124.6,"cls":"125cc","type":"速克達","ed":false,"hp":8.8,"tq":0.98,"fuel":50,"wt":114,"seat":770,"trunk":null,"abs":false,"tcs":false,"cbs":false,"msrp":null,"live":82800,"liveName":"2026年 SUZUKI 台鈴機車 SWISH 125 新色彩 七期 豪禮任選","n":2,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[["2026-12-16",82800],["2026-12-17",82800]]},{"b":"SUZUKI","m":"Saluto 125","cc":124.6,"cls":"125cc","type":"速克達","ed":false,"hp":8.8,"tq":0.98,"fuel":51.9,"wt":114,"seat":760,"trunk":21.5,"abs":false,"tcs":false,"cbs":false,"msrp":null,"live":87300,"liveName":"2025年 SUZUKI 台鈴機車 Saluto 125 碟煞 七期","n":3,"anom":null,"src":"地球黃金線 女用機車比較","g":"B","gn":"車媒報導","hist":[["2026-12-16",87300],["2026-12-17",87300]]},{"b":"PGO","m":"威力 isavR 125","cc":124.8,"cls":"125cc","type":"速克達","ed":true,"hp":8.8,"tq":0.99,"fuel":65.6,"wt":102,"seat":753,"trunk":37,"abs":false,"tcs":false,"cbs":true,"msrp":null,"live":73000,"liveName":"【PGO】isavR威力125機車 2026(全國第一台油電車/全新上市)","n":1,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[["2026-12-16",73000],["2026-12-17",73000]]},{"b":"PGO","m":"ZAN 125","cc":124.8,"cls":"125cc","type":"速克達","ed":false,"hp":10.1,"tq":0.98,"fuel":45.6,"wt":110,"seat":735,"trunk":null,"abs":false,"tcs":false,"cbs":true,"msrp":null,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理","g":"B","gn":"車媒報導","hist":[]},{"b":"PGO","m":"Spring Soteria 125","cc":124.8,"cls":"125cc","type":"速克達","ed":false,"hp":10.88,"tq":0.96,"fuel":42.6,"wt":112,"seat":740,"trunk":22,"abs":false,"tcs":true,"cbs":false,"msrp":null,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 女用機車比較","g":"B","gn":"車媒報導","hist":[]},{"b":"VESPA","m":"LT 125","cc":124.5,"cls":"125cc","type":"速克達","ed":false,"hp":null,"tq":null,"fuel":38.6,"wt":114,"seat":785,"trunk":null,"abs":false,"tcs":false,"cbs":false,"msrp":89900,"live":null,"liveName":"","n":0,"anom":null,"src":"U-CAR(定價為上市時的優惠價)","g":"C","gn":"價格是上市優惠價","hist":[]},{"b":"KYMCO","m":"RTS R 135 TCS","cc":134.2,"cls":"126-150cc","type":"速克達","ed":true,"hp":14.2,"tq":1.24,"fuel":46.8,"wt":124,"seat":795,"trunk":28.1,"abs":true,"tcs":true,"cbs":false,"msrp":111500,"live":108000,"liveName":"KYMCO 光陽 RTS R 135-2026年車","n":1,"anom":null,"src":"地球黃金線 RTS 135 比較(馬力為油電綜效);定價 111,500(車訊網)","g":"B","gn":"車媒報導","hist":[["2026-12-16",108000],["2026-12-17",108000]]},{"b":"KYMCO","m":"K1 特仕版 150","cc":149.6,"cls":"126-150cc","type":"速克達","ed":false,"hp":11,"tq":null,"fuel":43.7,"wt":111,"seat":755,"trunk":33.7,"abs":false,"tcs":false,"cbs":false,"msrp":77800,"live":72800,"liveName":"KYMCO 光陽 K1 150 特仕版-2026年新車","n":2,"anom":null,"src":"地球黃金線 2026/06 平價125通勤整理;定價 77,800(工商時報)","g":"B","gn":"車媒報導","hist":[["2026-12-16",72800],["2026-12-17",72800]]},{"b":"SYM","m":"4MICA 150","cc":149.6,"cls":"126-150cc","type":"速克達","ed":true,"hp":null,"tq":null,"fuel":48.5,"wt":null,"seat":null,"trunk":null,"abs":true,"tcs":false,"cbs":false,"msrp":null,"live":92000,"liveName":"SYM三陽機車 4MICA 150 碟煞 七期 2026年出廠全新機車","n":2,"anom":null,"src":"能源署 2024/10 油耗(地球黃金線)","g":"A","gn":"只有能源署油耗,其他未收錄","hist":[["2026-12-16",92000],["2026-12-17",92000]]},{"b":"PGO","m":"威力 150 ABS","cc":149.6,"cls":"126-150cc","type":"速克達","ed":true,"hp":11.27,"tq":1.13,"fuel":57.9,"wt":null,"seat":753,"trunk":37,"abs":true,"tcs":false,"cbs":false,"msrp":92800,"live":null,"liveName":"","n":0,"anom":null,"src":"TVBS車訊 2026/11(馬力為油電綜效,扭力為引擎本體);座高/車廂 工商時報;油耗 能源署","g":"B","gn":"車媒報導","hist":[]},{"b":"YAMAHA","m":"勁戰七代 Cygnus XR 155","cc":155,"cls":"151-250cc","type":"速克達","ed":false,"hp":14.7,"tq":1.41,"fuel":46.8,"wt":129,"seat":785,"trunk":28,"abs":true,"tcs":true,"cbs":false,"msrp":109500,"live":112500,"liveName":"YAMAHA山葉機車 新勁戰155(7代)-ABS+TCS版 -2026年","n":3,"anom":null,"src":"地球黃金線 12吋運動速克達比較;定價 10.95 萬起","g":"B","gn":"車媒報導","hist":[["2026-12-16",112500],["2026-12-17",112500]]},{"b":"YAMAHA","m":"NMAX 155","cc":155,"cls":"151-250cc","type":"速克達","ed":false,"hp":15.4,"tq":1.4,"fuel":44.7,"wt":135,"seat":770,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":137000,"live":140000,"liveName":"YAMAHA山葉機車 NMAX 155-ABS版-2026年","n":1,"anom":null,"src":"地球黃金線 13吋白牌比較;定價 13.7 萬起","g":"B","gn":"車媒報導","hist":[["2026-12-16",140000],["2026-12-17",140000]]},{"b":"YAMAHA","m":"AUGUR 155","cc":155,"cls":"151-250cc","type":"速克達","ed":false,"hp":14.7,"tq":1.41,"fuel":43.9,"wt":132,"seat":815,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":null,"live":119000,"liveName":"YAMAHA山葉機車 AUGUR 鷗格155【ABS+TCS版】(新色彩)- 2026年","n":1,"anom":null,"src":"地球黃金線 13吋白牌比較","g":"B","gn":"車媒報導","hist":[["2026-12-16",119000],["2026-12-17",119000]]},{"b":"YAMAHA","m":"FORCE 2.0","cc":155,"cls":"151-250cc","type":"速克達","ed":false,"hp":14.7,"tq":1.41,"fuel":44.9,"wt":130,"seat":815,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":null,"live":104500,"liveName":"YAMAHA山葉機車 FORCE 2.0新色彩ABS+TCS版-2026新車","n":1,"anom":null,"src":"地球黃金線 13吋白牌比較","g":"B","gn":"車媒報導","hist":[["2026-12-16",104500],["2026-12-17",104500]]},{"b":"SYM","m":"JET SL+ 158","cc":158,"cls":"151-250cc","type":"速克達","ed":true,"hp":16.3,"tq":1.5,"fuel":47.6,"wt":123,"seat":780,"trunk":34,"abs":true,"tcs":true,"cbs":false,"msrp":null,"live":112000,"liveName":"SYM三陽機車 NEW JET SL+ 158 七期 2026年出廠全新機車","n":2,"anom":null,"src":"地球黃金線 12吋運動速克達比較(2026 改款馬力 16.3)","g":"B","gn":"車媒報導","hist":[["2026-12-16",112000],["2026-12-17",112000]]},{"b":"SYM","m":"DRG BT 158","cc":158,"cls":"151-250cc","type":"速克達","ed":true,"hp":16,"tq":1.54,"fuel":44.3,"wt":137,"seat":790,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":120000,"live":123000,"liveName":"SYM三陽機車 DRG BT二代電驅版 158 七期 2026年出廠全新機車","n":1,"anom":null,"src":"地球黃金線 13吋白牌比較;定價 12 萬起(2026 小改款)","g":"B","gn":"車媒報導","hist":[["2026-12-16",123000],["2026-12-17",123000]]},{"b":"SYM","m":"MMBCU 158","cc":158,"cls":"151-250cc","type":"速克達","ed":true,"hp":15.8,"tq":1.54,"fuel":48.9,"wt":136,"seat":803,"trunk":28,"abs":true,"tcs":true,"cbs":false,"msrp":null,"live":121000,"liveName":"SYM 三陽 MMBCU 曼巴 158 ZRSG 3.0競能電驅 TCS+ABS 雙碟煞(2026年全新機車/電驅版)","n":1,"anom":null,"src":"地球黃金線 13吋白牌比較","g":"B","gn":"車媒報導","hist":[["2026-12-16",121000],["2026-12-17",121000]]},{"b":"SYM","m":"Fiddle DX 158","cc":158,"cls":"151-250cc","type":"速克達","ed":true,"hp":null,"tq":null,"fuel":48.8,"wt":null,"seat":null,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":null,"live":106500,"liveName":"SYM三陽機車 NEW Fiddle DX 158 ABS+TCS 電驅版 七期 2026年出廠全新機車","n":1,"anom":null,"src":"地球黃金線(2026 電驅版油耗)","g":"B","gn":"車媒報導","hist":[["2026-12-16",106500],["2026-12-17",106500]]},{"b":"KYMCO","m":"RTS R 165","cc":164.5,"cls":"151-250cc","type":"速克達","ed":false,"hp":16.8,"tq":1.5,"fuel":42.7,"wt":125,"seat":795,"trunk":30,"abs":true,"tcs":true,"cbs":false,"msrp":null,"live":111500,"liveName":"KYMCO 光陽機車 RTS R 165-2026年車","n":1,"anom":null,"src":"地球黃金線 12吋運動速克達比較","g":"B","gn":"車媒報導","hist":[["2026-12-16",111500],["2026-12-17",111500]]},{"b":"KYMCO","m":"G7","cc":175.1,"cls":"151-250cc","type":"速克達","ed":true,"hp":17.8,"tq":1.7,"fuel":40.5,"wt":139,"seat":795,"trunk":25,"abs":true,"tcs":true,"cbs":false,"msrp":125800,"live":126800,"liveName":"KYMCO 光陽 G7 -2026年新車","n":1,"anom":null,"src":"地球黃金線 13吋白牌比較(馬力為油電綜效);定價 12.58 萬","g":"B","gn":"車媒報導","hist":[["2026-12-16",126800],["2026-12-17",126800]]},{"b":"KYMCO","m":"X-Town ST 250","cc":246.3,"cls":"151-250cc","type":"速克達","ed":false,"hp":23,"tq":2.36,"fuel":30.9,"wt":183,"seat":770,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":null,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 13吋白牌比較","g":"B","gn":"車媒報導","hist":[]},{"b":"PGO","m":"TIG 170 DC Line","cc":169.5,"cls":"151-250cc","type":"速克達","ed":false,"hp":17.8,"tq":1.61,"fuel":38.4,"wt":135,"seat":795,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":null,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 12吋運動速克達比較","g":"B","gn":"車媒報導","hist":[]},{"b":"AEON","m":"STR 250","cc":245.1,"cls":"151-250cc","type":"速克達","ed":false,"hp":24.4,"tq":2.31,"fuel":31.6,"wt":149,"seat":785,"trunk":32,"abs":true,"tcs":false,"cbs":false,"msrp":129800,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 13吋白牌比較;定價為 2026/11 升級版","g":"B","gn":"車媒報導","hist":[]},{"b":"AEON","m":"Brera X 250","cc":245.1,"cls":"151-250cc","type":"速克達","ed":false,"hp":24.4,"tq":2.31,"fuel":29,"wt":156,"seat":790,"trunk":null,"abs":true,"tcs":false,"cbs":false,"msrp":null,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 13吋白牌比較","g":"B","gn":"車媒報導","hist":[]},{"b":"YAMAHA","m":"XMAX 300","cc":292,"cls":"251-550cc(黃牌)","type":"速克達","ed":false,"hp":28,"tq":2.9,"fuel":null,"wt":null,"seat":null,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":238000,"live":null,"liveName":"","n":0,"anom":null,"src":"TVBS 新聞 2025/07 國產版上市(馬力扭力、建議售價 238,000);ABS/TCS 依地球黃金線","g":"B","gn":"車媒報導","hist":[]},{"b":"YAMAHA","m":"TMAX 560","cc":562,"cls":"550cc以上(紅牌)","type":"速克達","ed":false,"hp":47.6,"tq":5.6,"fuel":null,"wt":null,"seat":null,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":550000,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線(2024 年式 TMAX 建議售價 55 萬;Tech Max 58 萬);uptogo 2025 年式(馬力 47.6PS、扭力 5.6kgm、ABS+TCS)","g":"C","gn":"馬力扭力為 2025 年式網路整理","hist":[]},{"b":"HONDA","m":"Forza 750","cc":745,"cls":"550cc以上(紅牌)","type":"速克達","ed":false,"hp":57.8,"tq":7,"fuel":null,"wt":236,"seat":790,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":478000,"live":null,"liveName":"","n":0,"anom":null,"src":"國王車訊 2026 年式(售價 478,000、馬力扭力、裝備重量、座高);TCS 同 X-ADV 引擎平台(國王車訊);DCT 自排變速,非 CVT","g":"C","gn":"TCS 依同平台 X-ADV 推定","hist":[]},{"b":"HONDA","m":"X-ADV","cc":745,"cls":"550cc以上(紅牌)","type":"速克達","ed":false,"hp":57.8,"tq":7,"fuel":null,"wt":237,"seat":820,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":508000,"live":null,"liveName":"","n":0,"anom":null,"src":"國王車訊 2026 年式(售價 508,000、馬力扭力、裝備重量 237kg、座高 820mm、3+1 段 TC);DCT 自排變速,跨界休旅","g":"A","gn":"原廠 2026 年式規格表(國王車訊轉載)","hist":[]},{"b":"KYMCO","m":"CV3(三輪)","cc":550.4,"cls":"550cc以上(紅牌)","type":"速克達","ed":false,"hp":51,"tq":5.3,"fuel":null,"wt":null,"seat":null,"trunk":null,"abs":false,"tcs":false,"cbs":false,"msrp":428000,"live":null,"liveName":"","n":0,"anom":null,"src":"TVBS 試駕 2022(定價 42.8 萬、馬力 51ps、扭力 5.3kgm);三輪重型速克達;ABS 未查到明文,故未計","g":"C","gn":"2022 年資料;ABS 查不到","hist":[]},{"b":"SYM","m":"Joymax Z+ 300","cc":278.3,"cls":"251-550cc(黃牌)","type":"速克達","ed":false,"hp":26,"tq":2.7,"fuel":28.7,"wt":null,"seat":770,"trunk":48,"abs":true,"tcs":true,"cbs":false,"msrp":178000,"live":null,"liveName":"","n":0,"anom":null,"src":"鏡週刊 2023 黃牌車整理(馬力、扭力、能源局油耗、座高、車廂 48L、售價 17.8 萬)","g":"C","gn":"2023 年資料","hist":[]},{"b":"SYM","m":"Maxsym TL 508","cc":508,"cls":"251-550cc(黃牌)","type":"速克達","ed":false,"hp":45.6,"tq":5.09,"fuel":null,"wt":null,"seat":null,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":328000,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 2022 改款(馬力扭力、建議售價 32.8 萬起);國王車訊(標配 ABS+TCS)","g":"C","gn":"2022 年資料","hist":[]},{"b":"SYM","m":"TTLBT 508","cc":508,"cls":"251-550cc(黃牌)","type":"速克達","ed":false,"hp":45.6,"tq":5.1,"fuel":null,"wt":null,"seat":null,"trunk":54,"abs":true,"tcs":false,"cbs":false,"msrp":null,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 2026 黃金機車大賞「最佳黃牌速可達」入圍整理","g":"B","gn":"車媒報導","hist":[]},{"b":"KYMCO","m":"AK 550 Premium","cc":550.4,"cls":"550cc以上(紅牌)","type":"速克達","ed":false,"hp":51,"tq":5.3,"fuel":21.8,"wt":238,"seat":785,"trunk":33.15,"abs":true,"tcs":true,"cbs":false,"msrp":376000,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 2022(馬力扭力、能源局油耗、座高、建議售價 37.6 萬);NOWnews(車廂 33.15L、TCS);paultan 馬來西亞版(車重)","g":"C","gn":"車重是馬來西亞版;其他為 2022 年資料","hist":[]},{"b":"KYMCO","m":"Xciting VS 400","cc":399.6,"cls":"251-550cc(黃牌)","type":"速克達","ed":false,"hp":34,"tq":3.83,"fuel":null,"wt":null,"seat":null,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":null,"live":208000,"liveName":"KYMCO光陽機車 X CITING VS 400-2026年車","n":1,"anom":null,"src":"鏡週刊 2023 黃牌車整理","g":"C","gn":"2023 年資料","hist":[["2026-12-16",208000],["2026-12-17",208000]]},{"b":"KYMCO","m":"Xciting X350","cc":321,"cls":"251-550cc(黃牌)","type":"速克達","ed":false,"hp":28,"tq":null,"fuel":null,"wt":null,"seat":null,"trunk":null,"abs":true,"tcs":false,"cbs":false,"msrp":null,"live":198000,"liveName":"KYMCO光陽機車 Xciting X350-2026年車","n":1,"anom":null,"src":"地球黃金線 2026 黃金機車大賞「最佳黃牌速可達」入圍整理(排氣量依同引擎 X-Town S 350 報導的 321cc)","g":"C","gn":"排氣量借同引擎車款的報導","hist":[["2026-12-16",198000],["2026-12-17",198000]]},{"b":"AEON","m":"STR X 300","cc":278.3,"cls":"251-550cc(黃牌)","type":"速克達","ed":false,"hp":26.5,"tq":2.65,"fuel":null,"wt":null,"seat":null,"trunk":31,"abs":true,"tcs":true,"cbs":false,"msrp":156800,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 2026/07 上市(建議售價 156,800);工商時報(馬力扭力、車廂 31L、ABS+TCS)","g":"B","gn":"車媒報導","hist":[]},{"b":"AEON","m":"STR 300 GT","cc":278,"cls":"251-550cc(黃牌)","type":"速克達","ed":false,"hp":25.2,"tq":2.49,"fuel":null,"wt":null,"seat":null,"trunk":null,"abs":true,"tcs":false,"cbs":false,"msrp":null,"live":null,"liveName":"","n":0,"anom":null,"src":"地球黃金線 2026 黃金機車大賞「最佳黃牌速可達」入圍整理","g":"B","gn":"車媒報導","hist":[]},{"b":"HONDA","m":"Forza 350","cc":330,"cls":"251-550cc(黃牌)","type":"速克達","ed":false,"hp":29,"tq":3.26,"fuel":null,"wt":186,"seat":780,"trunk":48,"abs":true,"tcs":true,"cbs":false,"msrp":258000,"live":null,"liveName":"","n":0,"anom":null,"src":"國王車訊 2026 年式(售價 258,000、座高、裝備重量);地球黃金線(車廂 48L、ABS/TCS)","g":"B","gn":"車媒報導","hist":[]},{"b":"HONDA","m":"ADV350","cc":330,"cls":"251-550cc(黃牌)","type":"速克達","ed":false,"hp":28.97,"tq":3.3,"fuel":null,"wt":186,"seat":795,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":278000,"live":null,"liveName":"","n":0,"anom":null,"src":"國王車訊 2026 年式(售價 278,000、座高、裝備重量);Honda 英國官網(HSTC 循跡)","g":"C","gn":"TCS 依 Honda 英國官網","hist":[]},{"b":"VESPA","m":"GTS 300","cc":278,"cls":"251-550cc(黃牌)","type":"速克達","ed":false,"hp":22.43,"tq":2.55,"fuel":null,"wt":null,"seat":790,"trunk":null,"abs":true,"tcs":true,"cbs":false,"msrp":309000,"live":null,"liveName":"","n":0,"anom":null,"src":"鏡週刊 2023(馬力扭力、座高、Classic 售價 30.9 萬、ABS+ASR 循跡)","g":"C","gn":"2023 年資料","hist":[]}]; const META = {"gen":"2026/12/17 07:28","priceTime":"2026/12/17 07:27","liveN":37,"total":60,"fetchFail":0,"lastOk":"2026/12/17 07:27(抓到 37 款)","specDate":"2026/12/16","ver":"2026-12-16-B"};</script>
+<script>
+(function () {
+const CLS = ['全部', '110-124cc', '125cc', '126-150cc', '151-250cc', '251-550cc(黃牌)', '550cc以上(紅牌)'];
+const TYPES = ['全部', '純油', '油電(電驅)'];
+const st = { cls: '全部', type: '全部', brand: '全部', q: '', sortK: 'cp', sortDir: -1, w: { hp: 30, fuel: 30, trunk: 20, safe: 20 }, km: 600, oil: 32.7 };
+const cmp = new Set();
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => n == null ? '—' : Number(n).toLocaleString();
+const BRAND_NAME = { SYM: '三陽', KYMCO: '光陽', YAMAHA: '山葉', SUZUKI: '台鈴', PGO: 'PGO', AEON: '宏佳騰', HONDA: 'Honda', VESPA: 'Vespa' };
+
+DATA.forEach(d => { d.price = d.live != null ? d.live : (d.msrp != null ? d.msrp : null); d.pSrc = d.live != null ? 'live' : (d.msrp != null ? 'msrp' : 'none'); d.safe = d.abs ? (60 + (d.tcs ? 40 : 0)) : (d.tcs ? 40 : (d.cbs ? 20 : 0)); });
+// 各級距自己的最大值(大羊馬力不會把小車壓低)
+const MAXC = {}; DATA.forEach(d => { const m = MAXC[d.cls] = MAXC[d.cls] || { hp: 0, fuel: 0, trunk: 0 }; m.hp = Math.max(m.hp, d.hp || 0); m.fuel = Math.max(m.fuel, d.fuel || 0); m.trunk = Math.max(m.trunk, d.trunk || 0); });
+
+function scoreOf(d) {
+  const MX = MAXC[d.cls];
+  const parts = [['hp', d.hp != null ? d.hp / MX.hp * 100 : null], ['fuel', d.fuel != null ? d.fuel / MX.fuel * 100 : null], ['trunk', d.trunk != null ? d.trunk / MX.trunk * 100 : null], ['safe', d.safe]];
+  let sw = 0, s = 0, miss = [];
+  parts.forEach(([k, v]) => { const w = st.w[k]; if (w <= 0) return; if (v == null) { miss.push(k); return; } sw += w; s += w * v; });
+  return { score: sw > 0 ? s / sw : null, miss: miss };
+}
+function cpOf(d, sc) { return (sc != null && d.price) ? sc / (d.price / 10000) : null; }
+const MISS_NAME = { hp: '馬力', fuel: '油耗', trunk: '車廂', safe: '安全' };
+// 【12-16】年度油錢 = 每月公里 × 12 ÷ 油耗 × 油價(能源署測試油耗,實際通常較耗油)
+function fuelCost(d) { return (d.fuel && st.km > 0 && st.oil > 0) ? Math.round(st.km * 12 / d.fuel * st.oil) : null; }
+const GRADE_NAME = { A: '原廠或能源署', B: '車媒報導', C: '含推估/海外/舊年份' };
+function gradeTag(d) { return d.g ? `<span class="tag t-g${esc(d.g)}" title="${esc(d.g)} 級:${esc(GRADE_NAME[d.g] || '')};${esc(d.gn || '')}">資料${esc(d.g)}</span>` : ''; }
+// 【12-16】價格歷史:歷史最低與這次差多少(只算即時價紀錄)
+function histInfo(d) {
+  const h = d.hist || []; if (h.length < 2) return null;
+  let lo = h[0]; h.forEach(x => { if (x[1] < lo[1]) lo = x; });
+  const cur = d.live != null ? d.live : null;
+  return { low: lo[1], day: lo[0], n: h.length, first: h[0][0], diff: (cur != null && lo[1] > 0) ? Math.round((cur - lo[1]) / lo[1] * 1000) / 10 : null };
+}
+
+function filtered() {
+  return DATA.filter(d => (st.cls === '全部' || d.cls === st.cls) &&
+    (st.type === '全部' || (st.type === '油電(電驅)' ? d.ed : !d.ed)) &&
+    (st.brand === '全部' || d.b === st.brand) &&
+    (!st.q || (d.b + ' ' + (BRAND_NAME[d.b] || '') + ' ' + d.m).toLowerCase().includes(st.q.toLowerCase())));
+}
+function enrich(list) { return list.map(d => { const s = scoreOf(d); return Object.assign(d, { score: s.score, miss: s.miss, cp: cpOf(d, s.score) }); }); }
+
+function priceHtml(d) {
+  if (d.anom) return `<span class="tag t-anom" title="這次 ${fmt(d.anom.Now)}、上次 ${fmt(d.anom.Last)}">⚠️價格異常</span>` + (d.msrp ? `<br>$${fmt(d.msrp)}<span class="tag t-msrp">建議售價</span>` : '');
+  if (d.pSrc === 'live') return `$${fmt(d.live)}<span class="tag t-live" title="${esc(d.liveName)}">即時·${d.n}筆</span>` + (d.msrp ? `<br><span class="muted">建議 $${fmt(d.msrp)}</span>` : '');
+  if (d.pSrc === 'msrp') return `$${fmt(d.msrp)}<span class="tag t-msrp">建議售價</span>`;
+  return '<span class="tag t-none">暫無報價</span>';
+}
+function safeHtml(d) { return d.abs ? `<span class="tag t-abs">ABS</span>${d.tcs ? '<span class="tag t-abs">TCS</span>' : ''}` : (d.tcs ? '<span class="tag t-abs">TCS</span>' : (d.cbs ? '<span class="tag t-none">CBS</span>' : '<span class="muted">—</span>')); }
+function nameHtml(d) {
+  return `<b>${esc(d.m)}</b> <span class="muted">${esc(BRAND_NAME[d.b] || d.b)}</span><br>` + (d.ed ? '<span class="tag t-ed">油電</span>' : '') + (d.cc > 250 ? `<span class="tag t-gear">${d.cc > 550 ? '紅牌' : '黃牌'}</span>` : '') + gradeTag(d) + (d.miss && d.miss.length ? `<span class="tag t-inc" title="缺:${d.miss.map(k => MISS_NAME[k]).join('、')}">資料不完整</span>` : '') + `<div class="muted" title="${esc(d.src)}">來源:${esc(d.src.length > 26 ? d.src.slice(0, 26) + '…' : d.src)}</div>`;
+}
+function spark(d) {
+  const h = d.hist || []; if (h.length < 2) return '<span class="muted">累積中</span>';
+  const ps = h.map(x => x[1]), mn = Math.min(...ps), mx = Math.max(...ps), W = 70, H = 22;
+  const pts = ps.map((p, i) => `${(i / (ps.length - 1) * W).toFixed(1)},${(mx === mn ? H / 2 : H - (p - mn) / (mx - mn) * H).toFixed(1)}`).join(' ');
+  const up = ps[ps.length - 1] > ps[0];
+  const hi = histInfo(d);
+  return `<svg class="spark" width="${W}" height="${H}"><polyline fill="none" stroke="${up ? '#ff6b6b' : '#3ddc97'}" stroke-width="1.6" points="${pts}"/></svg>` + (hi ? `<div class="muted" style="font-size:11px">最低 $${fmt(hi.low)}(${esc(String(hi.day).slice(5))})${hi.diff != null ? (hi.diff > 0 ? `<br>這次高 ${hi.diff}%` : '<br>這次是最低') : ''}</div>` : '');
+}
+
+function render() {
+  const list = enrich(filtered());
+  const key = st.sortK, dir = st.sortDir;
+  const val = d => key === 'm' ? d.m : key === 'cc' ? d.cc : key === 'price' ? d.price : key === 'rank' ? d.cp : d[key];
+  list.sort((a, b) => { const va = val(a), vb = val(b); if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1; return (va > vb ? 1 : va < vb ? -1 : 0) * dir; });
+  const cpRank = list.filter(d => d.cp != null).slice().sort((a, b) => b.cp - a.cp);
+  $('cnt').textContent = `(${list.length} 款)`;
+  $('tb').innerHTML = list.map(d => {
+    const r = cpRank.indexOf(d);
+    return `<tr><td>${r >= 0 ? r + 1 : '—'}</td><td>${nameHtml(d)}</td><td>${esc(d.cls)}<br><span class="muted">${d.cc}cc</span></td><td>${d.hp != null ? d.hp + ' ps' : '—'}</td><td class="hideM">${d.tq != null ? d.tq + ' kgm' : '—'}</td><td>${d.fuel != null ? d.fuel + ' km/L' : '—'}</td><td class="hideM">${d.wt != null ? d.wt + ' kg' : '—'}</td><td class="hideM">${d.seat != null ? d.seat + ' mm' : '—'}</td><td>${d.trunk != null ? d.trunk + ' L' : '—'}</td><td>${safeHtml(d)}</td><td>${priceHtml(d)}</td><td>${d.score != null ? d.score.toFixed(1) : '—'}</td><td class="cp">${d.cp != null ? d.cp.toFixed(1) : '—'}</td><td class="hideM">${spark(d)}</td><td><input type="checkbox" data-m="${esc(d.m)}" ${cmp.has(d.m) ? 'checked' : ''}></td></tr>`;
+  }).join('') || '<tr><td colspan="15" class="muted">沒有符合的車款</td></tr>';
+  document.querySelectorAll('#tb input[type=checkbox]').forEach(cb => cb.onchange = () => { if (cb.checked) { if (cmp.size >= 4) { cb.checked = false; alertMsg('最多比較 4 款'); return; } cmp.add(cb.dataset.m); } else cmp.delete(cb.dataset.m); updCmp(); });
+  renderKings(list); renderRecs(); renderFuel();
+  const tw = st.w.hp + st.w.fuel + st.w.trunk + st.w.safe;
+  ['Hp', 'Fuel', 'Trunk', 'Safe'].forEach(k => { $('v' + k).textContent = (tw ? Math.round(st.w[k.toLowerCase()] / tw * 100) : 0) + '%'; });
+  $('wNote').textContent = tw ? '目前比例:馬力 ' + Math.round(st.w.hp / tw * 100) + '%、油耗 ' + Math.round(st.w.fuel / tw * 100) + '%、車廂 ' + Math.round(st.w.trunk / tw * 100) + '%、安全 ' + Math.round(st.w.safe / tw * 100) + '%' : '⚠️ 四個比例都是 0,無法計算';
+}
+function alertMsg(t) { $('cmpMsg').textContent = t; $('cmpBar').style.display = 'flex'; }
+
+function renderKings(list) {
+  const pick = (arr, f, better) => arr.filter(d => f(d) != null).sort((a, b) => better(f(a), f(b)))[0];
+  const desc = (a, b) => b - a, asc = (a, b) => a - b;
+  const items = [
+    ['🐎 馬力之王', pick(list, d => d.hp, desc), d => d.hp + ' ps' + (d.tq ? '、' + d.tq + ' kgm' : '')],
+    ['⛽ 省油之王', pick(list, d => d.fuel, desc), d => d.fuel + ' km/L(能源署測試值)'],
+    ['📦 車廂之王', pick(list, d => d.trunk, desc), d => d.trunk + ' 公升'],
+    ['🪶 最輕之王', pick(list, d => d.wt, asc), d => d.wt + ' kg' + (d.seat ? '、座高 ' + d.seat + ' mm' : '')],
+    ['💰 CP 值之王', pick(list.filter(d => !(d.miss && d.miss.length)), d => d.cp, desc), d => 'CP ' + d.cp.toFixed(1) + '(資料完整的車款中)、' + (d.pSrc === 'live' ? '即時價' : '建議售價') + ' $' + fmt(d.price)]
+  ];
+  $('kings').innerHTML = items.map(([t, d, v]) => `<div class="king"><div class="t">${t}</div>${d ? `<div class="n">${esc(d.m)}</div><div class="v">${esc(BRAND_NAME[d.b] || d.b)}・${esc(d.cls)}・${v(d)}</div>` : '<div class="v">目前篩選沒有資料</div>'}</div>`).join('') + '<div class="muted" style="grid-column:1/-1">各項之王依目前的級距/車種/品牌/搜尋篩選;CP 值之王只看資料完整的車款。</div>';
+}
+
+function renderRecs() {
+  const [lo, hi] = $('selBudget').value.split('-').map(Number), use = $('selUse').value;
+  let pool = enrich(DATA.filter(d => d.live != null && d.live >= lo && d.live <= hi && (st.cls === '全部' || d.cls === st.cls) && (st.type === '全部' || (st.type === '油電(電驅)' ? d.ed : !d.ed))));
+  let top = [], why;
+  if (use === 'fuel') { top = pool.filter(d => d.fuel != null).sort((a, b) => b.fuel - a.fuel); why = d => `油耗 ${d.fuel} km/L(能源署測試值)` + (d.ed ? ',有油電/電驅輔助' : '') + (d.trunk ? `,車廂 ${d.trunk} L` : ''); }
+  if (use === 'cargo') { top = pool.filter(d => d.trunk != null && d.trunk >= 28 && d.hp != null && d.hp >= 9.5).sort((a, b) => (b.trunk - a.trunk) || (b.hp - a.hp)); why = d => `車廂 ${d.trunk} L、馬力 ${d.hp} ps` + (d.wt ? `、車重 ${d.wt} kg` : '') + (d.cc > 126 ? `,${d.cc}cc 雙載上坡比較不吃力` : ''); }
+  if (use === 'easy') { top = pool.filter(d => d.wt != null && d.wt <= 110 && (d.seat == null || d.seat <= 760)).sort((a, b) => ((a.seat == null) - (b.seat == null)) || (a.wt - b.wt)); why = d => `車重 ${d.wt} kg` + (d.seat != null ? `、座高 ${d.seat} mm` : '(座高查不到,請到車行實際跨坐)') + (d.cbs ? ',有連動煞車' : '') + (d.abs ? ',有 ABS' : ''); }
+  if (use === 'perf') { top = pool.filter(d => d.abs && d.hp != null).sort((a, b) => (b.hp - a.hp) || (b.tcs - a.tcs)); why = d => `馬力 ${d.hp} ps` + (d.tq ? `、扭力 ${d.tq} kgm` : '') + `,ABS${d.tcs ? '+TCS' : ''}` + (d.cc > 250 ? `,${d.cc > 550 ? '紅牌' : '黃牌'}大羊(要重機駕照)` : ''); }
+  if (use === 'safe') { top = pool.filter(d => d.safe > 0).sort((a, b) => (b.safe - a.safe) || ((a.miss ? a.miss.length : 0) - (b.miss ? b.miss.length : 0)) || (a.live - b.live)); why = d => `安全配備 ${d.abs ? 'ABS' : ''}${d.abs && d.tcs ? '+' : ''}${d.tcs ? 'TCS 循跡' : ''}${!d.abs && !d.tcs && d.cbs ? 'CBS 連動煞車' : ''}(安全分 ${d.safe})` + (d.wt ? `,車重 ${d.wt} kg` : ''); }
+  top = top.slice(0, 3);
+  $('recs').innerHTML = top.length ? top.map((d, i) => `<div class="rec"><div class="rk">第 ${i + 1} 名</div><div class="rn">${esc(d.m)} <span class="muted">${esc(BRAND_NAME[d.b] || d.b)}</span></div><div class="why">💲 即時價 $${fmt(d.live)}(Yahoo ${d.n} 筆中最低)<br>✅ ${why(d)}${fuelCost(d) != null ? `<br>⛽ 年油錢約 $${fmt(fuelCost(d))}` : ''}<br>${esc(d.cls)}・CP ${d.cp != null ? d.cp.toFixed(1) : '—'}${d.miss && d.miss.length ? '・<span style="color:#ff9b9b">資料不完整</span>' : ''}</div></div>`).join('')
+    : `<div class="muted">這個預算與用途沒有符合的車款${META.liveN === 0 ? '(這次沒抓到任何即時價,所以沒有推薦)' : ''},可以放寬預算或級距。</div>`;
+}
+
+function renderFuel() {
+  const list = enrich(filtered()).filter(d => fuelCost(d) != null).sort((a, b) => fuelCost(a) - fuelCost(b));
+  $('fuelNote').textContent = st.km > 0 && st.oil > 0 ? `每月 ${fmt(st.km)} 公里、油價 ${st.oil} 元/公升 → 一年約 ${fmt(st.km * 12)} 公里` : '請填每月公里數與油價';
+  const top = list.slice(0, 5), bot = list.length > 5 ? list[list.length - 1] : null;
+  $('fuelList').innerHTML = top.length ? top.map((d, i) => `<div class="king"><div class="t">第 ${i + 1} 省</div><div class="n">${esc(d.m)}</div><div class="v">${esc(BRAND_NAME[d.b] || d.b)}・${esc(d.cls)}・${d.fuel} km/L<br>一年油錢約 <b>$${fmt(fuelCost(d))}</b></div></div>`).join('') + (bot ? `<div class="muted" style="grid-column:1/-1">目前篩選中最耗油:${esc(bot.m)}(${bot.fuel} km/L)一年約 $${fmt(fuelCost(bot))},比第 1 名多 $${fmt(fuelCost(bot) - fuelCost(top[0]))}</div>` : '') : '<div class="muted">目前篩選沒有油耗資料的車款</div>';
+}
+function updCmp() { $('cmpBar').style.display = cmp.size ? 'flex' : 'none'; $('cmpMsg').textContent = `已選 ${cmp.size} 款${cmp.size < 2 ? '(至少 2 款)' : ''}`; }
+window.clearCmp = function () { cmp.clear(); updCmp(); closeCmp(); render(); };
+window.closeCmp = function () { $('cmpPanel').style.display = 'none'; };
+window.openCmp = function () {
+  if (cmp.size < 2) { alertMsg('請至少勾選 2 款'); return; }
+  const ds = enrich(DATA.filter(d => cmp.has(d.m)));
+  const rows = [['品牌', d => esc(BRAND_NAME[d.b] || d.b)], ['級距/cc', d => esc(d.cls) + ' / ' + d.cc], ['動力', d => (d.ed ? '油電(電驅)' : '純油') + (d.cc > 250 ? (d.cc > 550 ? '・紅牌' : '・黃牌') : '')], ['馬力', d => d.hp != null ? d.hp + ' ps' : '—'], ['扭力', d => d.tq != null ? d.tq + ' kgm' : '—'], ['油耗', d => d.fuel != null ? d.fuel + ' km/L' : '—'], ['車重', d => d.wt != null ? d.wt + ' kg' : '—'], ['座高', d => d.seat != null ? d.seat + ' mm' : '—'], ['車廂', d => d.trunk != null ? d.trunk + ' L' : '—'], ['安全', safeHtml], ['價格', priceHtml], ['綜合分', d => d.score != null ? d.score.toFixed(1) : '—'], ['CP 值', d => d.cp != null ? d.cp.toFixed(1) : '—'], ['年油錢', d => fuelCost(d) != null ? '$' + fmt(fuelCost(d)) : '—'], ['價格歷史', d => { const hi = histInfo(d); return hi ? `最低 $${fmt(hi.low)}(${esc(hi.day)})${hi.diff != null ? (hi.diff > 0 ? `,這次高 ${hi.diff}%` : ',這次是最低') : ''}` : '<span class="muted">紀錄累積中</span>'; }], ['資料可信度', d => gradeTag(d) + ' <span class="muted">' + esc(d.gn || '') + '</span>'], ['資料來源', d => '<span class="muted">' + esc(d.src) + '</span>']];
+  // 【12-16】每列最好的數值標綠色(數值越大越好或越小越好)
+  const BEST = { '馬力': [d => d.hp, 1], '扭力': [d => d.tq, 1], '油耗': [d => d.fuel, 1], '車重': [d => d.wt, -1], '車廂': [d => d.trunk, 1], '安全': [d => d.safe, 1], '價格': [d => d.price, -1], '綜合分': [d => d.score, 1], 'CP 值': [d => d.cp, 1], '年油錢': [d => fuelCost(d), -1] };
+  const bestOf = n => { const b = BEST[n]; if (!b) return null; const vs = ds.map(b[0]).filter(v => v != null); if (vs.length < 2) return null; const m = b[1] > 0 ? Math.max(...vs) : Math.min(...vs); return vs.every(v => v === m) ? null : m; };
+  $('cmpBody').innerHTML = '<table><tr><th></th>' + ds.map(d => `<th>${esc(d.m)}</th>`).join('') + '</tr>' + rows.map(([n, f]) => { const bm = bestOf(n); return `<tr><td class="muted">${n}</td>${ds.map(d => `<td${bm != null && BEST[n][0](d) === bm ? ' class="best"' : ''}>${f(d)}</td>`).join('')}</tr>`; }).join('')  + '</table><div class="muted" style="margin-top:6px">綠色 = 這幾款裡該項最好(馬力、油耗、車廂越大越好;車重、價格、年油錢越小越好);座高看個人身材,不標</div>';
+  $('cmpPanel').style.display = 'block'; $('cmpPanel').scrollIntoView({ behavior: 'smooth' });
+};
+
+function renderDataInfo() {
+  const none = DATA.filter(d => d.live == null && !d.anom).map(d => d.m);
+  const anom = DATA.filter(d => d.anom);
+  const inc = DATA.filter(d => d.hp == null || d.fuel == null).map(d => d.m);
+  const L = [];
+  L.push(`🗓 報表產生:<b>${META.gen}</b>;規格整理日期:<b>${META.specDate}</b>(規格是內建資料,新車或改款要等程式更新)`);
+  L.push(META.liveN > 0 ? `⏱ 上次成功抓價:<b>本次 ${META.priceTime}</b>` : `<span style="color:#ffab5c">⏱ 這次 Yahoo購物中心 一款都沒抓到價格,上次成功:<b>${esc(META.lastOk || '沒有紀錄')}</b>;下面的價格只剩建議售價,購買前請到車行確認</span>`);
+  L.push(`💲 即時價:${META.total} 款中抓到 <b>${META.liveN}</b> 款(Yahoo購物中心 搜尋,取符合車款名稱的最低售價;連線失敗 ${META.fetchFail} 次)。網購價常含贈品、不含牌險,實際成交價請以車行為準`);
+  if (none.length) L.push(`🙈 這次沒有即時價(改用建議售價或暫無報價)${none.length} 款:${esc(none.join('、'))}`);
+  L.push(anom.length ? `<span style="color:#ffab5c">⚠️ 價格異常(跟上次差超過 40%,這次不採用、不進推薦、不寫進價格紀錄):${anom.map(d => `${esc(d.m)} 這次 $${fmt(d.anom.Now)}、上次(${esc(d.anom.Day)})$${fmt(d.anom.Last)},差 ${d.anom.Pct > 0 ? '+' : ''}${d.anom.Pct}%`).join(';')}</span>` : `✅ 異常價格檢查:沒有跟上次差超過 40% 的價格;同車款 3 筆以上報價時,低於中位數 7 成的不採用`);
+  L.push(`📊 規格來源:原廠公布數字與車媒體(主要是《地球黃金線》規格整理、能源署油耗測試值);每款的來源在車款名稱下方。缺馬力或油耗的 ${inc.length} 款:${esc(inc.join('、') || '無')}`);
+  const gc = { A: 0, B: 0, C: 0 }; DATA.forEach(d => { if (gc[d.g] != null) gc[d.g]++; });
+  const cl = DATA.filter(d => d.g === 'C');
+  L.push(`🏷 資料可信度:<b>A 級</b>(原廠規格表或能源署數字)${gc.A} 款、<b>B 級</b>(車媒報導的當年份台灣版)${gc.B} 款、<b>C 級</b>(有推估、海外版、舊年份資料或優惠價)${gc.C} 款` + (cl.length ? `;C 級:${cl.map(d => `${esc(d.m)}(${esc(d.gn)})`).join('、')}` : ''));
+  L.push('🔢 綜合分數與推薦是程式依規則計算,不是專家評分;推薦只挑這次有即時價的車款');
+  $('dataInfo').innerHTML = L.join('<br>');
+  if (META.liveN === 0) $('topWarn').innerHTML = '<div class="warn">⚠️ 這次沒有抓到任何即時價,推薦區不會有結果;價格欄只剩建議售價。可能是 Yahoo購物中心 暫時連不上,晚點再跑一次。</div>';
+  $('footer').innerHTML = `機車效能與CP值報表・程式版本 ${esc(META.ver)}・規格整理 ${esc(META.specDate)}・價格擷取 ${esc(META.priceTime)}<br>本報表僅供參考,不構成購買建議;規格與價格以原廠及車行公告為準。`;
+}
+
+function init() {
+  $('segCls').innerHTML = CLS.map(c => `<button data-v="${c}" class="${c === st.cls ? 'on' : ''}">${c}</button>`).join('');
+  $('segType').innerHTML = TYPES.map(c => `<button data-v="${c}" class="${c === st.type ? 'on' : ''}">${c}</button>`).join('');
+  const brands = [...new Set(DATA.map(d => d.b))];
+  $('selBrand').innerHTML = '<option value="全部">全部品牌</option>' + brands.map(b => `<option value="${b}">${esc(BRAND_NAME[b] || b)}</option>`).join('');
+  document.querySelectorAll('#segCls button').forEach(b => b.onclick = () => { st.cls = b.dataset.v; document.querySelectorAll('#segCls button').forEach(x => x.classList.toggle('on', x === b)); render(); });
+  document.querySelectorAll('#segType button').forEach(b => b.onclick = () => { st.type = b.dataset.v; document.querySelectorAll('#segType button').forEach(x => x.classList.toggle('on', x === b)); render(); });
+  $('selBrand').onchange = e => { st.brand = e.target.value; render(); };
+  $('q').oninput = e => { st.q = e.target.value.trim(); render(); };
+  [['wHp', 'hp'], ['wFuel', 'fuel'], ['wTrunk', 'trunk'], ['wSafe', 'safe']].forEach(([id, k]) => { $(id).oninput = e => { st.w[k] = Number(e.target.value); render(); }; });
+  $('btnReset').onclick = () => { st.w = { hp: 30, fuel: 30, trunk: 20, safe: 20 }; $('wHp').value = 30; $('wFuel').value = 30; $('wTrunk').value = 20; $('wSafe').value = 20; render(); };
+  $('selBudget').onchange = renderRecs; $('selUse').onchange = renderRecs;
+  $('inKm').oninput = e => { st.km = Number(e.target.value) || 0; renderFuel(); renderRecs(); }; $('inOil').oninput = e => { st.oil = Number(e.target.value) || 0; renderFuel(); renderRecs(); };
+  document.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; if (st.sortK === k) st.sortDir *= -1; else { st.sortK = k; st.sortDir = (k === 'm' || k === 'price' || k === 'wt' || k === 'seat') ? 1 : -1; } render(); });
+  renderDataInfo(); render();
+}
+init();
+})();
+</script>
+<button type="button" onclick="twShare()" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;border:0;padding:10px 14px;border-radius:20px;font:15px sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)">📤 分享</button>
+<script>function twShare(){var u=location.href.split('#')[0].split('?')[0];var t=document.title||'景淵報表';
+if(navigator.share){navigator.share({title:t,text:t+'',url:u}).catch(function(){});return;}
+var ok=function(){alert('已複製連結,可以貼到 LINE 傳給朋友');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('長按複製這個連結',u);});}else{window.prompt('長按複製這個連結',u);}}</script><a href="index.html" onclick="location.href='index.html?v='+Date.now();return false;" style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;padding:10px 14px;border-radius:20px;font:15px sans-serif;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回目錄</a></body></html>
+

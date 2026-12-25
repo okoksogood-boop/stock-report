@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 模型比較圖</title>
+<meta name="claude:search" content="互動式 AI 模型選擇工具:散佈圖比較 12 個模型系列、48 個推理等級的每任務成本、能力分數與速度,含可旋轉的 3D 圖,並自動推薦每 $1 分數最高、最高能力、最低成本與均衡選擇。可任選兩個模型對比、看同系列各推理等級的升級效益、用每月預算與任務量試算月成本,並依公司、系列、等級篩選。深色介面、繪圖標註工具列、全繁體中文操作。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111a2b;--line:#1e2a40;--ink:#e6ecf5;--mut:#8b98ad;--acc:#3b82f6;--warn:#f59e42;--good:#6ee7a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+h2{font-size:22px;line-height:1.2;margin:36px 0 6px}
+.note{color:var(--mut);font-size:13px;margin:0 0 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(/[▲▼]/g,'').trim()||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(26px,4.2vw,40px);line-height:1.1;margin:0 0 6px;font-weight:700}
+.sub{color:var(--mut);margin:0 0 16px;max-width:75ch}
+.est{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--warn);color:var(--warn);margin-inline-start:6px;vertical-align:2px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-bottom:16px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:start;display:flex;flex-direction:column;gap:2px}
+.rc:hover{border-color:#2f4466}
+.rc small{color:var(--mut);font-size:13px}
+.rc b{font-size:18px;line-height:1.25}
+.rc .k{font-variant-numeric:tabular-nums;color:#c9d3e3;font-size:14px}
+.rc p{margin:4px 0 0;color:var(--mut);font-size:13px;line-height:1.45}
+</style>
+<main>
+<h1 id="h1"></h1>
+<p class="sub">6 家公司、12 個系列、48 個推理等級的成本、能力與速度。數字來自 <a href="https://artificialanalysis.ai/providers/anthropic" style="color:#8fc7ff">Artificial Analysis</a> 的 Intelligence Index v5.1,2026-12-22～23 的頁面。</p>
+<div class="recs" id="recs"></div>
+
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sp{flex:1}
+.tabs button{min-height:40px;padding:6px 14px;border-radius:8px;border:0;background:transparent;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:#1c2b45;color:var(--ink)}
+.tabs button:disabled{cursor:not-allowed;opacity:.45}
+.tabs small{font-size:11px;margin-inline-start:4px;border:1px solid currentColor;border-radius:99px;padding:0 6px}
+select{min-height:40px;background:#0d1626;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:16px}
+select:disabled{opacity:.4}
+label.ck{display:flex;gap:6px;align-items:center;min-height:40px;padding:0 6px;cursor:pointer;color:var(--mut)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.lg{margin:6px 0}
+.lg button,.chips button{display:flex;gap:7px;align-items:center;min-height:36px;padding:4px 10px;border-radius:8px;border:0;background:transparent;cursor:pointer;font-size:14px}
+.lg button[aria-pressed=false],.chips button[aria-pressed=false]{opacity:.38}
+.chips button{border:1px solid var(--line)}
+.chips span.t{color:var(--mut);font-size:13px;margin-inline-end:2px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.sw{width:20px;height:0;border-top:2px solid}
+.box{width:14px;height:12px;border:1px solid #3f8a63;background:#16352a}
+details.flt{margin:2px 0 6px}
+details.flt summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:36px;display:flex;align-items:center}
+details.flt .chips{margin:4px 0}
+</style>
+<div class="card">
+<div class="row">
+ <div class="tabs row" role="tablist" id="tabs"></div>
+ <span class="sp"></span>
+ <select id="xm" aria-label="X 軸指標"><option value="cost">成本 · USD/task</option><option value="cpp">每分成本 · USD/分</option></select>
+ <label class="ck"><input type="checkbox" id="lx"> X 對數</label>
+ <label class="ck"><input type="checkbox" id="ly"> Y 對數</label>
+</div>
+<div class="row lg"><div class="row" id="vend"></div><span class="sp"></span><div class="row" id="ovl"></div></div>
+<details class="flt" id="fltd" open><summary>篩選:系列、推理等級、只看 Pareto 前緣 <span id="fsum" style="margin-inline-start:8px"></span></summary>
+ <div class="row chips" id="fser"><span class="t">系列</span></div>
+ <div class="row chips" id="ftier"><span class="t">等級</span></div>
+ <div class="row"><label class="ck"><input type="checkbox" id="po"> 只看 Pareto 前緣</label><button id="fclr" style="min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px">清除篩選</button></div>
+</details>
+
+<style>
+.tb{background:#0d1626;border-radius:10px;padding:4px;gap:2px}
+.tb button{width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+.tb button:hover{color:var(--ink);background:#16223a}
+.tb button[aria-pressed=true]{background:#1f3a63;color:#fff}
+.tb i{width:1px;height:22px;background:var(--line);margin:0 4px}
+.info{color:var(--mut);font-size:13px;padding:0 8px;text-align:end;flex:1 1 220px}
+.wrap{position:relative;margin-top:8px}
+#ch{width:100%;height:clamp(380px,62vh,600px);display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#ch .gl{stroke:#1a2538}
+#ch .tk{fill:#8b98ad;font-size:12px}
+#ch .at{fill:#c9d3e3;font-size:13px}
+#ch .lb{fill:#e6ecf5;font-size:13px;font-weight:500;paint-order:stroke;stroke:#0b1220;stroke-width:3px;pointer-events:none}
+#ch .par{fill:none;stroke:#c9d3e3;stroke-width:1.5;stroke-dasharray:2 4}
+#ch .tr{stroke:#d9c27a;stroke-width:1.5;stroke-dasharray:7 5}
+#ch .adv{fill:#1f8a5a;fill-opacity:.16}
+#ch .dl{font-size:12px;paint-order:stroke;stroke:#0b1220;stroke-width:3px}
+#tip{position:absolute;pointer-events:none;background:#0d1626;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;display:none;white-space:nowrap;z-index:2;line-height:1.5}
+#ti{position:absolute;display:none;width:190px;font-size:16px;background:#0d1626;border:1px solid var(--acc);border-radius:6px;padding:4px 8px;z-index:3}
+.ft{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--mut);font-size:13px;margin-top:6px}
+.ft b{color:#5fd0ef;font-weight:500}
+.btn{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px}
+.help{color:var(--mut);font-size:13px;margin:8px 2px 0}
+</style>
+<div class="row tb" id="tb"></div>
+<div class="wrap"><svg id="ch" role="img" aria-label="模型比較散佈圖"></svg><div id="tip"></div><input id="ti" aria-label="標註文字" placeholder="輸入文字後按 Enter"></div>
+<div class="ft"><span id="st"></span><span class="sp"></span><button class="btn" id="del" hidden>刪除選取標註</button><button class="btn" id="undo">復原</button><button class="btn" id="clr">清除全部標註</button></div>
+</div>
+<p class="help">滑鼠滾輪可縮放;選取模式下點模型看詳情、點標註後按 Delete 刪除;Ctrl+Z 復原;折線工具逐點點擊,雙擊或按 Enter 完成。標註只存在這台裝置的瀏覽器。手機上只顯示 Pareto 前緣和選取模型的名稱。3D 分頁不能畫標註。</p>
+
+<style>
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;align-items:end;margin-bottom:10px}
+.cmp label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:13px}
+.cmp select{width:100%}
+.verdict{font-size:18px;margin:10px 0 0;line-height:1.45}
+.ok{color:var(--good)}.bad{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
+th{color:var(--mut);font-weight:500;font-size:13px}
+td.n{text-align:end;font-variant-numeric:tabular-nums}
+</style>
+<h2>兩個模型對比:升級值不值得</h2>
+<p class="note">判斷規則:能力提升 % ÷ 成本增加 %。≥ 1 划算(能力漲得比錢快)、0.2～1 普通、&lt; 0.2 不划算。</p>
+<div class="card">
+<div class="cmp"><label>模型 A(基準)<select id="ca"></select></label><label>模型 B(升級或替代)<select id="cb"></select></label><button class="btn" id="swap" style="min-height:40px">A、B 對調</button></div>
+<div class="scroll"><table class="stack" id="ctab"></table></div>
+<p class="verdict" id="cv"></p>
+</div>
+
+<style>
+.ser{margin-top:14px}
+.ser h3{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.star{color:var(--good)}
+.bar{height:8px;border-radius:4px;background:#1c2b45;position:relative;min-width:60px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+</style>
+<h2>同系列升級分析:哪個推理等級最划算</h2>
+<p class="note">每一列是往上升一級。<span id="upn"></span>★ = 該系列每多 1 分最便宜的一步;⚠️ = 每多 1 分的成本超過 ★ 那一步的 3 倍。</p>
+<label class="ck" style="margin-bottom:8px"><input type="checkbox" id="upa"> 忽略等級篩選,看整個系列</label>
+<div id="ups"></div>
+
+<style>
+.bud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-bottom:12px}
+.bud label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:13px}
+.bud input{min-height:44px;font-size:16px;background:#0d1626;border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:100%}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.bl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:4px 12px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.bl .n{text-align:end;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bl{grid-template-columns:minmax(0,1fr) 7em}.bl .bar{grid-column:1/-1;order:3}}
+</style>
+<h2>預算模擬:每月要花多少</h2>
+<p class="note">月成本 = 每任務成本 × 每日任務數 × 每月天數。只算目前篩選後的模型。</p>
+<div class="card">
+<div class="bud"><label>每月預算(USD)<input id="bud" type="number" min="0" step="10" inputmode="decimal"></label><label>每日任務數<input id="tpd" type="number" min="0" step="1" inputmode="numeric"></label><label>每月天數<input id="days" type="number" min="1" max="31" step="1" inputmode="numeric"></label></div>
+<div class="presets"><span class="note" style="margin:0;align-self:center">預算情境:</span><button class="btn" data-b="50">$50</button><button class="btn" data-b="100">$100</button><button class="btn" data-b="500">$500</button></div>
+<p class="verdict" id="bv" style="margin:0 0 8px"></p>
+<div id="bl"></div>
+</div>
+<div class="card" style="margin-top:12px">
+<p style="margin:0 0 4px;font-weight:500">混合使用:不同任務分給不同模型</p>
+<p class="note">例如簡單的用便宜模型、難的用高階模型。每日任務數、天數、預算用上面填的。</p>
+<div id="mix"></div>
+<div class="bud" style="margin:10px 0 0"><label>重試比例(%)<input id="rty" type="number" min="0" max="100" step="5" inputmode="decimal"></label></div>
+<p class="verdict" id="mv"></p>
+<div class="scroll"><table class="stack" id="mxt"></table></div>
+<p class="note" style="margin-top:8px">重試比例 10% = 每 100 個任務要多跑 10 次。這裡的每任務成本是跑測驗的平均值,你的任務比較短或比較長,實際花費會不同。</p>
+</div>
+
+<style>
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#132036}
+.pk{color:var(--good)}
+#mt th button{background:none;border:0;color:var(--mut);font-weight:500;cursor:pointer;padding:6px 0;min-height:36px;font-size:13px}
+</style>
+<h2>排名總表</h2>
+<p class="note">點表頭排序,點一列可在圖上標出該模型。排名、Pareto 都依目前篩選計算。<span id="tcount"></span></p>
+<div class="card" style="margin-bottom:10px">
+<p style="margin:0 0 8px;font-weight:500">綜合排名的權重</p>
+<div class="bud" id="wts" style="margin-bottom:6px"><label>能力<input type="number" min="0" max="100" step="5" inputmode="numeric" data-w="score"></label><label>成本<input type="number" min="0" max="100" step="5" inputmode="numeric" data-w="cost"></label><label>速度<input type="number" min="0" max="100" step="5" inputmode="numeric" data-w="speed"></label></div>
+<div class="presets" style="margin-bottom:6px"><button class="btn" data-p="50,50,0">能力成本各半(預設)</button><button class="btn" data-p="70,30,0">重能力</button><button class="btn" data-p="30,70,0">重成本</button><button class="btn" data-p="40,40,20">加看速度</button></div>
+<p class="note" id="wn" style="margin:0"></p>
+</div>
+<div class="scroll"><table class="stack" id="mt"><thead><tr id="th"></tr></thead><tbody id="tb2"></tbody></table></div>
+
+<style>
+dl.src{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:6px 16px;margin:0 0 14px;font-size:14px}
+dl.src dt{color:var(--mut)}
+dl.src dd{margin:0}
+#cpo{width:100%;min-height:120px;margin-top:10px;background:#0d1626;color:var(--ink);border:1px solid var(--line);border-radius:8px;font:12px/1.4 ui-monospace,monospace;display:none}
+</style>
+<h2>資料來源與匯出</h2>
+<div class="card">
+<dl class="src">
+<dt>資料來源</dt><dd><a href="https://artificialanalysis.ai/providers/anthropic" style="color:#8fc7ff">Anthropic 總表</a>、<a href="https://artificialanalysis.ai/models/creators/anthropic" style="color:#8fc7ff">速度表</a>、<a href="https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-claude-fable-5-2" style="color:#8fc7ff">GPT-6.3 Astra 對 Fable 5.2</a>、<a href="https://artificialanalysis.ai/models/comparisons/gemini-4-hydrogen-vs-gemini-4-neon" style="color:#8fc7ff">Gemini 4 Hydrogen 對 Neon</a>、<a href="https://artificialanalysis.ai/models/kimi-k3-1-pro" style="color:#8fc7ff">Kimi K3.1 Pro</a>、<a href="https://artificialanalysis.ai/models/qwen4-max" style="color:#8fc7ff">Qwen4-Max</a>、<a href="https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-grok-4-7" style="color:#8fc7ff">Grok 4.7 成本</a>、<a href="https://artificialanalysis.ai/models/grok-4-7" style="color:#8fc7ff">Grok 4.7 速度</a></dd>
+<dt>能力分數</dt><dd>Artificial Analysis Intelligence Index v5.1(綜合多項測驗,四捨五入到整數)</dd>
+<dt>成本與時間</dt><dd>跑完該指數平均每個任務的花費與分鐘數,不是你實際使用的費用</dd>
+<dt>速度</dt><dd>輸出速度 tokens/秒,原站每天會變動幾個百分點</dd>
+<dt>資料日期</dt><dd>2026-12-22～23 的頁面;不會自動更新。Kimi、Qwen 原站只有一個等級有完整數字</dd>
+</dl>
+<p style="margin:0 0 4px;font-weight:500">還不能放上圖的型號</p><p class="note">原站沒有 v5.1 分數,只有速度。舊文章裡的分數是舊版指數,跟 v5.1 不能混在一起比。</p><p id="old" style="margin:0 0 14px;font-size:14px"></p>
+<div class="row"><button class="btn" id="cpcsv">複製 CSV(可貼到 Excel)</button><button class="btn" id="cpjson">複製 JSON(資料+標註備份)</button><span class="note" id="cpmsg" style="margin:0"></span></div>
+<textarea id="cpo" readonly aria-label="複製內容"></textarea>
+<p class="note" style="margin-top:10px">要存成 PDF:用瀏覽器的「列印 → 另存為 PDF」。</p>
+</div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V={OpenAI:'#8b9bb8',Anthropic:'#8b9bb8',Google:'#8b9bb8',Moonshot:'#8b9bb8','阿里巴巴':'#8b9bb8',SpaceXAI:'#8b9bb8'};
+// 每列:[等級, 每任務成本 USD, 能力分數, 輸出速度 tokens/秒, 每任務時間 分鐘];來源 Artificial Analysis Intelligence Index v5.1
+const raw=[
+ ['GPT-6.3 Astra','OpenAI',[['Low',.41,39,52,1.2],['Medium',1.2,54,54,3],['High',2.39,58,55,5.2],['Xhigh',3.37,59,53,7.6],['Max',8.06,61,53,16.5]]],
+ ['Claude Opus 5.6','Anthropic',[['Low',1.44,59,123,4.2],['Medium',1.62,59,125,4.6],['High',2.2,61,131,5.7],['Xhigh',3.48,62,131,8.8],['Max',11.56,65,127,26.1]]],
+ ['Claude Fable 5.2','Anthropic',[['Low',3.74,51,108,7],['Medium',4.61,54,106,8.6],['High',11,58,108,18.7],['Xhigh',18.26,59,109,30.2],['Max',32.63,62,108,51.3]]],
+ ['Claude Sonnet 5.6','Anthropic',[['Low',.56,46,158,2.7],['Medium',.74,49,154,3.5],['High',1.42,54,161,5.9],['Xhigh',2.83,57,161,10.3],['Max',7.89,59,167,21.8]]],
+ ['Claude Haiku 5.5','Anthropic',[['Low',.18,17,225,2.9],['Medium',.46,22,227,5.1],['High',.84,26,224,8.1],['Xhigh',1.33,31,240,11.4],['Max',2.28,34,256,18.3]]],
+ ['Claude Opus 5.5','Anthropic',[['Low',1.16,32,109,3.6],['Medium',2.91,45,109,8.1],['High',4.17,48,108,11.1],['Xhigh',7.4,54,111,18.7],['Max',12.22,55,118,28.3]]],
+ ['Claude Sonnet 5.5','Anthropic',[['Low',.63,23,132,3.4],['Medium',.94,28,139,4.7],['High',1.98,38,138,8.8],['Xhigh',4.96,46,137,18.4],['Max',12.25,52,152,38]]],
+ ['Gemini 4 Neon','Google',[['Low',1.02,39,124,3.4],['Medium',2.18,51,130,7.3],['High',4.39,57,130,13.2],['Xhigh',7.52,59,132,19.9]]],
+ ['Gemini 4 Hydrogen','Google',[['Low',.41,22,192,1.4],['Medium',.9,36,206,3.6],['High',2.17,47,198,8.1],['Xhigh',3.61,50,220,12.8]]],
+ ['Kimi K3.1 Pro','Moonshot',[['Max',4.59,43,33,40.5]]],
+ ['Qwen4-Max','阿里巴巴',[['Xhigh',3.72,39,86,23.4]]],
+ ['Grok 4.7','SpaceXAI',[['Low',4.28,28,65,12.5],['High',11.31,33,69,24.3],['Xhigh',14.89,34,66,29.9]]]
+];
+const COL={'GPT-6.3 Astra':'#5fd0ef','Claude Opus 5.6':'#f2895f','Claude Fable 5.2':'#f5c451','Claude Sonnet 5.6':'#6fdc9a','Claude Haiku 5.5':'#c79bf2','Claude Opus 5.5':'#c0604a','Claude Sonnet 5.5':'#4a9c78','Gemini 4 Neon':'#6f9bff','Gemini 4 Hydrogen':'#b8d4ff','Kimi K3.1 Pro':'#ff8fb8','Qwen4-Max':'#d7e36a','Grok 4.7':'#aab4c4'};
+// 還沒有 v5.1 分數的型號:[名稱, 速度]
+const OLD=[['Gemini 3.8 Flash','110～122'],['Gemini 4 Argon','89～96'],['GPT-6.2 Astra','53～59'],['Claude Fable 5.1','81～86'],['Claude Fable 5','89'],['Claude Opus 5','78～82'],['Claude Opus 4.8','88'],['Claude Opus 4.7','84'],['Claude Opus 4.6','55'],['Claude Opus 3','不知道'],['Claude Sonnet 5','101～105']];
+const D=[];
+const NOVAL=[]; // 缺成本或能力分數的不能上圖,改列在最下面
+raw.forEach(([m,v,ts])=>ts.forEach(([t,c,sc,sp,tm],i)=>!(c>0)||!(sc>0)?NOVAL.push([m+' · '+t,sp>0?sp:'不知道']):D.push({id:D.length,m,v,t,i,cost:c,score:sc,speed:sp>0?sp:null,time:tm>0?tm:null,name:m+' · '+t})));
+const sn=d=>d.name.replace('Claude ','').replace('GPT-6.3 ','').replace('Gemini 4 ','');
+const SER=raw.map(r=>r[0]),TIERS=['Low','Medium','High','Xhigh','Max'];
+const hasSpeed=D.some(d=>d.speed!=null);
+const TABS=[['ca','價格 × 能力','cost','score',0],['sa','速度 × 能力','speed','score',1],['cs','價格 × 速度','cost','speed',1],['3d','3D','','',1]];
+const LAB={cost:'成本 · USD/task',cpp:'每分成本 · USD/分',score:'能力 · Intelligence Index v5.1',speed:'速度 · tokens/秒(越高越快)',time:'每任務時間 · 分鐘(越低越快)'};
+const HINT={sel:'點模型看詳情,點標註可選取刪除',pan:'拖曳平移,滾輪縮放',h:'點一下放水平參考線',v:'點一下放垂直參考線',seg:'按住拖曳畫線段',rect:'按住拖曳畫矩形',poly:'逐點點擊,雙擊或按 Enter 完成',text:'點位置後輸入文字,按 Enter 確定',pen:'按住拖曳自由畫'};
+const TOOLS=[['sel','選取','M5 3l14 8-6 2-3 6z'],['pan','平移','M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3'],['zin','放大','M12 5v14M5 12h14'],['zout','縮小','M5 12h14'],['fit','重設檢視','M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'],'|',['h','水平線','M3 12h18M6 9v6M18 9v6'],['v','垂直線','M12 3v18M9 6h6M9 18h6'],['seg','線段','M6 18L18 6M4 16h4v4H4zM16 4h4v4h-4z'],['rect','矩形','M4 6h16v12H4z'],['poly','折線','M3 17l5-9 5 7 4-8 4 5'],['text','文字','M5 7V4h14v3M12 4v16M9 20h6'],['pen','畫筆','M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3']];
+const OV=[['line','系列連線','<span class="sw" style="border-color:#5fd0ef"></span>'],['par','Pareto 前緣','<span class="sw" style="border-top:2px dotted #c9d3e3"></span>'],['tr','趨勢線','<span class="sw" style="border-top:2px dashed #d9c27a"></span>'],['adv','優勢區','<span class="box"></span>']];
+const OVT={line:'把同一模型的各等級連起來',par:'沒有其他設定能在兩項上都贏過它',tr:'能力對成本的回歸線',adv:'被前緣模型贏過的範圍:落在這裡的設定,都有兩項都不輸的選擇'};
+const val=(d,k)=>k==='cpp'?d.cost/d.score:d[k];
+const M={l:58,r:18,t:14,b:46};
+let S={tab:'ca',lx:true,ly:false,xm:'cost',hide:{},fs:{},ft:{},po:false,ov:{line:true,par:true,tr:false,adv:false},dr:[],sm:'speed',ca:'Claude Opus 5.5 · High',cb:'Claude Opus 5.6 · Medium',bud:100,tpd:2,days:30,w:{score:50,cost:50,speed:0},upa:false,rty:0,mix:[{n:'GPT-6.3 Astra · Low',p:60},{n:'Claude Opus 5.6 · Low',p:30},{n:'Claude Opus 5.6 · Max',p:10}]};
+const OLDN=['GPT-6.3 Astra · Medium','GPT-6.3 Astra · High','GPT-6.3 Astra · Max','Claude Opus 5.6 · Low','Claude Opus 5.6 · High','Claude Opus 5.6 · Max','Claude Fable 5.2 · Low','Claude Fable 5.2 · Medium','Claude Fable 5.2 · High','Claude Fable 5.2 · Xhigh','Claude Fable 5.2 · Max','Claude Opus 5.5 · Low','Claude Opus 5.5 · Medium','Claude Opus 5.5 · High','Claude Opus 5.5 · Xhigh','Claude Opus 5.5 · Max'];
+const mig=o=>{const q={...o};for(const k of['ca','cb'])if(typeof q[k]==='number')q[k]=OLDN[q[k]]||S[k];return q}; // 舊版用編號記模型,改成用名稱
+const byN=n=>D.find(d=>d.name===n)||D[0];
+let rot={a:-.65,b:.42,z:1};
+let tool='sel',sel=null,selD=null,view=null,drag=null,poly=null,cur=null,hist=[],W=0,H=0;
+try{const s=JSON.parse(localStorage.getItem('model-cmp')||'null');if(s&&Array.isArray(s.dr))S={...S,...mig(s)}}catch(e){}
+const save=()=>{try{localStorage.setItem('model-cmp',JSON.stringify(S))}catch(e){}};
+const svg=$('ch');
+
+const NA='不知道',has=v=>typeof v==='number'&&isFinite(v);
+const num=v=>{if(!has(v))return NA;const a=Math.abs(v);return a>=100?String(Math.round(v)):a>=10?String(+v.toFixed(1)):a>=1?String(+v.toFixed(2)):String(+v.toFixed(3))};
+const usd=v=>!has(v)?NA:'$'+(v>=1000?Math.round(v).toLocaleString('en-US'):num(v));
+const pct=v=>!has(v)?'不計算':(v>0?'+':'')+(Math.abs(v)>=100?Math.round(v):+v.toFixed(1))+'%';
+const fx=(v,k)=>k==='time'?num(v)+'分':(k==='cost'||k==='cpp'?'$':'')+num(v);
+const LOW={cost:1,cpp:1,time:1};
+const nd=(p,ks)=>{const g=(d,k)=>LOW[k]?-val(d,k):val(d,k);return p.filter(d=>!p.some(e=>e!==d&&ks.every(k=>g(e,k)>=g(d,k))&&ks.some(k=>g(e,k)>g(d,k))))};
+const pareto=(p,xk,yk)=>nd(p,[xk,yk]).sort((a,b)=>val(a,xk)-val(b,xk));
+// 篩選後的模型(不含「只看前緣」),供推薦、預算、排名使用
+const F=()=>D.filter(d=>!S.hide[d.v]&&!S.fs[d.m]&&!S.ft[d.t]);
+let parF=new Set();
+const ax=()=>S.tab==='ca'?{xk:S.xm,yk:'score'}:S.tab==='sa'?{xk:S.sm,yk:'score'}:S.tab==='cs'?{xk:'cost',yk:S.sm}:{xk:'cost',yk:'score',zk:S.sm};
+const dkey=()=>S.tab+(S.tab==='ca'?S.xm:S.sm);
+const pts=()=>{const{xk,yk,zk}=ax();let p=F().filter(d=>[xk,yk,zk].every(k=>!k||has(val(d,k))));if(S.po&&p.length)p=zk?nd(p,[xk,yk,zk]):pareto(p,xk,yk);return p};
+const tx=v=>S.lx?Math.log10(v):v,ix=v=>S.lx?10**v:v,ty=v=>S.ly?Math.log10(v):v,iy=v=>S.ly?10**v:v;
+const pw=()=>W-M.l-M.r,ph=()=>H-M.t-M.b;
+const px=v=>M.l+(tx(v)-view.x0)/(view.x1-view.x0)*pw();
+const py=v=>M.t+(1-(ty(v)-view.y0)/(view.y1-view.y0))*ph();
+const dx=p=>ix(view.x0+(p-M.l)/pw()*(view.x1-view.x0));
+const dy=p=>iy(view.y0+(1-(p-M.t)/ph())*(view.y1-view.y0));
+
+function fit(){const{xk,yk}=ax(),p=pts();if(!p.length){view=null;return}
+ const xs=p.map(d=>tx(val(d,xk))),ys=p.map(d=>ty(val(d,yk)));
+ const a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),e=Math.max(...ys),sx=(b-a)||1,sy=(e-c)||1;
+ view={x0:a-sx*.08,x1:b+sx*.12,y0:c-sy*.1,y1:e+sy*.1}}
+
+function ticks(a,b,log){
+ if(log){const lo=10**a,hi=10**b,base=[1,1.5,2,3,4,5,6,8];let o=[];
+  for(let e=Math.floor(a)-1;e<=Math.ceil(b)+1;e++)for(const m of base){const v=+(m*10**e).toPrecision(6);if(v>=lo&&v<=hi)o.push(v)}
+  while(o.length>12)o=o.filter((_,i)=>i%2===0);return o}
+ const s0=(b-a)/6,p=10**Math.floor(Math.log10(s0)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=s0);const o=[];
+ for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)o.push(+v.toFixed(10));return o}
+
+/* ---------- 分析計算 ---------- */
+function knee(par){ // Pareto 前緣上「再升級就不划算」的轉折點
+ if(par.length<3)return par[par.length-1]||null;
+ const X=par.map(d=>Math.log10(d.cost)),Y=par.map(d=>d.score),x0=X[0],x1=X[X.length-1],y0=Y[0],y1=Y[Y.length-1];
+ let best=null,bd=-1;par.forEach((d,i)=>{if(!i||i===par.length-1)return;const nx=(X[i]-x0)/((x1-x0)||1),ny=(Y[i]-y0)/((y1-y0)||1),q=ny-nx;if(q>bd){bd=q;best=d}});
+ return best||par[par.length-1]}
+
+function recs(){
+ const f=F(),el=$('recs');
+ if(!f.length){el.innerHTML='<p class="note">目前篩選沒有任何模型。</p>';return}
+ const par=pareto(f,'cost','score');
+ const byV=[...f].sort((a,b)=>b.score/b.cost-a.score/a.cost),bv=byV[0],bv2=byV[1];
+ const top=[...f].sort((a,b)=>b.score-a.score||a.cost-b.cost)[0],top2=[...f].sort((a,b)=>b.score-a.score||a.cost-b.cost)[1];
+ const low=[...f].sort((a,b)=>a.cost-b.cost||b.score-a.score)[0];
+ const k=knee(par),ki=par.indexOf(k),prv=par[ki-1],nxt=par[ki+1];
+ const C=[];
+ C.push(['每 $1 分數最高(參考)',bv,`每 $1 換 ${num(bv.score/bv.cost)} 分`+(bv2?`,是第 2 名 ${bv2.name}(${num(bv2.score/bv2.cost)} 分)的 ${num((bv.score/bv.cost)/(bv2.score/bv2.cost))} 倍。`:'。')+'只看便宜,不代表最值得:60 分不等於 30 分的兩倍能力。']);
+ C.push(['最高能力',top,`${top.score} 分`+(top2?`,比第 2 名多 ${num(top.score-top2.score)} 分`:'')+`;每任務成本是最便宜選項的 ${num(top.cost/low.cost)} 倍。`]);
+ const same=f.filter(d=>d.cost===low.cost&&d.id!==low.id);
+ C.push(['最低成本',low,`每任務 ${usd(low.cost)},成本只有最高能力模型的 ${Math.round(low.cost/top.cost*100)}%,能力是它的 ${Math.round(low.score/top.score*100)}%。`+(same.length?` 同價的 ${same[0].name} 只有 ${same[0].score} 分。`:'')]);
+ if(k){let r='在 Pareto 前緣上'; if(prv)r+=`,從 ${prv.name} 升到這裡每多 1 分只要 ${usd((k.cost-prv.cost)/(k.score-prv.score))}`; if(nxt)r+=`;再往上到 ${nxt.name} 每多 1 分要 ${usd((nxt.cost-k.cost)/(nxt.score-k.score))}`; C.push(['均衡推薦',k,r+'。'])}
+ el.innerHTML=C.map(([l,d,r])=>`<button class="rc" data-id="${d.id}"><small>${l}</small><b style="color:${COL[d.m]}">${esc(d.name)}</b><span class="k">${usd(d.cost)}/task · ${d.score} 分</span><p>${esc(r)}</p></button>`).join('')+
+ `<div class="rc" style="cursor:default"><small>Pareto 前緣(${par.length} 個)</small><p style="color:var(--ink);font-size:14px">${par.map(d=>esc(d.name)).join('<br>')}</p><p>其他 ${f.length-par.length} 個設定,都有至少一個「更便宜且不更弱」的選擇。</p></div>`}
+
+function title(){
+ const f=F(),par=pareto(f,'cost','score');if(!par.length){$('h1').textContent='目前篩選沒有模型';return}
+ const cnt={};par.forEach(d=>cnt[d.m]=(cnt[d.m]||0)+1);const [m,c]=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+ $('h1').textContent=c>=2&&par.length>1?`${m.replace('Claude ','')} 佔了 Pareto 前緣 ${par.length} 點中的 ${c} 點`:`Pareto 前緣共 ${par.length} 個模型設定`}
+
+const rel=(a,b)=>has(a)&&has(b)?pct((b/a-1)*100):'不計算';
+function compare(){
+ const a=byN(S.ca),b=byN(S.cb);
+ const dc=(b.cost-a.cost)/a.cost*100,ds=(b.score-a.score)/a.score*100,per=b.score!==a.score?(b.cost-a.cost)/(b.score-a.score):null;
+ const row=(l,x,y,z)=>`<tr><td>${l}</td><td class="n">${x}</td><td class="n">${y}</td><td class="n">${z}</td></tr>`;
+ $('ctab').innerHTML=`<thead><tr><th>比較項目</th><th style="text-align:end">A:${esc(a.name)}</th><th style="text-align:end">B:${esc(b.name)}</th><th style="text-align:end">B 相對 A</th></tr></thead><tbody>`+
+  row('每任務成本',usd(a.cost),usd(b.cost),pct(dc))+row('能力分數',a.score,b.score,pct(ds)+`(${b.score-a.score>=0?'+':''}${num(b.score-a.score)} 分)`)+
+  row('每分成本',usd(a.cost/a.score),usd(b.cost/b.score),pct(((b.cost/b.score)/(a.cost/a.score)-1)*100))+
+  row('每多 1 分要多花','—','—',per==null?'能力相同':per>0&&b.score>a.score?usd(per):'—')+
+  row('輸出速度(tokens/秒)',num(a.speed),num(b.speed),rel(a.speed,b.speed))+row('每任務時間(分鐘)',num(a.time),num(b.time),rel(a.time,b.time))+
+  row('Pareto 前緣',parAll.has(a.id)?'是':'否',parAll.has(b.id)?'是':'否','')+'</tbody>';
+ let v;
+ if(a.id===b.id)v='兩邊選的是同一個模型。';
+ else if(a.score===b.score)v=a.cost===b.cost?'成本和能力都一樣,可以改看速度和時間。':b.cost<a.cost?`能力沒有提升,但 <span class="ok">B 便宜 ${Math.round(-dc)}%</span>。換 B 可以省錢。`:`<span class="bad">能力沒有提升</span>,B 還貴 ${Math.round(dc)}%。留在 A。`;
+ else if(b.cost<=a.cost&&b.score>=a.score)v=`<span class="ok">B 全面勝出</span>:比 A 便宜 ${Math.abs(Math.round(dc))}%,能力還多 ${num(b.score-a.score)} 分。直接換 B。`;
+ else if(b.cost>=a.cost&&b.score<=a.score)v=`<span class="bad">B 全面落後</span>:比 A 貴 ${Math.round(dc)}%,能力還少 ${num(a.score-b.score)} 分。留在 A。`;
+ else if(b.cost>a.cost){const r=ds/dc;v=`多花 ${Math.round(dc)}% 換 ${num(ds)}% 能力,比值 ${num(r)} → `+(r>=1?'<span class="ok">划算</span>':r>=.2?'普通,看你需不需要那幾分':'<span class="bad">不划算</span>')+'。'}
+ else{const r=(-ds)/(-dc);v=`省 ${Math.round(-dc)}% 成本、少 ${num(-ds)}% 能力(有得有失),比值 ${num(r)} → `+(r<.2?'<span class="ok">降級很划算</span>,幾乎不掉能力':r<1?'降級可以考慮':'<span class="bad">降級不划算</span>,掉的能力比省的錢多')+'。'}
+ $('cv').innerHTML=v}
+
+function upgrades(){
+ let h='';
+ const ftn=TIERS.filter(t=>S.ft[t]);$('upn').textContent=!ftn.length?'':S.upa?'現在看整個系列,沒有套用等級篩選。':`已照篩選拿掉 ${ftn.join('、')},中間少掉的等級會直接跳過。`;
+ for(const m of SER){if(S.fs[m])continue;const a=D.filter(d=>d.m===m&&!S.hide[d.v]&&(S.upa||!S.ft[d.t])).sort((x,y)=>x.i-y.i);if(a.length<2)continue;
+  const st=a.slice(1).map((d,i)=>{const p=a[i],dc=d.cost-p.cost,ds=d.score-p.score;return{p,d,dc,ds,per:ds>0?dc/ds:Infinity}});
+  const best=Math.min(...st.map(s=>s.per)),mx=Math.max(...st.filter(s=>isFinite(s.per)).map(s=>s.per));
+  h+=`<div class="card ser"><h3><span class="dot" style="background:${COL[a[0].m]}"></span>${esc(m)}</h3><div class="scroll"><table class="stack"><thead><tr><th>升級</th><th style="text-align:end">成本</th><th style="text-align:end">能力</th><th style="text-align:end">每多 1 分要多花</th><th>相對成本</th><th>判斷</th></tr></thead><tbody>`+
+  st.map(s=>{const tag=s.per===best?'<span class="star">★ 最划算的一步</span>':s.ds<=0?'<span class="bad">❌ 沒變強</span>':s.per>=best*3?'<span class="bad">⚠️ 很貴</span>':'';
+   return `<tr><td>${s.p.t} → ${s.d.t}</td><td class="n">${pct(s.dc/s.p.cost*100)}</td><td class="n">${s.ds>=0?'+':''}${num(s.ds)} 分(${pct(s.ds/s.p.score*100)})</td><td class="n">${isFinite(s.per)?usd(s.per):'—'}</td><td><div class="bar"><i style="width:${isFinite(s.per)?Math.max(3,s.per/mx*100):100}%;background:${s.per===best?'#3f8a63':s.per>=best*3?'#8a5a2b':'#2f4466'}"></i></div></td><td>${tag}</td></tr>`}).join('')+'</tbody></table></div></div>'}
+ $('ups').innerHTML=h||'<p class="note">目前篩選下,沒有任何系列有兩個以上的等級可以比較。</p>'}
+
+function budget(){
+ const b=+S.bud||0,t=+S.tpd||0,dd=+S.days||0,f=F().map(d=>({d,c:d.cost*t*dd})).sort((x,y)=>y.d.score-x.d.score||x.c-y.c);
+ if(!f.length){$('bl').innerHTML='';$('bv').textContent='';return}
+ const ok=f.filter(x=>x.c<=b),best=ok[0],mx=Math.max(b,...f.map(x=>x.c));
+ $('bv').innerHTML=`每月 ${(t*dd).toLocaleString('en-US')} 個任務、預算 ${usd(b)}:`+(best?`預算內能力最高的是 <b style="color:${COL[best.d.m]}">${esc(best.d.name)}</b>(月成本 ${usd(best.c)},${best.d.score} 分)。共 ${ok.length} / ${f.length} 個在預算內。`:'<span class="bad">沒有任何模型在預算內</span>,最便宜的也要 '+usd(Math.min(...f.map(x=>x.c)))+'。');
+ $('bl').innerHTML=`<div class="bl" style="color:var(--mut);font-size:13px"><span>模型(依能力排序)</span><span>月成本(虛線 = 預算)</span><span class="n">月成本</span></div>`+f.map(x=>{const over=x.c>b;return `<div class="bl"><span><span class="dot" style="display:inline-block;background:${COL[x.d.m]};margin-inline-end:6px"></span>${esc(x.d.name)} · ${x.d.score} 分</span><div class="bar" style="background:#16223a"><i style="width:${Math.max(1,x.c/mx*100)}%;background:${over?'#8a5a2b':'#2f6b52'}"></i><span style="position:absolute;top:-3px;bottom:-3px;left:${b/mx*100}%;border-left:2px dashed #c9d3e3"></span></div><span class="n ${over?'bad':''}">${usd(x.c)}${over?' 超支':''}</span></div>`}).join('')}
+
+function mix(){
+ const t=(+S.tpd||0)*(+S.days||0),b=+S.bud||0,ry=1+(+S.rty||0)/100,a=S.mix.map(x=>({d:byN(x.n),p:+x.p||0})),sum=a.reduce((n,x)=>n+x.p,0);
+ if(Math.abs(sum-100)>.01){$('mv').innerHTML=`<span class="bad">三個比例加起來是 ${num(sum)}%,要剛好 100% 才能算。</span>`;$('mxt').innerHTML='';return}
+ a.forEach(x=>x.c=x.d.cost*t*ry*x.p/100);
+ const c=a.reduce((n,x)=>n+x.c,0),u=a.filter(x=>x.p>0),top=[...u].sort((x,y)=>y.d.score-x.d.score||x.d.cost-y.d.cost)[0].d,tc=top.cost*t*ry;
+ $('mv').innerHTML=`每月 ${t.toLocaleString('en-US')} 個任務,混合使用要 <b>${usd(c)}</b>,`+(c<=b?`<span class="ok">在預算 ${usd(b)} 內</span>`:`<span class="bad">超出預算 ${usd(c-b)}</span>`)+`。`+(u.length>1&&tc>c?`全部都用 ${esc(top.name)} 要 ${usd(tc)},混合可以省 ${Math.round((1-c/tc)*100)}%。`:'');
+ $('mxt').innerHTML='<thead><tr><th>模型</th><th style="text-align:end">任務數</th><th style="text-align:end">月成本</th><th style="text-align:end">佔花費</th></tr></thead><tbody>'+u.map(x=>`<tr style="cursor:default"><td>${esc(x.d.name)}(${x.d.score} 分)</td><td class="n">${num(t*x.p/100)}</td><td class="n">${usd(x.c)}</td><td class="n">${c?Math.round(x.c/c*100):0}%</td></tr>`).join('')+'</tbody>'}
+
+let sk='rk',sd=1;
+const COLS=[['name','模型 · 等級'],['v','廠商'],['cost','成本 USD/task'],['score','能力分數'],['vpd','每 $1 分數(參考)'],['rk','綜合排名'],['speed','tokens/秒'],['time','每任務分鐘'],['par','Pareto']];
+const WL={score:'能力',cost:'成本',speed:'速度'};
+function table(){
+ // 名次:同分同名次,缺資料的沒有名次
+ const f=F(),rank=(k,desc)=>{const s=f.filter(d=>has(d[k])).sort((a,b)=>desc?b[k]-a[k]:a[k]-b[k]);const m=new Map();s.forEach((d,i)=>m.set(d.id,i&&Math.abs(s[i-1][k]-d[k])<1e-9?m.get(s[i-1].id):i+1));return m};
+ f.forEach(d=>d.vpd=d.score/d.cost);
+ const r1=rank('vpd',1),r2=rank('cost',0),r3=rank('score',1),r4=rank('speed',1),R={score:r3,cost:r2,speed:r4};
+ const w=S.w,sum=w.score+w.cost+w.speed;
+ f.forEach(d=>{let a=0,b=0;for(const k in R)if(w[k]>0&&R[k].has(d.id)){a+=w[k]*R[k].get(d.id);b+=w[k]}d.rk=b?a/b:null});
+ $('wn').textContent=sum?'實際比重:'+Object.keys(R).filter(k=>w[k]>0).map(k=>`${WL[k]} ${num(w[k]/sum*100)}%`).join('、')+'。做法是把各項名次照比重平均,越小越前面。':'三個都是 0,沒有辦法排名,請至少填一個。';
+ const rr=rank('rk',0);
+ const g=d=>sk==='par'?(parF.has(d.id)?1:0):d[sk];
+ const rows=[...f].sort((a,b)=>{const x=g(a),y=g(b);if(x==null||y==null)return(x==null)-(y==null);return(x>y?1:x<y?-1:0)*sd});
+ $('th').innerHTML=COLS.map(c=>`<th><button data-k="${c[0]}">${c[1]}${sk===c[0]?(sd>0?' ▲':' ▼'):''}</button></th>`).join('');
+ $('tb2').innerHTML=rows.map(d=>`<tr data-id="${d.id}"><td><span class="dot" style="background:${COL[d.m]};display:inline-block;margin-inline-end:6px"></span>${esc(d.name)}</td><td>${d.v}</td><td class="n">$${num(d.cost)}<small style="color:var(--mut)"> #${r2.get(d.id)}</small></td><td class="n">${d.score}<small style="color:var(--mut)"> #${r3.get(d.id)}</small></td><td class="n">${num(d.vpd)}<small style="color:var(--mut)"> #${r1.get(d.id)}</small></td><td class="n">${rr.has(d.id)?'#'+rr.get(d.id):'—'}</td><td class="n">${num(d.speed)}</td><td class="n">${num(d.time)}</td><td class="pk">${parF.has(d.id)?'★ 前緣':''}</td></tr>`).join('');
+ $('tcount').textContent=`目前 ${f.length} / ${D.length} 個。成本、能力、每 $1 分數旁邊的 # 是該項名次;每 $1 分數只供參考,不算進綜合排名。`}
+
+/* ---------- 圖表 ---------- */
+function item(q,i,on){const c=on?'#ffffff':'#f5d76e',L=M.l,R=W-M.r,T=M.t,B=H-M.b,{xk,yk}=ax(),P=a=>[px(a[0]),py(a[1])];let v='',h='';
+ if(q.k==='h'){const y=py(q.y);h=`M${L} ${y}H${R}`;v=`<path d="${h}" stroke="${c}" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${R-6}" y="${y-6}" text-anchor="end" fill="${c}" class="dl">${fx(q.y,yk)}</text>`}
+ else if(q.k==='v'){const x=px(q.x);h=`M${x} ${T}V${B}`;v=`<path d="${h}" stroke="${c}" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${x+6}" y="${T+14}" fill="${c}" class="dl">${fx(q.x,xk)}</text>`}
+ else if(q.k==='rect'){const[x1,y1]=P(q.a),[x2,y2]=P(q.b);h=`M${x1} ${y1}H${x2}V${y2}H${x1}Z`;v=`<path d="${h}" stroke="${c}" stroke-width="1.5" fill="${c}" fill-opacity=".08"/>`}
+ else if(q.k==='text'){const[x,y]=P(q.a),w=[...q.s].length*14+8;h=`M${x-4} ${y-17}h${w}v23h-${w}Z`;v=`<text x="${x}" y="${y}" fill="${c}" font-size="14" class="dl">${esc(q.s)}</text>`}
+ else{const a=q.k==='seg'?[q.a,q.b]:q.p;h='M'+a.map(z=>P(z).join(' ')).join('L');v=`<path d="${h}" stroke="${c}" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`}
+ return `<g${i<0?'':` data-k="${i}"`}><path d="${h}" stroke="transparent" stroke-width="14" fill="${q.k==='text'?'transparent':'none'}"/>${v}</g>`}
+
+function preview(){let q=null;
+ if(drag&&(drag.t==='seg'||drag.t==='rect'))q={k:drag.t,a:drag.a,b:drag.b};
+ else if(drag&&drag.t==='pen')q={k:'pen',p:drag.p};
+ if(poly)q={k:'poly',p:cur?[...poly.p,cur]:poly.p};
+ return q?item(q,-1,false):''}
+
+function draw(){
+ W=svg.clientWidth;H=svg.clientHeight;if(!W)return;
+ const{xk,yk,zk}=ax(),p=pts();
+ const par=p.length?(zk?nd(p,[xk,yk,zk]):pareto(p,xk,yk)):[];
+ $('st').innerHTML=`圖上 <b>${p.length} / ${D.length}</b> · Pareto ${par.length} · 標籤擠不下的點,點一下就看得到名稱${F().length>p.length&&!S.po?`;${F().length-p.length} 個缺這張圖的資料,沒有畫`:''}`;
+ svg.style.cursor=tool==='pan'?'grab':tool==='sel'?'default':tool==='text'?'text':'crosshair';
+ if(!p.length){view=null;svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#8b98ad" font-size="15">目前篩選沒有可畫的模型</text>`;info();return}
+ if(zk)return draw3(p,par,zk);
+ if(!view)fit();
+ const L=M.l,R=W-M.r,T=M.t,B=H-M.b;let g='',o='';
+ for(const v of ticks(view.x0,view.x1,S.lx)){const x=px(v);g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${B}" class="gl"/><text x="${x}" y="${B+18}" text-anchor="middle" class="tk">${fx(v,xk)}</text>`}
+ for(const v of ticks(view.y0,view.y1,S.ly)){const y=py(v);g+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" class="gl"/><text x="${L-8}" y="${y+4}" text-anchor="end" class="tk">${fx(v,yk)}</text>`}
+ const back=!LOW[xk],up=LOW[yk];
+ if(S.ov.adv&&par.length){let d='';const E=up?T:B;
+  if(back){d=`M${L} ${E}`;par.forEach((q,i)=>{const y=py(val(q,yk));d+=`L${i?px(val(par[i-1],xk)):L} ${y}L${px(val(q,xk))} ${y}`});d+=`L${px(val(par[par.length-1],xk))} ${E}Z`}
+  else{d=`M${px(val(par[0],xk))} ${E}`;par.forEach((q,i)=>{const y=py(val(q,yk)),n=par[i+1];d+=`L${px(val(q,xk))} ${y}L${n?px(val(n,xk)):R} ${y}`});d+=`L${R} ${E}Z`}
+  o+=`<path d="${d}" class="adv"/>`}
+ if(S.ov.par&&par.length>1){let d='';par.forEach((q,i)=>{const x=px(val(q,xk)),y=py(val(q,yk));d+=!i?`M${x} ${y}`:back?`L${px(val(par[i-1],xk))} ${y}L${x} ${y}`:`L${x} ${py(val(par[i-1],yk))}L${x} ${y}`});o+=`<path d="${d}" class="par"/>`}
+ if(S.ov.tr&&p.length>2){const X=p.map(d=>tx(val(d,xk))),Y=p.map(d=>ty(val(d,yk))),n=X.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;X.forEach((x,i)=>{sxy+=(x-mx)*(Y[i]-my);sxx+=(x-mx)**2});const b=sxx?sxy/sxx:0,a=my-b*mx,f=t=>M.t+(1-((a+b*t)-view.y0)/(view.y1-view.y0))*ph();o+=`<line x1="${L}" x2="${R}" y1="${f(view.x0)}" y2="${f(view.x1)}" class="tr"/>`}
+ if(S.ov.line){const gr={};p.forEach(d=>(gr[d.m]??=[]).push(d));for(const k in gr){const a=gr[k].sort((x,y)=>x.i-y.i);if(a.length>1)o+=`<polyline points="${a.map(d=>px(val(d,xk))+','+py(val(d,yk))).join(' ')}" fill="none" stroke="${COL[a[0].m]}" stroke-width="2" opacity=".85"/>`}}
+ const key=dkey();let dr='';S.dr.forEach((q,i)=>{if(q.key===key)dr+=item(q,i,i===selD)});
+ const boxes=p.map(d=>{const x=px(val(d,xk)),y=py(val(d,yk));return[x-7,y-7,14,14]});
+ const hit=b=>b[0]<L||b[0]+b[2]>R||b[1]<T||b[1]+b[3]>B||boxes.some(c=>b[0]<c[0]+c[2]&&c[0]<b[0]+b[2]&&b[1]<c[1]+c[3]&&c[1]<b[1]+b[3]);
+ let dots='',lab='';
+ for(const d of [...p].sort((a,b)=>(b.id===sel)-(a.id===sel)||par.includes(b)-par.includes(a))){const x=px(val(d,xk)),y=py(val(d,yk)),nm=sn(d),w=nm.length*7+4,on=d.id===sel;
+  dots+=`<circle data-id="${d.id}" cx="${x}" cy="${y}" r="${on?8:6}" fill="${COL[d.m]}" stroke="${on?'#fff':'#0b1220'}" stroke-width="2"/>`;
+  if(W<560&&!on&&!par.includes(d))continue;
+  const C=[[x+11,y-8,'start',x+11],[x-11-w,y-8,'end',x-11],[x-w/2,y-28,'middle',x],[x-w/2,y+10,'middle',x]];
+  const k=C.find(q=>!hit([q[0],q[1],w,16]))||(on?C[0]:null);if(!k)continue;boxes.push([k[0],k[1],w,16]);
+  lab+=`<text x="${k[3]}" y="${k[1]+12}" text-anchor="${k[2]}" class="lb">${esc(nm)}</text>`}
+ svg.innerHTML=`<defs><clipPath id="cp"><rect x="${L}" y="${T}" width="${R-L}" height="${B-T}"/></clipPath></defs><rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/>${g}<g clip-path="url(#cp)">${o}${dr}${preview()}${dots}${lab}</g><text x="${(L+R)/2}" y="${H-6}" text-anchor="middle" class="at">${LAB[xk]}${S.lx?'(對數)':''}</text><text transform="translate(14 ${(T+B)/2}) rotate(-90)" text-anchor="middle" class="at">${LAB[yk]}${S.ly?'(對數)':''}</text>`;
+ info()}
+
+let parAll=new Set();
+/* ---------- 3D:成本(對數)、能力、速度或時間;拖曳旋轉、滾輪縮放 ---------- */
+function draw3(p,par,zk){
+ view=null;svg.style.cursor='grab';
+ const all=F().filter(d=>has(val(d,zk))),ex=k=>{const v=all.map(d=>k==='cost'?Math.log10(val(d,k)):val(d,k)),a=Math.min(...v),b=Math.max(...v);return[a,(b-a)||1]};
+ const X=ex('cost'),Y=ex('score'),Z=ex(zk),n=(d,k,e)=>((k==='cost'?Math.log10(val(d,k)):val(d,k))-e[0])/e[1]*2-1;
+ const ca=Math.cos(rot.a),sa=Math.sin(rot.a),cb=Math.cos(rot.b),sb=Math.sin(rot.b),k=Math.min(W,H*1.25)*.27*rot.z;
+ const pr=(x,y,z)=>{const u=x*ca+z*sa,w=-x*sa+z*ca,v=y*cb-w*sb,dep=y*sb+w*cb,f=4.5/(4.5+dep);return[W/2+u*k*f,H/2-v*k*f,dep]};
+ let g='';const ln=(a,b,c='#26344f')=>{const q=pr(...a),r=pr(...b);g+=`<line x1="${q[0]}" y1="${q[1]}" x2="${r[0]}" y2="${r[1]}" stroke="${c}"/>`};
+ for(let i=0;i<=4;i++){const t=-1+i/2;ln([t,-1,-1],[t,-1,1]);ln([-1,-1,t],[1,-1,t])}
+ ln([-1,-1,-1],[-1,1,-1],'#5b6c8c');ln([-1,-1,-1],[1,-1,-1],'#5b6c8c');ln([-1,-1,-1],[-1,-1,1],'#5b6c8c');
+ const tx3=(a,t)=>{const q=pr(...a),h=[...t].reduce((n,c)=>n+(c>'\u2e80'?12:7),0)/2+4;q[0]=Math.max(h,Math.min(W-h,q[0]));g+=`<text x="${q[0]}" y="${q[1]}" text-anchor="middle" class="at" style="paint-order:stroke;stroke:#0b1220;stroke-width:3px">${t}</text>`};
+ const lo=Math.min(...all.map(d=>d.cost)),hi=Math.max(...all.map(d=>d.cost)),s0=Math.min(...all.map(d=>d.score)),s1=Math.max(...all.map(d=>d.score)),z0=Math.min(...all.map(d=>val(d,zk))),z1=Math.max(...all.map(d=>val(d,zk)));
+ tx3([1.25,-1.1,-1],`成本 ${usd(lo)}→${usd(hi)}`);tx3([-1,1.18,-1],`能力 ${s0}→${s1}`);tx3([-1,-1.1,1.3],`${zk==='speed'?'速度':'每任務分鐘'} ${num(z0)}→${num(z1)}`);
+ const q=p.map(d=>({d,q:pr(n(d,'cost',X),n(d,'score',Y),n(d,zk,Z)),f:pr(n(d,'cost',X),-1,n(d,zk,Z))}));P3=q;
+ let o='';
+ if(S.ov.line){const gr={};q.forEach(e=>(gr[e.d.m]??=[]).push(e));for(const m in gr)o+=`<polyline points="${gr[m].sort((a,b)=>a.d.i-b.d.i).map(e=>e.q[0]+','+e.q[1]).join(' ')}" fill="none" stroke="${COL[m]}" stroke-width="2" opacity=".75"/>`}
+ const bx=[];let lab='';
+ q.sort((a,b)=>b.q[2]-a.q[2]).forEach(e=>{const on=e.d.id===sel,pa=par.includes(e.d);o+=`<line x1="${e.q[0]}" y1="${e.q[1]}" x2="${e.f[0]}" y2="${e.f[1]}" stroke="${COL[e.d.m]}" opacity=".25"/><circle data-id="${e.d.id}" cx="${e.q[0]}" cy="${e.q[1]}" r="${on?8:6}" fill="${COL[e.d.m]}" stroke="${on||(pa&&S.ov.par)?'#fff':'#0b1220'}" stroke-width="2"/>`});
+ [...q].sort((a,b)=>(b.d.id===sel)-(a.d.id===sel)||(b.d.t==='Max')-(a.d.t==='Max')).forEach(e=>{const on=e.d.id===sel;if(!on&&W<560)return;const nm=sn(e.d),w=nm.length*7+4,b=[e.q[0]+10,e.q[1]-8,w,16];if(!on&&(b[0]+w>W||bx.some(c=>b[0]<c[0]+c[2]&&c[0]<b[0]+b[2]&&b[1]<c[1]+c[3]&&c[1]<b[1]+b[3])))return;bx.push(b);lab+=`<text x="${b[0]}" y="${b[1]+12}" class="lb">${esc(nm)}</text>`});
+ svg.innerHTML=`<rect width="${W}" height="${H}" fill="transparent"/>${g}${o}${lab}`;info()}
+let P3=[];
+function info(){let s=S.tab==='3d'?'拖曳旋轉、滾輪縮放、點模型看詳情;白框 = 三項都考慮的 Pareto 前緣':HINT[tool];
+ if(sel!=null){const d=D[sel];s=`${d.name}:$${num(d.cost)}/task、${d.score} 分、速度 ${num(d.speed)} tokens/秒、每任務 ${num(d.time)} 分鐘${parF.has(d.id)?'、價格能力前緣':''}`}
+ else if(selD!=null&&S.dr[selD])s='已選取標註,按 Delete 或下方按鈕刪除';
+ $('info').textContent=s;$('del').hidden=selD==null||!S.dr[selD]}
+
+function tip(x,y){const t=$('tip'),{xk,yk}=ax();let best=null,bd=14;
+ if(S.tab==='3d'){for(const e of P3){const q=Math.hypot(e.q[0]-x,e.q[1]-y);if(q<bd){bd=q;best=e.d}}}else if(view)for(const d of pts()){const q=Math.hypot(px(val(d,xk))-x,py(val(d,yk))-y);if(q<bd){bd=q;best=d}}
+ if(!best||(S.tab!=='3d'&&tool!=='sel'&&tool!=='pan')){t.style.display='none';return}
+ t.innerHTML=`<b>${esc(best.name)}</b><br>成本 $${num(best.cost)}/task · 能力 ${best.score} 分<br>每 $1 換 ${num(best.score/best.cost)} 分<br>速度 ${num(best.speed)} tokens/秒 · 每任務 ${num(best.time)} 分鐘${parF.has(best.id)?'<br>★ 價格能力前緣':''}`;
+ t.style.display='block';t.style.left=Math.max(0,Math.min(x+14,svg.clientWidth-240))+'px';t.style.top=(y+14)+'px'}
+
+function add(q){hist.push(JSON.stringify(S.dr));S.dr.push(q);if(hist.length>100)hist.shift();save();draw()}
+function undo(){if(hist.length){S.dr=JSON.parse(hist.pop());selD=null;save();draw()}}
+function delSel(){if(selD!=null&&S.dr[selD]){hist.push(JSON.stringify(S.dr));S.dr.splice(selD,1);selD=null;save();draw()}}
+function finishPoly(){if(!poly)return;const a=poly.p.filter((z,i,r)=>!i||Math.hypot(px(z[0])-px(r[i-1][0]),py(z[1])-py(r[i-1][1]))>3);const q=poly;poly=null;if(a.length>1){q.p=a;add(q)}else draw()}
+function zoom(f,cx,cy){if(!view)return;const{x0,x1,y0,y1}=view,a=cx==null?(x0+x1)/2:x0+(cx-M.l)/pw()*(x1-x0),b=cy==null?(y0+y1)/2:y0+(1-(cy-M.t)/ph())*(y1-y0);view={x0:a+(x0-a)*f,x1:a+(x1-a)*f,y0:b+(y0-b)*f,y1:b+(y1-b)*f};draw()}
+function askText(x,y,P,key){const i=$('ti');i.value='';i.style.left=Math.max(0,Math.min(x,W-195))+'px';i.style.top=Math.max(0,y-18)+'px';i.style.display='block';i._p={P,key};setTimeout(()=>i.focus(),0)}
+
+/* ---------- 全部重算 ---------- */
+function all(){
+ parAll=new Set(pareto(D,'cost','score').map(d=>d.id));
+ parF=new Set(pareto(F(),'cost','score').map(d=>d.id));
+ title();recs();compare();upgrades();budget();mix();table();draw();
+ const n=Object.values(S.fs).filter(Boolean).length+Object.values(S.ft).filter(Boolean).length+(S.po?1:0);
+ $('fsum').textContent=n?`(已套用 ${n} 項)`:''}
+
+const z3=f=>{rot.z=Math.max(.5,Math.min(3,rot.z*f));draw()};
+const ACT={zin:()=>S.tab==='3d'?z3(1.2):zoom(.8),zout:()=>S.tab==='3d'?z3(1/1.2):zoom(1.25),fit:()=>{rot={a:-.65,b:.42,z:1};if(S.tab!=='3d')fit();draw()}};
+const syncTools=()=>$('tb').querySelectorAll('button').forEach(b=>{if(!ACT[b.dataset.t])b.setAttribute('aria-pressed',b.dataset.t===tool)});
+function sync(){
+ if(!hasSpeed&&S.tab!=='ca')S.tab='ca';
+ $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.tab));
+ const mo=S.tab==='ca'?[['cost','X 軸:每任務成本'],['cpp','X 軸:每分成本']]:[['speed','速度:tokens/秒'],['time','速度:每任務分鐘']];$('xm').innerHTML=mo.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('');$('xm').value=S.tab==='ca'?S.xm:S.sm;$('lx').disabled=$('ly').disabled=S.tab==='3d';
+ $('tb').querySelectorAll('button').forEach(b=>b.disabled=S.tab==='3d'&&!/^(zin|zout|fit)$/.test(b.dataset.t));
+ $('lx').checked=S.lx;$('ly').checked=S.ly;$('po').checked=S.po;
+ $('vend').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!S.hide[b.dataset.v]));
+ $('ovl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!S.ov[b.dataset.v]));
+ $('fser').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!S.fs[b.dataset.v]));
+ $('ftier').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!S.ft[b.dataset.v]));
+ $('ca').value=S.ca;$('cb').value=S.cb;$('bud').value=S.bud;$('rty').value=S.rty;$('upa').checked=S.upa;document.querySelectorAll('#wts input').forEach(i=>i.value=S.w[i.dataset.w]);document.querySelectorAll('#mix select').forEach((e,i)=>e.value=byN(S.mix[i].n).name);document.querySelectorAll('#mix input').forEach((e,i)=>e.value=S.mix[i].p);$('tpd').value=S.tpd;$('days').value=S.days}
+
+$('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-v="${t[0]}"${t[4]&&!hasSpeed?' disabled title="沒有速度資料,先停用"':''}>${t[1]}${t[4]&&!hasSpeed?'<small>無資料</small>':''}</button>`).join('');
+$('vend').innerHTML=Object.keys(V).map(v=>`<button data-v="${v}" title="點一下顯示或隱藏"><span class="dot" style="background:${V[v]}"></span>${v}</button>`).join('');
+$('ovl').innerHTML=OV.map(o=>`<button data-v="${o[0]}" title="${OVT[o[0]]}">${o[2]}${o[1]}</button>`).join('');
+$('fser').innerHTML+=SER.map(m=>`<button data-v="${m}"><span class="dot" style="background:${COL[m]}"></span>${m}</button>`).join('');
+$('ftier').innerHTML+=TIERS.map(t=>`<button data-v="${t}">${t}</button>`).join('');
+$('tb').innerHTML=TOOLS.map(t=>t==='|'?'<i></i>':`<button data-t="${t[0]}" aria-label="${t[1]}" title="${t[1]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${t[2]}"/></svg></button>`).join('')+'<span class="info" id="info"></span>';
+const opts=D.map(d=>`<option value="${esc(d.name)}">${esc(d.name)}($${num(d.cost)} · ${d.score} 分)</option>`).join('');$('ca').innerHTML=opts;$('cb').innerHTML=opts;
+
+if(innerWidth<560)$('fltd').open=false;
+$('old').textContent=OLD.concat(NOVAL).map(o=>`${o[0]}(${o[1]}${o[1]==='不知道'?'':' tokens/秒'})`).join('、');
+const reset=()=>{view=null;sel=null;selD=null;poly=null;sync();save();all()};
+const tog=(id,obj)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){S[obj][b.dataset.v]=!S[obj][b.dataset.v];reset()}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){S.tab=b.dataset.v;reset()}};
+tog('vend','hide');tog('fser','fs');tog('ftier','ft');
+$('ovl').onclick=e=>{const b=e.target.closest('button');if(b){S.ov[b.dataset.v]=!S.ov[b.dataset.v];sync();save();draw()}};
+$('po').onchange=e=>{S.po=e.target.checked;reset()};
+$('fclr').onclick=()=>{S.hide={};S.fs={};S.ft={};S.po=false;reset()};
+$('xm').onchange=e=>{S[S.tab==='ca'?'xm':'sm']=e.target.value;reset()};
+$('lx').onchange=e=>{S.lx=e.target.checked;reset()};
+$('ly').onchange=e=>{S.ly=e.target.checked;reset()};
+$('ca').onchange=e=>{S.ca=e.target.value;save();compare()};
+$('cb').onchange=e=>{S.cb=e.target.value;save();compare()};
+$('swap').onclick=()=>{[S.ca,S.cb]=[S.cb,S.ca];sync();save();compare()};
+for(const k of['bud','tpd','days'])$(k).addEventListener('input',e=>{const v=parseFloat(e.target.value);S[k]=isFinite(v)&&v>=0?v:0;save();budget();mix()});
+document.querySelector('.presets').onclick=e=>{const b=e.target.closest('button');if(b){S.bud=+b.dataset.b;sync();save();budget();mix()}};
+$('mix').innerHTML=['一般任務','中等任務','困難任務'].map((l,i)=>`<div class="cmp"><label>${l}<select data-i="${i}">${opts}</select></label><label>比例(%)<input data-i="${i}" type="number" min="0" max="100" step="5" inputmode="numeric" style="min-height:44px;font-size:16px;background:#0d1626;border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:100%"></label></div>`).join('');
+$('mix').addEventListener('input',e=>{const x=S.mix[+e.target.dataset.i];if(!x)return;if(e.target.tagName==='SELECT')x.n=e.target.value;else x.p=Math.max(0,parseFloat(e.target.value)||0);save();mix()});
+$('rty').addEventListener('input',e=>{S.rty=Math.max(0,parseFloat(e.target.value)||0);save();mix()});
+$('upa').onchange=e=>{S.upa=e.target.checked;save();upgrades()};
+$('wts').addEventListener('input',e=>{const k=e.target.dataset.w;if(k){S.w[k]=Math.max(0,parseFloat(e.target.value)||0);save();table()}});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[a,c,v]=b.dataset.p.split(',').map(Number);S.w={score:a,cost:c,speed:v};sk='rk';sd=1;sync();save();table()});
+$('tb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(ACT[t])return ACT[t]();tool=t;poly=null;sel=null;selD=null;syncTools();draw()};
+$('undo').onclick=undo;$('del').onclick=delSel;
+$('clr').onclick=()=>{if(S.dr.length){hist.push(JSON.stringify(S.dr));S.dr=[];selD=null;save();draw()}};
+$('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;sd=sk===k?-sd:(k==='score'||k==='vpd'||k==='par'||k==='speed'?-1:1);sk=k;table()};
+const pick=id=>{sel=id;S.tab='ca';view=null;tool='sel';syncTools();sync();save();draw();svg.scrollIntoView({block:'center'})};
+$('tb2').onclick=e=>{const r=e.target.closest('tr');if(r)pick(+r.dataset.id)};
+$('recs').onclick=e=>{const r=e.target.closest('button.rc');if(r)pick(+r.dataset.id)};
+
+const csv=()=>{const h=['模型','等級','廠商','成本USD/task','能力分數','每$1分數','tokens/秒','每任務分鐘','Pareto前緣'];return [h.join(',')].concat(D.map(d=>[d.m,d.t,d.v,d.cost,d.score,num(d.score/d.cost),d.speed??NA,d.time??NA,parAll.has(d.id)?'是':'否'].join(','))).join('\n')};
+async function copy(txt,label){const o=$('cpo');try{await navigator.clipboard.writeText(txt);$('cpmsg').textContent=`已複製 ${label}`;o.style.display='none'}catch(e){o.value=txt;o.style.display='block';o.focus();o.select();$('cpmsg').textContent='瀏覽器不讓直接複製,請在下方框內按 Ctrl+C'}}
+$('cpcsv').onclick=()=>copy(csv(),'CSV,貼到 Excel 即可');
+$('cpjson').onclick=()=>copy(JSON.stringify({說明:'AI 模型比較圖資料備份;來源 Artificial Analysis Intelligence Index v5.1',讀取日期:'2026-12-22～23',models:D.map(({id,m,v,t,cost,score,speed,time})=>({id,model:m,vendor:v,tier:t,cost,score,speed,time})),drawings:S.dr},null,1),'JSON 備份');
+
+const pos=e=>{const r=svg.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+svg.addEventListener('pointerdown',e=>{if(S.tab==='3d'){const c=e.target.closest('[data-id]');if(c)sel=+c.dataset.id;const[x,y]=pos(e);drag={t:'rot',x,y,a:rot.a,b:rot.b,hit:!!c};svg.setPointerCapture(e.pointerId);if(c)draw();return}
+ if(!view)return;const[x,y]=pos(e),P=[dx(x),dy(y)],key=dkey();
+ if(tool==='sel'){const c=e.target.closest('[data-id]'),g=e.target.closest('[data-k]');sel=c?+c.dataset.id:null;selD=!c&&g?+g.dataset.k:null;draw();return}
+ if(tool==='h')return add({k:'h',y:P[1],key});
+ if(tool==='v')return add({k:'v',x:P[0],key});
+ if(tool==='text'){e.preventDefault();return askText(x,y,P,key)}
+ if(tool==='poly'){if(!poly)poly={k:'poly',p:[P],key};else poly.p.push(P);draw();return}
+ drag={t:tool,x,y,lx:x,ly:y,v:{...view},a:P,b:P,p:[P],key};svg.setPointerCapture(e.pointerId);if(tool==='pan')svg.style.cursor='grabbing'});
+svg.addEventListener('pointermove',e=>{if(S.tab==='3d'){const[x,y]=pos(e);if(drag&&drag.t==='rot'){rot.a=drag.a+(x-drag.x)*.008;rot.b=Math.max(-.2,Math.min(1.4,drag.b+(y-drag.y)*.006));$('tip').style.display='none';draw()}else tip(x,y);return}
+ if(!view)return;const[x,y]=pos(e);cur=[dx(x),dy(y)];
+ if(drag){if(drag.t==='pan'){const ux=(drag.v.x1-drag.v.x0)/pw()*(x-drag.x),uy=(drag.v.y1-drag.v.y0)/ph()*(y-drag.y);view={x0:drag.v.x0-ux,x1:drag.v.x1-ux,y0:drag.v.y0+uy,y1:drag.v.y1+uy}}
+  else if(drag.t==='pen'){if(Math.hypot(x-drag.lx,y-drag.ly)>2){drag.p.push(cur);drag.lx=x;drag.ly=y}}else drag.b=cur;draw();return}
+ if(poly){draw();return}
+ tip(x,y)});
+svg.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;const[x,y]=pos(e),far=Math.hypot(x-d.x,y-d.y)>4;
+ if((d.t==='seg'||d.t==='rect')&&far)add({k:d.t,a:d.a,b:d.b,key:d.key});else if(d.t==='pen'&&d.p.length>2)add({k:'pen',p:d.p,key:d.key});else draw()});
+svg.addEventListener('pointerleave',()=>{$('tip').style.display='none'});
+svg.addEventListener('dblclick',()=>{if(poly)finishPoly()});
+svg.addEventListener('wheel',e=>{if(S.tab==='3d'){e.preventDefault();z3(e.deltaY>0?1/1.12:1.12);return}
+ if(!view)return;e.preventDefault();const[x,y]=pos(e);zoom(e.deltaY>0?1.15:1/1.15,x,y)},{passive:false});
+$('ti').addEventListener('keydown',e=>{const i=$('ti');e.stopPropagation();if(e.key==='Enter'){const s=i.value.trim();i.style.display='none';if(s&&i._p)add({k:'text',a:i._p.P,s:s.slice(0,60),key:i._p.key})}else if(e.key==='Escape')i.style.display='none'});
+$('ti').addEventListener('blur',()=>{$('ti').style.display='none'});
+addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}
+ else if((e.key==='Delete'||e.key==='Backspace')&&selD!=null){e.preventDefault();delSel()}
+ else if(e.key==='Enter'&&poly)finishPoly();
+ else if(e.key==='Escape'){poly=null;drag=null;sel=null;selD=null;draw()}});
+
+function start(d){if(d&&Array.isArray(d.dr))S={...S,...mig(d)};for(const k of['fs','ft','hide'])S[k]=S[k]||{};sync();syncTools();all();const ro=new ResizeObserver(()=>draw());ro.observe(svg);window.claude?.hot?.snapshot?.(()=>S)}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<button type="button" onclick="twShare()" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;border:0;padding:10px 14px;border-radius:20px;font:15px sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)">📤 分享</button>
+<script>function twShare(){var u=location.href.split('#')[0].split('?')[0];var t=document.title||'景淵報表';
+if(navigator.share){navigator.share({title:t,text:t+'',url:u}).catch(function(){});return;}
+var ok=function(){alert('已複製連結,可以貼到 LINE 傳給朋友');};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('長按複製這個連結',u);});}else{window.prompt('長按複製這個連結',u);}}</script><a href="index.html" onclick="location.href='index.html?v='+Date.now();return false;" style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#16213e;color:#fff;padding:10px 14px;border-radius:20px;font:15px sans-serif;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.3)">← 回目錄</a></body></html>
